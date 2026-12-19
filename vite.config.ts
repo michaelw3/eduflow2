@@ -38,7 +38,10 @@ export default defineConfig({
       workbox: {
         // Everything the app needs is precached, so it works fully offline after the first visit.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,mp3,ogg}'],
-        navigateFallback: 'index.html'
+        navigateFallback: 'index.html',
+        // A new version takes over right away (vite-plugin-pwa no longer adds these by itself).
+        skipWaiting: true,
+        clientsClaim: true
       }
     })
   ],
