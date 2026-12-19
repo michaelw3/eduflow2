@@ -7,8 +7,9 @@ import {
   children,
   parentUnlocked,
   removeChild,
-  savePrefs,
+  audioOf,
   setActiveChild,
+  setChildAudio,
   updateChild,
   wipeEverything
 } from '@/app/state';
@@ -18,8 +19,9 @@ import { ChildForm } from '../onboarding/ChildForm';
 import { world } from '@/world/catalog';
 import { Companion } from '@/companion/Companion';
 import { gradeName } from '@/i18n/text';
-import { soundOn } from '@/core/audio/sound';
-import { speak, voiceOn, voiceRate } from '@/core/audio/voice';
+import { speak } from '@/core/audio/voice';
+import { waitingByChild } from '@/tasks/service';
+import { ChildSwitcher, viewedChild } from './ChildSwitcher';
 import { MIN_PASSWORD_LENGTH, passwordProblem } from '@/core/auth/password';
 import type { Child } from '@/core/data/types';
 import { go } from '@/app/router';
@@ -31,6 +33,9 @@ type Open = null | { kind: 'addChild' } | { kind: 'editChild'; child: Child } | 
 export function ParentHome() {
   const [open, setOpen] = useState<Open>(null);
   const kids = children.value;
+  const viewed = viewedChild();
+  const viewedWaiting = viewed ? (waitingByChild.value[viewed.id] ?? 0) : 0;
+  const audio = audioOf(viewed);
   const close = () => setOpen(null);
 
   return (
@@ -47,6 +52,27 @@ export function ParentHome() {
           <Icon name="lock" size={20} /> נעילה
         </button>
       </div>
+
+      <ChildSwitcher onAdd={() => setOpen({ kind: 'addChild' })} />
+
+      <button class="card stat-card" onClick={() => go('/parent/tasks')}>
+        <div class="row between">
+          <h2 class="title" style={{ fontSize: '19px' }}>
+            <Icon name="tasks" size={22} /> משימות ופרסים
+          </h2>
+          {viewedWaiting > 0 ? <span class="pill warn">{viewedWaiting} מחכות לאישור</span> : <Icon name="next" />}
+        </div>
+        <p class="small muted">להקצות משימות, לאשר, ולעקוב אחרי מטבעות, כרטיסים ו-₪ של {viewed?.name}.</p>
+      </button>
+      <button class="card stat-card" onClick={() => go('/parent/stats')}>
+        <div class="row between">
+          <h2 class="title" style={{ fontSize: '19px' }}>
+            <Icon name="chart" size={22} /> נתונים והתקדמות
+          </h2>
+          <Icon name="next" />
+        </div>
+        <p class="small muted">רמה בכל מקצוע, מה הולך טוב ובמה כדאי לעזור, ל{viewed?.name}.</p>
+      </button>
 
       <section class="card stack">
         <h2 class="title" style={{ fontSize: '19px' }}>ילדים</h2>
@@ -85,23 +111,18 @@ export function ParentHome() {
         ))}
 
       <section class="card stack">
-        <h2 class="title" style={{ fontSize: '19px' }}>משימות ופרסים</h2>
-        <p class="hint">הקצאת משימות, אישור, מטבעות, כרטיסים ומעקב ₪ מגיעים בעדכון 4 של התוכנית.</p>
-      </section>
-
-      <section class="card stack">
-        <h2 class="title" style={{ fontSize: '19px' }}>צליל וקול</h2>
+        <h2 class="title" style={{ fontSize: '19px' }}>צליל וקול · {viewed?.name}</h2>
         <div class="row between">
           <span>צלילים</span>
-          <Toggle label="צלילים" checked={soundOn.value} onChange={(v) => { soundOn.value = v; void savePrefs(); }} />
+          <Toggle label="צלילים" checked={audio.sound} onChange={(v) => viewed && void setChildAudio(viewed.id, { sound: v })} />
         </div>
         <div class="row between">
           <span>הקראה בקול (שאלות, מספרים ודברי החבר)</span>
-          <Toggle label="הקראה בקול" checked={voiceOn.value} onChange={(v) => { voiceOn.value = v; void savePrefs(); }} />
+          <Toggle label="הקראה בקול" checked={audio.voice} onChange={(v) => viewed && void setChildAudio(viewed.id, { voice: v })} />
         </div>
         <div class="field">
           <label>מהירות הקול</label>
-          <Chips label="מהירות" options={[0.8, 1, 1.15]} value={voiceRate.value} render={(r) => (r < 1 ? 'איטי' : r > 1 ? 'מהיר' : 'רגיל')} onChange={(r) => { voiceRate.value = r; void savePrefs(); }} />
+          <Chips label="מהירות" options={[0.8, 1, 1.15]} value={audio.rate} render={(r) => (r < 1 ? 'איטי' : r > 1 ? 'מהיר' : 'רגיל')} onChange={(r) => viewed && void setChildAudio(viewed.id, { rate: r })} />
         </div>
         <button class="btn secondary" onClick={() => void speak('שלום! ככה אני נשמע. שבע ועוד חמש שווה שתים עשרה.')}>
           <Icon name="soundOn" size={20} /> בדיקת קול

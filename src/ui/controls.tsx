@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
+import { createPortal } from 'preact/compat';
 import { Icon } from './icons';
 import { play } from '@/core/audio/sound';
 
@@ -64,7 +65,8 @@ export function PasswordInput({ id, value, onInput, placeholder, autoFocus, onEn
 }
 
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ComponentChildren }) {
-  return (
+  // Drawn on the page itself, so no screen's own layout (scrolling area, bottom bar) can hide part of it.
+  return createPortal(
     <div class="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div class="sheet" role="dialog" aria-modal="true" aria-label={title}>
         <div class="row between">
@@ -75,6 +77,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

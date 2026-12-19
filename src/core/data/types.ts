@@ -45,6 +45,16 @@ export interface Child extends SyncMeta {
   ownedCompanions: string[];
   /** Topics a parent asked to focus on (the engine picks only from these until they are strong). */
   focusTopics?: string[];
+  /** This child's own sound and voice settings (the parent sets them per child). */
+  audio?: ChildAudio;
+  /** Daily mission length for this child; falls back to the family default. */
+  sessionMinutes?: 3 | 6 | 10;
+}
+
+export interface ChildAudio {
+  sound: boolean;
+  voice: boolean;
+  rate: number;
 }
 
 /** One line in the event log: who did what, when. Uploading this log is how sync will work. */

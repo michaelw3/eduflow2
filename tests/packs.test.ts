@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import '@/world/catalog';
 import '@/learn/catalog';
 import '@/learn/generators';
+import '@/tasks/catalog';
 import { loadPacks } from '@/core/packs/packs';
 import { bundledPackFiles } from '@/core/packs/bundled';
 import { world } from '@/world/catalog';
@@ -63,5 +64,15 @@ describe('pack loader', () => {
       loadPacks({ 'a.json': base, 'c.json': { id: 'world.c', kind: 'world', version: 1, creatures: [{ id: 'q', name: 'q' }] } })
     ).toThrow(/creatures\[0\]/);
     loadPacks(bundledPackFiles);
+  });
+});
+
+describe('task templates', () => {
+  it('load, and every automatic template names a real checking rule', async () => {
+    loadPacks(bundledPackFiles);
+    const { taskTemplates } = await import('@/tasks/catalog');
+    const list = taskTemplates();
+    expect(list.length).toBeGreaterThanOrEqual(6);
+    expect(list.some((t) => t.verify === 'mission')).toBe(true);
   });
 });

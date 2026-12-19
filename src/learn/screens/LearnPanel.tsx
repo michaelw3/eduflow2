@@ -1,9 +1,10 @@
 import { createPortal } from 'preact/compat';
 import { learnRules } from '../engine/rules';
 import { useEffect, useState } from 'preact/hooks';
-import { activeChild, children, family, getRepo, updateChild, updateFamilySettings } from '@/app/state';
+import { activeChild, family, getRepo, updateChild } from '@/app/state';
 import { Chips, Toggle } from '@/ui/controls';
 import { gradeName } from '@/i18n/text';
+import { viewedChild } from '@/screens/parent/ChildSwitcher';
 import { learnCatalog } from '../catalog';
 import { engineView, refreshLearnState, setEngineView } from '../service';
 import { focusDone } from '../engine/planner';
@@ -20,9 +21,7 @@ const guessing = (st: { guesses?: number; answers: number }) => (st.guesses ?? 0
 /** Parent area: lesson length, focus topics, levels per topic, and the engine view switch. */
 export function LearnPanel() {
   const fam = family.value!;
-  const kids = children.value;
-  const [childId, setChildId] = useState(activeChild.value?.id ?? kids[0]?.id ?? '');
-  const child = kids.find((k) => k.id === childId) ?? kids[0];
+  const child = viewedChild();
   const [progress, setProgress] = useState<Progress | null>(null);
   const [picking, setPicking] = useState(false);
 
@@ -50,15 +49,8 @@ export function LearnPanel() {
       <h2 class="title" style={{ fontSize: '19px' }}>למידה</h2>
       <div class="field">
         <label>אורך משימה יומית</label>
-        <Chips label="אורך משימה" options={[3, 6, 10] as const} value={fam.settings.sessionMinutes} render={(m) => `${m} דק׳`} onChange={(m) => void updateFamilySettings({ sessionMinutes: m })} />
+        <Chips label="אורך משימה" options={[3, 6, 10] as const} value={child.sessionMinutes ?? fam.settings.sessionMinutes} render={(m) => `${m} דק׳`} onChange={(m) => void updateChild(child.id, { sessionMinutes: m })} />
       </div>
-
-      {kids.length > 1 && (
-        <div class="field">
-          <label>ילד</label>
-          <Chips label="ילד" options={kids.map((k) => k.id)} value={child.id} render={(id) => kids.find((k) => k.id === id)!.name} onChange={setChildId} />
-        </div>
-      )}
 
       <div class="field">
         <label>נושאים להתמקד בהם</label>

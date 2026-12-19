@@ -36,6 +36,14 @@ const paths: Record<string, JSX.Element> = {
   shape: (<><path d="M3 20l6-10 6 10z" /><circle cx="17" cy="7" r="4" /></>),
   ruler: (<><rect x="2" y="8" width="20" height="8" rx="1" /><path d="M6 8v3M10 8v4M14 8v3M18 8v4" /></>),
   topic: (<><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>),
+  bed: (<><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5" /><circle cx="7" cy="11" r="1.5" /></>),
+  pencil: (<><path d="M4 20l1-4L16 5l3 3L8 19z" /><path d="M14 7l3 3" /></>),
+  tooth: (<path d="M7 4c-2 0-3 2-3 4 0 3 2 4 2 8 0 3 1 4 2 4s1-3 2-5h2c1 2 1 5 2 5s2-1 2-4c0-4 2-5 2-8 0-2-1-4-3-4-2 0-3 1-5 1S9 4 7 4z" />),
+  dish: (<><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /></>),
+  paw: (<><circle cx="7" cy="9" r="1.8" /><circle cx="17" cy="9" r="1.8" /><circle cx="10" cy="5.5" r="1.8" /><circle cx="14" cy="5.5" r="1.8" /><path d="M12 11c-3 0-5 3-5 5 0 2 2 2 5 2s5 0 5-2c0-2-2-5-5-5z" /></>),
+  bag: (<><path d="M5 8h14l1 12H4z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>),
+  tasks: (<><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4h6v3H9zM9 12l2 2 4-4M9 17h6" /></>),
+  box: (<><path d="M3 9h18v11H3zM3 9l2-5h14l2 5M12 9v11" /></>),
   board: (<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16M15 4v16" /></>)
 };
 

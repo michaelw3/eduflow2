@@ -45,7 +45,7 @@ export function startMission(topicId: string): LearnSession {
     progress: p,
     topicId,
     grade: child.grade,
-    minutes: family.value?.settings.sessionMinutes ?? 6,
+    minutes: child.sessionMinutes ?? family.value?.settings.sessionMinutes ?? 6,
     now,
     rand: Math.random,
     onEvent: (e) => {
