@@ -32,6 +32,11 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Layout check (kid screens never spill, clip or scroll)
+        run: |
+          npx vite build --logLevel error --outDir /tmp/layout-dist
+          npx playwright install --with-deps chromium >/dev/null
+          LAYOUT_DIST=/tmp/layout-dist npm run layout
       - name: Build
         run: npm run build
         env:

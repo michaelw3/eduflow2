@@ -38,6 +38,11 @@ export const learnRules = {
   check: { count: 4, passShare: 0.75 },
   /** After the demo: this many questions solved together (step by step, counts as help) before practice. */
   together: { count: 2 },
+  /**
+   * Solving board: every typed-number question has a button for it. It opens by itself when a number
+   * has at least minDigits digits (+ and −), or the two factors have mulMinDigits digits together (×).
+   */
+  board: { minDigits: 3, mulMinDigits: 3 },
   /** In practice the companion offers "let's solve it together" after this long without an answer. */
   helpBubble: { idleMs: 15000 },
   /** Wrong answers on one question before the mentor shows the solution. */

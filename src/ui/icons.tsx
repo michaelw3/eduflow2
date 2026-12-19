@@ -35,7 +35,8 @@ const paths: Record<string, JSX.Element> = {
   chart: (<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />),
   shape: (<><path d="M3 20l6-10 6 10z" /><circle cx="17" cy="7" r="4" /></>),
   ruler: (<><rect x="2" y="8" width="20" height="8" rx="1" /><path d="M6 8v3M10 8v4M14 8v3M18 8v4" /></>),
-  topic: (<><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>)
+  topic: (<><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>),
+  board: (<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16M15 4v16" /></>)
 };
 
 export function Icon({ name, size = 24, color = 'currentColor' }: { name: keyof typeof paths | string; size?: number; color?: string }) {

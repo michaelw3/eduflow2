@@ -19,6 +19,8 @@ import { engineView, saveProgressNow, startMission } from '../service';
 import { widgets, type WidgetStep } from '../widgets/registry';
 import { Answers } from './Answers';
 import { FitBox } from '@/ui/FitBox';
+import { BoardSheet } from '../board/BoardSheet';
+import { needsBoard, parseExercise, parseStep } from '../board/plan';
 import { learnRules } from '../engine/rules';
 import { useWide } from '@/ui/useWide';
 import { Expression } from './Expression';
@@ -48,6 +50,7 @@ export function Lesson({ path }: { path: string[] }) {
   const [cheer, setCheer] = useState('');
   const shownAt = useRef(0);
   const [offer, setOffer] = useState(false);
+  const [board, setBoard] = useState(false);
   const wide = useWide();
 
   useEffect(() => {
@@ -78,6 +81,8 @@ export function Lesson({ path }: { path: string[] }) {
     setCheer('');
     setOffer(false);
     shownAt.current = Date.now();
+    // Big numbers open the solving board by itself (numbers in learnRules.board).
+    setBoard(!!step.question && boardAuto(step.question));
     if (step.question) void speak(fill(step.question.speech, ctx));
   }, [qKey]);
 
@@ -177,6 +182,13 @@ export function Lesson({ path }: { path: string[] }) {
   const Widget = widgets.get((step.phase !== 'learn' && q?.widget) || step.skill.learn.widget);
   const shownAnswer = q && (step.result === 'right' || step.result === 'solution') ? q.answer : undefined;
 
+  // While solving together the answer box only comes after the picture's last step, so the board waits too.
+  const canBoard = !!q && q.answerMode === 'pad' && !step.resolved && step.phase !== 'learn' && (!guided || learnStep === 'result') && /^\d+(\.\d+)?$/.test(q.answer);
+  const boardBtn = canBoard ? (
+    <button class="btn board-btn" onClick={() => { play('pop'); setBoard(true); }}>
+      <Icon name="board" /> לוח פתרון
+    </button>
+  ) : null;
   let bottom: preact.JSX.Element | null = null;
   if (step.phase === 'intro') {
     bottom = (
@@ -201,6 +213,8 @@ export function Lesson({ path }: { path: string[] }) {
         {fill('{g:תראה|תראי} לי את הצעד הבא', ctx)}
       </button>
     );
+  } else if (canBoard && step.phase !== 'train') {
+    bottom = <div class="row lesson-help">{boardBtn}</div>;
   } else if (step.phase === 'passed') {
     bottom = (
       <button class="btn block" onClick={onNext}>
@@ -216,6 +230,7 @@ export function Lesson({ path }: { path: string[] }) {
   } else if (step.phase === 'train') {
     bottom = (
       <div class="row lesson-help">
+        {boardBtn}
         <button class="btn block hint-btn" onClick={onHint}>
           <Icon name="bulb" /> {fill(step.hintLevel ? 'עוד רמז' : '{me}, רמז?', ctx)}
         </button>
@@ -345,6 +360,16 @@ export function Lesson({ path }: { path: string[] }) {
 
       <div class="lesson-bottom">{bottom}</div>
 
+      {board && q && canBoard && (
+        <BoardSheet
+          q={q}
+          check={step.phase === 'train' || step.phase === 'together' ? 'each' : 'end'}
+          f={(t) => fill(t, ctx)}
+          onClose={() => setBoard(false)}
+          onAnswer={(v) => setTyped(v)}
+        />
+      )}
+
       {picture && q && Widget && (
         <div class="sheet-backdrop" onClick={() => setPicture(false)}>
           <div class="sheet lesson-picture" role="dialog" aria-modal="true" aria-label={Widget.label}>
@@ -390,6 +415,15 @@ function WarmupBanner({ w, subject, intro }: { w: NonNullable<Step['warmup']>; s
       </div>
     </div>
   );
+}
+
+/** Opens the board by itself: big numbers in an exercise, or in a word problem's steps. */
+function boardAuto(q: NonNullable<Step['question']>): boolean {
+  if (q.answerMode !== 'pad') return false;
+  const ex = parseExercise(q.expr);
+  if (ex) return needsBoard(ex, learnRules.board);
+  const steps = String(q.vars.stepList ?? '').split('|').map(parseStep);
+  return steps.some((st) => !!st && needsBoard(st, learnRules.board));
 }
 
 /** Where a typed answer shows up when the question has no expression (word problems and the like). */
