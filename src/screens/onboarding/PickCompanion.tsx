@@ -6,7 +6,7 @@ import { fill, pickLine } from '@/i18n/text';
 import type { Child } from '@/core/data/types';
 import { play } from '@/core/audio/sound';
 import { speak } from '@/core/audio/voice';
-import { useWide } from '@/ui/useWide';
+import { useFitSize } from '@/ui/useFitSize';
 
 /** The child chooses a first companion (free). Shown to the child, so the words are for them. */
 export function PickCompanion({ child, onPicked }: { child: Child; onPicked: (creatureId: string) => void | Promise<void> }) {
@@ -14,19 +14,20 @@ export function PickCompanion({ child, onPicked }: { child: Child; onPicked: (cr
   const [selected, setSelected] = useState(starters[0].id);
   const [pokes, setPokes] = useState(0);
   const [busy, setBusy] = useState(false);
-  const wide = useWide();
+  const box = useFitSize<HTMLDivElement>({ heightShare: 0.95, widthShare: 0.7, min: 100, max: 260 });
   const creature = world.creature(selected)!;
   const ctx = { name: child.name, addressing: child.addressing, me: creature.name };
 
   return (
-    <div class="ob">
+    <div class="ob fit">
       <div class="stack center" style={{ gap: '6px' }}>
         <h1 class="big-title">{fill('{name}, בחר{g:|י} חבר!', ctx)}</h1>
         <p class="muted">{fill('החבר ילמד איתך, ישחק איתך ויגדל איתך.', ctx)}</p>
       </div>
+      <div class="grow-box" ref={box.ref}>
       <button
         class="center"
-        style={{ alignSelf: 'center', borderRadius: '50%' }}
+        style={{ borderRadius: '50%' }}
         aria-label={`ללטף את ${creature.name}`}
         onClick={() => {
           play('pop');
@@ -34,8 +35,9 @@ export function PickCompanion({ child, onPicked }: { child: Child; onPicked: (cr
           void speak(fill(pickLine(creature.lines.tap), ctx));
         }}
       >
-        <Companion creature={creature} mood={pokes % 2 ? 'happy' : 'idle'} size={wide ? 240 : 200} pokes={pokes} />
+        <Companion creature={creature} mood={pokes % 2 ? 'happy' : 'idle'} size={box.size} pokes={pokes} />
       </button>
+      </div>
       <div class="card stack center" style={{ gap: '4px' }}>
         <div class="title">
           {creature.name} <span class="muted" style={{ fontSize: '16px', fontWeight: 600 }}>· {creature.species}</span>
@@ -51,7 +53,7 @@ export function PickCompanion({ child, onPicked }: { child: Child; onPicked: (cr
           void speak(`${c.name}. ${c.blurb}`);
         }}
       />
-      <div class="ob-actions">
+      <div class="ob-actions" style={{ marginTop: 0 }}>
         <button
           class="btn block"
           disabled={busy}

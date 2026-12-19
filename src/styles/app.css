@@ -174,3 +174,27 @@ h1, h2, h3, p { margin: 0; }
 
 .tablet-only { display: none; }
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) { .tablet-only { display: block; } }
+
+/* ---------- No-scroll kid screens ---------- */
+.app-main.fit { overflow: hidden; }
+.app-main.fit > * { flex: none; }
+.app-main.fit > .home-grid, .app-main.fit > .soon { flex: 1; min-height: 0; }
+.home-grid { flex: 1; min-height: 0; }
+.home-grid .room { flex: 1; min-height: 190px; }
+.home-side { display: flex; flex-direction: column; gap: 12px; flex: none; }
+.app-main.scrolls { scrollbar-width: thin; }
+.app-main.scrolls.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), rgba(0,0,0,.25) calc(100% - 90px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), rgba(0,0,0,.25) calc(100% - 90px)); }
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .app-main.scrolls.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 60px), rgba(0,0,0,.25)); mask-image: linear-gradient(to bottom, #000 calc(100% - 60px), rgba(0,0,0,.25)); }
+  .home-side { flex: 1; }
+}
+.soon { justify-content: center; }
+@media (max-height: 700px) {
+  .mission-hint { display: none; }
+  .app-main { gap: 10px; }
+}
+
+/* Onboarding screens the child sees must fit too. */
+.ob.fit { height: 100%; min-height: 0; overflow: hidden; }
+.ob.fit .grow-box { flex: 1; min-height: 120px; display: flex; align-items: center; justify-content: center; position: relative; }
+.ob.fit .room { flex: 1; min-height: 200px; }

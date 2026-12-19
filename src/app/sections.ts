@@ -11,6 +11,8 @@ export interface Section {
   icon: string;
   order: number;
   component: ComponentType<{ path: string[] }>;
+  /** Kid screens never scroll (Mike's rule). Only adult screens set this. */
+  scrolls?: boolean;
 }
 
 export const sections = new Registry<Section>('sections');

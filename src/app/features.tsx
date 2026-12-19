@@ -31,4 +31,4 @@ sections.register('store', {
   order: 40,
   component: () => <ComingSoon title="החנות" line="בגדים, אוכל, צעצועים ורהיטים בשביל {me}. בקרוב אפשר יהיה למדוד לפני שקונים." />
 });
-sections.register('parent', { id: 'parent', label: 'הורים', icon: 'lock', order: 90, component: Parent });
+sections.register('parent', { id: 'parent', label: 'הורים', icon: 'lock', order: 90, component: Parent, scrolls: true });
