@@ -113,7 +113,7 @@ export class LearnSession {
     const s = this.step;
     const q = s.question;
     if (!q || s.resolved || s.phase === 'learn' || s.phase === 'passed' || s.phase === 'done') return s;
-    const correct = value === q.answer;
+    const correct = isRight(q, value);
     const first = s.tries === 0;
     const unaided = first && s.hintLevel === 0;
 
@@ -338,6 +338,19 @@ export class LearnSession {
     }
     return null;
   }
+}
+
+/** The four hints for a question: its kind's own when the skill has them, otherwise the skill's. */
+/** Typed numbers count by value ("2.50" and ".5" are fine); everything else must match exactly. */
+export function isRight(q: Question, value: string): boolean {
+  if (value === q.answer) return true;
+  if (q.answerMode !== 'pad') return false;
+  const num = /^\d*\.?\d+$|^\d+\.$/;
+  return num.test(value) && num.test(q.answer) && Math.abs(Number(value) - Number(q.answer)) < 1e-9;
+}
+
+export function hintsFor(skill: Skill, q?: Question): [string, string, string, string] {
+  return (q && skill.hintsByKind[q.kind]) || skill.hints;
 }
 
 /** Fills a hint or line template with the question's values. */

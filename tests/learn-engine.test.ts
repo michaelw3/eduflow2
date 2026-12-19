@@ -6,6 +6,7 @@ import { fillVars } from '@/learn/engine/session';
 import { LearnSession } from '@/learn/engine/session';
 import { seeded } from '@/learn/generators/random';
 import { topicAccess } from '@/learn/engine/planner';
+import { newTopicState } from '@/learn/engine/model';
 import { learnRules as R } from '@/learn/engine/rules';
 import { arithVars } from '@/learn/generators/arith';
 
@@ -166,8 +167,12 @@ describe('learning engine', () => {
   it('locks topics above the grade until their base topic is strong enough', () => {
     const muldiv = learnCatalog.topic('muldiv')!;
     const p = freshProgress();
-    // No content yet for muldiv, so it is "soon" whatever the level.
-    expect(topicAccess(muldiv, 1, p).state).toBe('soon');
+    // A first grader meets muldiv (from grade 2) only once addition is strong enough.
+    expect(topicAccess(muldiv, 1, p).state).toBe('locked');
+    p.topics.addsub = { ...newTopicState(2.2), placed: true };
+    expect(topicAccess(muldiv, 1, p).state).toBe('open');
+    // A second grader has it open straight away.
+    expect(topicAccess(muldiv, 2, freshProgress()).state).toBe('open');
     expect(topicAccess(learnCatalog.topic('addsub')!, 1, p).state).toBe('open');
   });
 });

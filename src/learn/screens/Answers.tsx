@@ -1,6 +1,8 @@
 import { Icon } from '@/ui/icons';
 import { play } from '@/core/audio/sound';
 import type { Question } from '../types';
+import { MathText, isWords } from './MathText';
+import { isRight } from '../engine/session';
 
 interface Props {
   q: Question;
@@ -29,16 +31,17 @@ export function Answers(p: Props) {
             { value: '>', label: '>', aria: 'גדול מ' }
           ]
         : (q.options ?? []).map((o) => ({ value: o, label: o }));
-  const cls = q.answerMode === 'compare' ? 'answers three' : q.answerMode === 'yesno' ? 'answers two' : 'answers';
+  const words = q.answerMode === 'choice' && opts.some((o) => isWords(o.label));
+  const cls = q.answerMode === 'compare' ? 'answers three' : q.answerMode === 'yesno' ? 'answers two' : words ? 'answers words' : 'answers';
   return (
-    <div class={cls} dir={q.answerMode === 'compare' || q.answerMode === 'choice' ? 'ltr' : 'rtl'}>
+    <div class={cls} dir={(q.answerMode === 'compare' || q.answerMode === 'choice') && !words ? 'ltr' : 'rtl'}>
       {opts.map((o) => {
         const isPicked = p.picked.includes(o.value);
         const right = o.value === q.answer;
         const state = (isPicked || (p.resolved && p.result === 'solution')) && right ? 'right' : isPicked ? 'wrong' : p.resolved ? 'faded' : '';
         return (
           <button key={o.value} class={`answer ${state}`} aria-label={o.aria} disabled={p.resolved || isPicked} onClick={() => p.onAnswer(o.value)}>
-            {o.label}
+            <MathText text={o.label} />
           </button>
         );
       })}
@@ -55,19 +58,21 @@ function Pad(p: Props) {
     else if (k === 'ok') {
       if (p.typed) {
         p.onAnswer(p.typed);
-        if (p.typed !== p.q.answer) p.setTyped('');
+        if (!isRight(p.q, p.typed)) p.setTyped('');
       }
-    } else if (p.typed.length < max) p.setTyped(p.typed + k);
+    } else if (k === '.' && p.typed.includes('.')) return;
+    else if (p.typed.length < max) p.setTyped(p.typed + k);
   };
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
+  const decimal = p.q.answer.includes('.');
+  const keys = decimal ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del', 'ok'] : ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
   return (
     <div class={`pad${p.result === 'wrong' && !p.typed ? ' shake' : ''}`} dir="ltr">
       {keys.map((k) => (
         <button
           key={k}
-          class={`pad-key${k === 'ok' ? ' ok' : k === 'del' ? ' del' : ''}`}
+          class={`pad-key${k === 'ok' ? ' ok' : k === 'del' ? ' del' : ''}${k === 'ok' && decimal ? ' wide' : ''}`}
           disabled={p.resolved || (k === 'ok' && !p.typed)}
-          aria-label={k === 'del' ? 'מחיקה' : k === 'ok' ? 'בדיקה' : k}
+          aria-label={k === 'del' ? 'מחיקה' : k === 'ok' ? 'בדיקה' : k === '.' ? 'נקודה' : k}
           onClick={() => press(k)}
         >
           {k === 'del' ? <Icon name="backspace" /> : k === 'ok' ? <Icon name="check" size={28} /> : k}

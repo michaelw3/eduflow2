@@ -1,0 +1,529 @@
+{
+ "id": "math.data",
+ "kind": "subject",
+ "version": 1,
+ "order": 50,
+ "title": "Data and probability, grades 2-6",
+ "shared": {
+  "mistakes": {
+   "neighbour": "זו העמודה שליד. {g:מצא|מצאי} את {item}.",
+   "steps": "{g:בדוק|בדקי} את המספרים בצד: כל קו שווה {scale}.",
+   "opposite": "התהפך: {g:בדוק|בדקי} אם שאלו הכי הרבה או הכי מעט.",
+   "added": "בהשוואה מחסרים, לא מחברים.",
+   "bigOne": "זה רק מספר אחד. בכמה יותר?",
+   "categories": "זה מספר העמודות. כמה ילדים?",
+   "missedOne": "שכחנו עמודה אחת.",
+   "sumOnly": "זה הסכום. עכשיו מחלקים.",
+   "middle": "זה המספר שבאמצע. ממוצע מחשבים: סכום חלקי כמות.",
+   "wrongCount": "{g:ספור|ספרי} שוב כמה מספרים יש.",
+   "biggest": "זה המספר הגדול. השכיח הוא זה שמופיע הכי הרבה פעמים.",
+   "count": "זה כמה פעמים הוא מופיע. מה המספר עצמו?",
+   "overOthers": "המכנה הוא כל הכדורים, לא רק השאר.",
+   "flipped": "זה הסיכוי לצבע אחר.",
+   "upsideDown": "התהפך: כל הכדורים למטה.",
+   "countOnly": "זה מספר הכדורים. כמה זה באחוזים?",
+   "rest": "זה הסיכוי לא להוציא אותו."
+  },
+  "hints": [
+   "{g:הסתכל|הסתכלי} טוב על הנתונים.",
+   "בואו נראה את זה.",
+   "{g:בדוק|בדקי} כל חלק.",
+   "התשובה: {ans}."
+  ],
+  "byKind": {
+   "readBar": [
+    "{g:מצא|מצאי} את העמודה של {item}.",
+    "בואו נראה את זה.",
+    "{g:עקוב|עקבי} מראש העמודה ישר אל המספרים בצד.",
+    "{ans} ילדים בחרו ב{item}."
+   ],
+   "mostLeast": [
+    "{g:חפש|חפשי} את העמודה {most} ביותר.",
+    "בואו נראה את זה.",
+    "{g:השווה|השווי} את הגבהים של העמודות.",
+    "התשובה: {ans}."
+   ],
+   "diffBar": [
+    "{g:מצא|מצאי} כמה בחרו ב{a} וכמה ב{b}.",
+    "בואו נראה את זה.",
+    "{va} − {vb}",
+    "יותר ב-{ans}."
+   ],
+   "totalBar": [
+    "מחברים את כל העמודות.",
+    "בואו נראה את זה.",
+    "{values}",
+    "בסך הכול {sum}."
+   ],
+   "meanBar": [
+    "ממוצע: מחברים הכול ומחלקים במספר העמודות.",
+    "בואו נראה את זה.",
+    "{list} = {sum}, ויש {n} עמודות.",
+    "{sum} ÷ {n} = {ans}."
+   ],
+   "mean": [
+    "ממוצע: מחברים הכול ומחלקים בכמה מספרים יש.",
+    "בואו נראה את זה.",
+    "{list} = {sum}, ויש {n} מספרים.",
+    "{sum} ÷ {n} = {ans}."
+   ],
+   "mode": [
+    "השכיח הוא המספר שמופיע הכי הרבה פעמים.",
+    "בואו נספור.",
+    "{g:ספור|ספרי} כמה פעמים מופיע כל מספר.",
+    "{top} מופיע {times} פעמים."
+   ],
+   "likelihood": [
+    "{g:ספור|ספרי} כמה כדורים בצבע {color} יש מתוך {total}.",
+    "בואו נראה את זה.",
+    "בטוח: כולם. בלתי אפשרי: אף אחד. סביר: יותר מחצי. לא סביר: פחות מחצי.",
+    "יש {k} מתוך {total}: {ans}."
+   ],
+   "mostLikely": [
+    "הצבע שיש ממנו הכי הרבה הוא הכי סביר.",
+    "בואו נספור.",
+    "{g:ספור|ספרי} כל צבע.",
+    "הכי הרבה: {ans}."
+   ],
+   "probFrac": [
+    "סיכוי = כמה מתאימים, מתוך כמה יש בסך הכול.",
+    "בואו נספור.",
+    "יש {k} בצבע {color}, ו-{total} כדורים בסך הכול.",
+    "הסיכוי הוא {ans}."
+   ],
+   "probPercent": [
+    "סיכוי באחוזים: כמה מתאימים מתוך 100.",
+    "בואו נספור.",
+    "{k} מתוך {total}. כמה זה מתוך 100?",
+    "{ans}%."
+   ]
+  },
+  "lBars": {
+   "intro": "שאלנו ילדים מה {about}. כל עמודה היא תשובה אחת.",
+   "act": "{g:גע|געי} כדי להוסיף עוד עמודה.",
+   "result": "רואים מיד מה הכי אהוב!"
+  },
+  "lMean": {
+   "intro": "ממוצע: כאילו כל העמודות באותו גובה.",
+   "act": "{g:גע|געי} כדי לראות עוד עמודה.",
+   "result": "{sum} ÷ {n} = {ans}. זה הממוצע!"
+  },
+  "lBag": {
+   "intro": "בשקית יש כדורים בכמה צבעים.",
+   "act": "{g:גע|געי} כדי לספור עוד צבע.",
+   "result": "{k} אדומים מתוך {total}: הסיכוי הוא {ans}."
+  }
+ },
+ "skills": [
+  {
+   "id": "barRead",
+   "topic": "data",
+   "name": "קריאת דיאגרמת עמודות",
+   "grade": 2.0,
+   "generator": "data",
+   "params": {
+    "scales": [
+     1
+    ],
+    "maxSteps": 10
+   },
+   "kinds": {
+    "readBar": 3,
+    "mostLeast": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "theme": 0,
+      "a": 4,
+      "b": 7,
+      "c": 3
+     },
+     {
+      "theme": 1,
+      "a": 6,
+      "b": 2,
+      "c": 5
+     },
+     {
+      "theme": 2,
+      "a": 3,
+      "b": 8,
+      "c": 6
+     }
+    ],
+    "lines": "$lBars"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readBar": "$byKind.readBar",
+    "mostLeast": "$byKind.mostLeast"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "barCompare",
+   "topic": "data",
+   "name": "השוואה וסכום בדיאגרמה",
+   "grade": 2.5,
+   "generator": "data",
+   "params": {
+    "scales": [
+     1
+    ],
+    "maxSteps": 10
+   },
+   "kinds": {
+    "diffBar": 2,
+    "totalBar": 1,
+    "readBar": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "theme": 0,
+      "a": 4,
+      "b": 7,
+      "c": 3
+     },
+     {
+      "theme": 1,
+      "a": 6,
+      "b": 2,
+      "c": 5
+     },
+     {
+      "theme": 2,
+      "a": 3,
+      "b": 8,
+      "c": 6
+     }
+    ],
+    "lines": "$lBars"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "diffBar": "$byKind.diffBar",
+    "totalBar": "$byKind.totalBar",
+    "readBar": "$byKind.readBar"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "barScale",
+   "topic": "data",
+   "name": "דיאגרמה עם קנה מידה",
+   "grade": 3.0,
+   "generator": "data",
+   "params": {
+    "scales": [
+     2,
+     5,
+     10
+    ],
+    "maxSteps": 8
+   },
+   "kinds": {
+    "readBar": 2,
+    "diffBar": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "theme": 0,
+      "a": 4,
+      "b": 7,
+      "c": 3
+     },
+     {
+      "theme": 1,
+      "a": 6,
+      "b": 2,
+      "c": 5
+     },
+     {
+      "theme": 2,
+      "a": 3,
+      "b": 8,
+      "c": 6
+     }
+    ],
+    "lines": "$lBars"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readBar": "$byKind.readBar",
+    "diffBar": "$byKind.diffBar"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "chance",
+   "topic": "data",
+   "name": "סיכוי: בטוח, סביר, בלתי אפשרי",
+   "grade": 3.5,
+   "generator": "data",
+   "params": {
+    "learn": "bag"
+   },
+   "kinds": {
+    "likelihood": 2,
+    "mostLikely": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "a": 3,
+      "b": 1
+     },
+     {
+      "a": 2,
+      "b": 3
+     },
+     {
+      "a": 5,
+      "b": 2
+     }
+    ],
+    "lines": "$lBag"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "likelihood": "$byKind.likelihood",
+    "mostLikely": "$byKind.mostLikely"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mean1",
+   "topic": "data",
+   "name": "ממוצע",
+   "grade": 4.0,
+   "generator": "data",
+   "params": {
+    "count": [
+     3,
+     3
+    ],
+    "maxValue": 12,
+    "learn": "mean"
+   },
+   "kinds": {
+    "mean": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     {
+      "a": 3,
+      "b": 9,
+      "c": 6
+     },
+     {
+      "a": 10,
+      "b": 5,
+      "c": 6
+     }
+    ],
+    "lines": "$lMean"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "mean": "$byKind.mean"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "meanMode",
+   "topic": "data",
+   "name": "ממוצע ושכיח",
+   "grade": 4.5,
+   "generator": "data",
+   "params": {
+    "count": [
+     3,
+     5
+    ],
+    "maxValue": 30,
+    "learn": "mean"
+   },
+   "kinds": {
+    "mean": 2,
+    "mode": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     {
+      "a": 3,
+      "b": 9,
+      "c": 6
+     },
+     {
+      "a": 10,
+      "b": 5,
+      "c": 6
+     }
+    ],
+    "lines": "$lMean"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "mean": "$byKind.mean",
+    "mode": "$byKind.mode"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "probFrac",
+   "topic": "data",
+   "name": "הסתברות כשבר",
+   "grade": 5.0,
+   "generator": "data",
+   "params": {
+    "learn": "bag"
+   },
+   "kinds": {
+    "probFrac": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "a": 3,
+      "b": 1
+     },
+     {
+      "a": 2,
+      "b": 3
+     },
+     {
+      "a": 5,
+      "b": 2
+     }
+    ],
+    "lines": "$lBag"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "probFrac": "$byKind.probFrac"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "meanBar",
+   "topic": "data",
+   "name": "ממוצע מתוך דיאגרמה",
+   "grade": 5.5,
+   "generator": "data",
+   "params": {
+    "scales": [
+     1,
+     2,
+     5
+    ],
+    "maxSteps": 10,
+    "maxValue": 12,
+    "learn": "mean"
+   },
+   "kinds": {
+    "meanBar": 2,
+    "mode": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "a": 4,
+      "b": 6,
+      "c": 8
+     },
+     {
+      "a": 3,
+      "b": 9,
+      "c": 6
+     },
+     {
+      "a": 10,
+      "b": 5,
+      "c": 6
+     }
+    ],
+    "lines": "$lMean"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "meanBar": "$byKind.meanBar",
+    "mode": "$byKind.mode"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "probPercent",
+   "topic": "data",
+   "name": "הסתברות באחוזים",
+   "grade": 6.0,
+   "generator": "data",
+   "params": {
+    "totals": [
+     10,
+     20,
+     25,
+     50
+    ],
+    "learn": "bag"
+   },
+   "kinds": {
+    "probPercent": 2,
+    "probFrac": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "chartPicture",
+    "examples": [
+     {
+      "a": 3,
+      "b": 1
+     },
+     {
+      "a": 2,
+      "b": 3
+     },
+     {
+      "a": 5,
+      "b": 2
+     }
+    ],
+    "lines": "$lBag"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "probPercent": "$byKind.probPercent",
+    "probFrac": "$byKind.probFrac"
+   },
+   "mistakes": "$mistakes"
+  }
+ ]
+}

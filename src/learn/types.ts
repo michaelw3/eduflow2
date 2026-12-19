@@ -54,6 +54,8 @@ export interface Skill {
   learn: LearnSpec;
   /** Four hint steps: nudge, picture (widget), worked step, full solution. */
   hints: [string, string, string, string];
+  /** Optional hints for one question kind, when the general ones don't fit it. */
+  hintsByKind: Record<string, [string, string, string, string]>;
   /** Targeted hints for known mistakes, by mistake id. */
   mistakes: Record<string, string>;
   pack: string;
@@ -80,6 +82,15 @@ export interface Question {
   answerMode: AnswerMode | 'yesno' | 'compare';
   /** Values the hint lines and widgets can use. */
   vars: Record<string, number | string>;
+  /** A picture that is part of the question (a shape, a clock, a chart), drawn by the figure registry. */
+  figure?: Figure;
+  /** Hint picture for this question when it differs from the skill's Learn widget. */
+  widget?: string;
+}
+
+export interface Figure {
+  type: string;
+  [key: string]: unknown;
 }
 
 export interface GeneratorContext {
@@ -94,5 +105,5 @@ export interface Generator {
   enumerate(skill: Skill): Iterable<string>;
   make(skill: Skill, kind: string, ctx: GeneratorContext): Question | null;
   /** Values and expression for a Learn example (the worked example the widget acts out). */
-  example(skill: Skill, example: Record<string, number>): { vars: Record<string, number | string>; expr: string; speech: string };
+  example(skill: Skill, example: Record<string, number>): { vars: Record<string, number | string>; expr: string; speech: string; prompt?: string };
 }

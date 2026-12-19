@@ -1,7 +1,7 @@
 /** The learning feature: pack kind, generators, Learn pictures, screens and its home mission. */
 import { effect } from '@preact/signals';
 import './catalog';
-import './generators/arith';
+import './generators';
 import './widgets';
 import './learn.css';
 import { fullScreens, parentPanels, sections } from '@/app/sections';
@@ -13,7 +13,11 @@ import { TopicMap } from './screens/TopicMap';
 import { refreshLearnState, todaysTopic } from './service';
 
 fullScreens.register('lesson', Lesson);
-if (import.meta.env.DEV) void import('./screens/WidgetGallery').then((m) => fullScreens.register('widgets', m.WidgetGallery));
+if (import.meta.env.DEV)
+  void import('./screens/WidgetGallery').then((m) => {
+    fullScreens.register('widgets', m.WidgetGallery);
+    fullScreens.register('widgets-q', m.QuestionGallery);
+  });
 sections.register('map', { id: 'map', label: 'מפה', icon: 'map', order: 20, component: TopicMap });
 parentPanels.register('learn', { order: 20, component: LearnPanel });
 missionSources.register('learn', {

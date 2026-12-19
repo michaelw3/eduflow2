@@ -1,0 +1,658 @@
+{
+ "id": "math.numbers",
+ "kind": "subject",
+ "version": 1,
+ "order": 15,
+ "title": "Numbers and place value, grades 1-6",
+ "shared": {
+  "mistakes": {
+   "swapped": "התבלבלנו בין העשרות לאחדות. העשרות הן הספרה השמאלית.",
+   "wholeNumber": "זה כל המספר. {g:הסתכל|הסתכלי} רק על הספרה המתאימה.",
+   "digitOnly": "זו הספרה עצמה. כמה היא שווה במקום שלה?",
+   "placeUp": "קפצנו מקום אחד יותר מדי. {g:בדוק|בדקי} שוב את העמודה.",
+   "placeDown": "חסר מקום אחד. {g:בדוק|בדקי} שוב את העמודה.",
+   "otherWay": "{g:בדוק|בדקי} שוב: לאיזה מספר עגול {n} קרוב יותר?",
+   "wrongPlace": "שימו לב לאן מעגלים: {placeTo}.",
+   "wrongWay": "התהפך הכיוון. {g:בדוק|בדקי} אם מוסיפים או מורידים.",
+   "stepOne": "הקפיצה כאן היא של {s}, לא של 1.",
+   "doubleStep": "קפצנו פעמיים. רק המספר הבא אחד."
+  },
+  "hints": [
+   "{g:חשוב|חשבי} על ערך המקום.",
+   "בואו נראה את זה בטבלה.",
+   "{g:בדוק|בדקי} כל ספרה במקום שלה.",
+   "התשובה: {ans}."
+  ],
+  "byKind": {
+   "tensOnes": [
+    "כל 10 אחדות הן עשרת אחת.",
+    "בואו נראה את זה בטבלה.",
+    "הספרה השמאלית ב-{n} היא העשרות, והימנית היא האחדות.",
+    "ב-{n} יש {tens} עשרות ו-{ones} אחדות."
+   ],
+   "digitValue": [
+    "כל ספרה שווה לפי המקום שלה.",
+    "בואו נראה את זה בטבלה.",
+    "הספרה {d} נמצאת בעמודת {placeCol}.",
+    "{d} בעמודת {placeCol} שווה {ans}."
+   ],
+   "expand": [
+    "{n} בנוי מחלקים לפי ערך המקום.",
+    "בואו נראה את זה בטבלה.",
+    "איזו עמודה חסרה? הספרה שם היא {d}.",
+    "{n} = {expanded}, ולכן חסר {ans}."
+   ],
+   "compare": [
+    "משווים משמאל לימין, ספרה אחרי ספרה.",
+    "בואו נראה את זה בטבלה.",
+    "מוצאים את העמודה הראשונה שבה הספרות שונות.",
+    "{a} {ans} {b}."
+   ],
+   "round": [
+    "בין אילו שני מספרים עגולים נמצא {n}?",
+    "בואו נראה את זה על הציר.",
+    "{n} נמצא בין {loS} ל-{hiS}. האמצע הוא {half}.",
+    "{n} קרוב יותר ל-{ansS}."
+   ],
+   "neighbors": [
+    "באיזו עמודה משתנה הספרה?",
+    "בואו נראה את זה בטבלה.",
+    "כאן {verb} {s}.",
+    "{n} {sign} {s} = {ansS}."
+   ],
+   "sequence": [
+    "בכמה משתנה כל מספר?",
+    "בואו נראה את הקפיצות על הציר.",
+    "כל פעם {verb} {s}.",
+    "המספר הבא: {ans}."
+   ],
+   "divisible": [
+    "יש סימן התחלקות שעוזר כאן.",
+    "בואו נבדוק את זה.",
+    "{rule}",
+    "{n} ÷ {d}: {result}."
+   ],
+   "prime": [
+    "מספר ראשוני מתחלק רק ב-1 ובעצמו.",
+    "בואו נבנה מלבנים.",
+    "למשל {ex} = {exF} × {exQ}, ולכן הוא לא ראשוני.",
+    "{ans} מתחלק רק ב-1 ובעצמו."
+   ],
+   "negCompare": [
+    "על ציר המספרים, מה שמימין גדול יותר.",
+    "בואו נראה את זה על הציר.",
+    "מתחת לאפס: ככל שהמספר רחוק יותר מאפס, הוא קטן יותר.",
+    "{bigger} גדול יותר: {a} {ans} {b}."
+   ]
+  },
+  "lPlace": {
+   "intro": "{n} בנוי מספרות, ולכל ספרה יש מקום.",
+   "act": "{g:גע|געי} כדי להכניס את הספרה הבאה לטבלה.",
+   "result": "{n} = {expanded}!"
+  },
+  "lRound": {
+   "intro": "איפה {n} על הציר? בין {loS} ל-{hiS}.",
+   "act": "{g:גע|געי} כדי לסמן ולבדוק לאן קרוב יותר.",
+   "result": "{n} קרוב יותר ל-{ansS}, ולכן מעגלים ל-{ansS}!"
+  },
+  "lSeq": {
+   "intro": "כל פעם {verb} {s}. בואו נקפוץ!",
+   "act": "{g:גע|געי} כדי לקפוץ עוד קפיצה.",
+   "result": "המספר הבא הוא {ans}!"
+  },
+  "lDiv": {
+   "intro": "נבדוק אם {n} מתחלק ב-{d}. {rule}",
+   "act": "{g:גע|געי} כדי לבדוק.",
+   "result": "{result}."
+  },
+  "lPrime": {
+   "intro": "מ-{n} ריבועים, אילו מלבנים אפשר לבנות?",
+   "act": "{g:גע|געי} כדי לבנות עוד מלבן.",
+   "result": "{n} הוא מספר {ans}. למספר ראשוני יש רק מלבן אחד: 1 על המספר עצמו."
+  },
+  "lNeg": {
+   "intro": "על הציר, מספר שמימין גדול יותר. גם מתחת לאפס!",
+   "act": "{g:גע|געי} כדי לסמן מספר על הציר.",
+   "result": "{bigger} נמצא יותר ימינה, ולכן הוא גדול יותר."
+  }
+ },
+ "skills": [
+  {
+   "id": "num20",
+   "topic": "numbers",
+   "name": "מספרים עד 20",
+   "grade": 1.0,
+   "generator": "place",
+   "params": {
+    "range": [
+     0,
+     20
+    ],
+    "steps": [
+     1,
+     2
+    ]
+   },
+   "kinds": {
+    "tensOnes": 2,
+    "compare": 3,
+    "sequence": 2,
+    "neighbors": 2
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "placeValue",
+    "examples": [
+     {
+      "n": 14
+     },
+     {
+      "n": 17
+     },
+     {
+      "n": 12
+     }
+    ],
+    "lines": "$lPlace"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "tensOnes": "$byKind.tensOnes",
+    "compare": "$byKind.compare",
+    "sequence": "$byKind.sequence",
+    "neighbors": "$byKind.neighbors"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "num100",
+   "topic": "numbers",
+   "name": "מספרים עד 100",
+   "grade": 1.5,
+   "generator": "place",
+   "params": {
+    "range": [
+     0,
+     100
+    ],
+    "steps": [
+     1,
+     10
+    ]
+   },
+   "kinds": {
+    "tensOnes": 2,
+    "compare": 2,
+    "expand": 2,
+    "sequence": 2,
+    "neighbors": 2
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "placeValue",
+    "examples": [
+     {
+      "n": 47
+     },
+     {
+      "n": 63
+     },
+     {
+      "n": 85
+     }
+    ],
+    "lines": "$lPlace"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "tensOnes": "$byKind.tensOnes",
+    "compare": "$byKind.compare",
+    "expand": "$byKind.expand",
+    "sequence": "$byKind.sequence",
+    "neighbors": "$byKind.neighbors"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "skip",
+   "topic": "numbers",
+   "name": "ספירה בקפיצות",
+   "grade": 2.0,
+   "generator": "place",
+   "params": {
+    "range": [
+     0,
+     100
+    ],
+    "steps": [
+     2,
+     5,
+     10
+    ],
+    "learn": "sequence"
+   },
+   "kinds": {
+    "sequence": 3,
+    "neighbors": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "markLine",
+    "examples": [
+     {
+      "n": 4,
+      "s": 2
+     },
+     {
+      "n": 15,
+      "s": 5
+     },
+     {
+      "n": 30,
+      "s": 10
+     }
+    ],
+    "lines": "$lSeq"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "sequence": "$byKind.sequence",
+    "neighbors": "$byKind.neighbors"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "num1000",
+   "topic": "numbers",
+   "name": "מספרים עד 1,000",
+   "grade": 2.5,
+   "generator": "place",
+   "params": {
+    "range": [
+     100,
+     999
+    ],
+    "places": [
+     1,
+     10,
+     100
+    ],
+    "steps": [
+     1,
+     10,
+     100
+    ]
+   },
+   "kinds": {
+    "digitValue": 2,
+    "expand": 2,
+    "compare": 2,
+    "neighbors": 2,
+    "sequence": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "placeValue",
+    "examples": [
+     {
+      "n": 347
+     },
+     {
+      "n": 508
+     },
+     {
+      "n": 692
+     }
+    ],
+    "lines": "$lPlace"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "digitValue": "$byKind.digitValue",
+    "expand": "$byKind.expand",
+    "compare": "$byKind.compare",
+    "neighbors": "$byKind.neighbors",
+    "sequence": "$byKind.sequence"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "round10",
+   "topic": "numbers",
+   "name": "עיגול לעשרות ולמאות",
+   "grade": 3.0,
+   "generator": "place",
+   "params": {
+    "range": [
+     11,
+     999
+    ],
+    "places": [
+     10,
+     100
+    ],
+    "learn": "round"
+   },
+   "kinds": {
+    "round": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "markLine",
+    "examples": [
+     {
+      "n": 47,
+      "place": 10
+     },
+     {
+      "n": 83,
+      "place": 10
+     },
+     {
+      "n": 350,
+      "place": 100
+     }
+    ],
+    "lines": "$lRound"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "round": "$byKind.round"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "num10000",
+   "topic": "numbers",
+   "name": "מספרים עד 10,000",
+   "grade": 3.5,
+   "generator": "place",
+   "params": {
+    "range": [
+     1000,
+     9999
+    ],
+    "places": [
+     1,
+     10,
+     100,
+     1000
+    ],
+    "steps": [
+     1,
+     10,
+     100,
+     1000
+    ]
+   },
+   "kinds": {
+    "digitValue": 2,
+    "expand": 2,
+    "compare": 2,
+    "neighbors": 2
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "placeValue",
+    "examples": [
+     {
+      "n": 4732
+     },
+     {
+      "n": 6058
+     },
+     {
+      "n": 2901
+     }
+    ],
+    "lines": "$lPlace"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "digitValue": "$byKind.digitValue",
+    "expand": "$byKind.expand",
+    "compare": "$byKind.compare",
+    "neighbors": "$byKind.neighbors"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "round1000",
+   "topic": "numbers",
+   "name": "עיגול למאות ולאלפים",
+   "grade": 4.0,
+   "generator": "place",
+   "params": {
+    "range": [
+     1000,
+     99999
+    ],
+    "places": [
+     100,
+     1000,
+     10000
+    ],
+    "learn": "round"
+   },
+   "kinds": {
+    "round": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "markLine",
+    "examples": [
+     {
+      "n": 4732,
+      "place": 100
+     },
+     {
+      "n": 6580,
+      "place": 1000
+     },
+     {
+      "n": 2450,
+      "place": 100
+     }
+    ],
+    "lines": "$lRound"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "round": "$byKind.round"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "bigNum",
+   "topic": "numbers",
+   "name": "מספרים עד מיליון",
+   "grade": 4.5,
+   "generator": "place",
+   "params": {
+    "range": [
+     10000,
+     999999
+    ],
+    "places": [
+     1000,
+     10000,
+     100000
+    ],
+    "steps": [
+     1000,
+     10000,
+     100000
+    ]
+   },
+   "kinds": {
+    "digitValue": 2,
+    "expand": 2,
+    "compare": 2,
+    "neighbors": 2
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "placeValue",
+    "examples": [
+     {
+      "n": 34512
+     },
+     {
+      "n": 205300
+     },
+     {
+      "n": 780046
+     }
+    ],
+    "lines": "$lPlace"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "digitValue": "$byKind.digitValue",
+    "expand": "$byKind.expand",
+    "compare": "$byKind.compare",
+    "neighbors": "$byKind.neighbors"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "divRules",
+   "topic": "numbers",
+   "name": "סימני התחלקות ב-2, 3, 5, 9 ו-10",
+   "grade": 5.0,
+   "generator": "place",
+   "params": {
+    "range": [
+     10,
+     999
+    ],
+    "divisors": [
+     2,
+     3,
+     5,
+     9,
+     10
+    ],
+    "learn": "divisible"
+   },
+   "kinds": {
+    "divisible": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "divCheck",
+    "examples": [
+     {
+      "n": 135,
+      "d": 5
+     },
+     {
+      "n": 246,
+      "d": 3
+     },
+     {
+      "n": 471,
+      "d": 9
+     }
+    ],
+    "lines": "$lDiv"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "divisible": "$byKind.divisible"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "primes",
+   "topic": "numbers",
+   "name": "מספרים ראשוניים ומחלקים",
+   "grade": 5.5,
+   "generator": "place",
+   "params": {
+    "range": [
+     100,
+     9999
+    ],
+    "divisors": [
+     3,
+     4,
+     6,
+     9
+    ],
+    "learn": "prime"
+   },
+   "kinds": {
+    "prime": 2,
+    "divisible": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "factorPairs",
+    "examples": [
+     {
+      "n": 12
+     },
+     {
+      "n": 7
+     },
+     {
+      "n": 18
+     }
+    ],
+    "lines": "$lPrime"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "prime": "$byKind.prime",
+    "divisible": "$byKind.divisible"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "negatives",
+   "topic": "numbers",
+   "name": "מספרים מתחת לאפס",
+   "grade": 6.0,
+   "generator": "place",
+   "params": {
+    "range": [
+     0,
+     20
+    ],
+    "neg": [
+     -20,
+     20
+    ],
+    "learn": "negative"
+   },
+   "kinds": {
+    "negCompare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "markLine",
+    "examples": [
+     {
+      "a": -3,
+      "b": 2
+     },
+     {
+      "a": -5,
+      "b": -1
+     },
+     {
+      "a": -7,
+      "b": -4
+     }
+    ],
+    "lines": "$lNeg"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "negCompare": "$byKind.negCompare"
+   },
+   "mistakes": "$mistakes"
+  }
+ ]
+}

@@ -17,8 +17,9 @@ describe('learn pictures', () => {
       const gen = generators.require(s.generator);
       for (const ex of s.learn.examples) {
         const e = gen.example(s, ex);
-        expect(e.expr).toContain('☐');
-        expect(Number.isFinite(Number(e.vars.ans))).toBe(true);
+        if (e.expr) expect(e.expr, s.id).toContain('☐');
+        else expect(e.prompt, s.id).toBeTruthy();
+        expect(String(e.vars.ans ?? ''), s.id).not.toBe('');
         for (const line of Object.values(s.learn.lines)) expect(line.replace(/\{(\w+)\}/g, (m, k) => (k in e.vars ? '' : m))).not.toMatch(/\{\w+\}/);
       }
     }

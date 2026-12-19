@@ -1,6 +1,6 @@
 import '@/world/catalog';
 import '@/learn/catalog';
-import '@/learn/generators/arith';
+import '@/learn/generators';
 import { loadPacks } from '@/core/packs/packs';
 import { bundledPackFiles } from '@/core/packs/bundled';
 import { LearnSession, type Step } from '@/learn/engine/session';

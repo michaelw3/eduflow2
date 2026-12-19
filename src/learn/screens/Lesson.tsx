@@ -12,7 +12,9 @@ import { buzz } from '@/core/haptics';
 import { Icon, CoinIcon, TicketIcon } from '@/ui/icons';
 import { learnCatalog } from '../catalog';
 import { generators } from '../generators/registry';
-import { fillVars, type LearnSession, type Step } from '../engine/session';
+import { fillVars, hintsFor, type LearnSession, type Step } from '../engine/session';
+import { figures } from '../figures';
+import { MathText } from './MathText';
 import { engineView, saveProgressNow, startMission } from '../service';
 import { widgets, type WidgetStep } from '../widgets/registry';
 import { Answers } from './Answers';
@@ -69,7 +71,7 @@ export function Lesson({ path }: { path: string[] }) {
     setLearnStep('intro');
     setPicture(false);
     setCheer('');
-    if (step.question) void speak(step.question.speech);
+    if (step.question) void speak(fill(step.question.speech, ctx));
   }, [qKey]);
 
   const exampleInfo = useMemo(() => {
@@ -99,7 +101,7 @@ export function Lesson({ path }: { path: string[] }) {
       void speak(line);
     } else {
       play('soft');
-      if (res.result === 'solution') void speak(fill(fillVars(step.skill.hints[3], step.question.vars), ctx));
+      if (res.result === 'solution') void speak(fill(fillVars(hintsFor(step.skill, step.question)[3], step.question.vars), ctx));
       else if (res.mistake) void speak(fill(fillVars(res.mistake, step.question.vars), ctx));
     }
     update(res);
@@ -108,7 +110,7 @@ export function Lesson({ path }: { path: string[] }) {
   const onHint = () => {
     const res = session.hint();
     if (res.hintLevel === 2) setPicture(true);
-    const text = step.skill.hints[res.hintLevel - 1];
+    const text = hintsFor(step.skill, step.question)[res.hintLevel - 1];
     if (text && step.question) void speak(fill(fillVars(text, step.question.vars), ctx));
     play('pop');
     update(res);
@@ -136,8 +138,9 @@ export function Lesson({ path }: { path: string[] }) {
   const say = mentorLine(step, ctx, learnStep, exampleInfo?.vars, cheer);
   const mood: Mood = step.phase === 'passed' ? 'cheer' : step.result === 'right' ? 'cheer' : step.result === 'wrong' || step.result === 'solution' ? 'comfort' : step.phase === 'learn' ? 'curious' : 'idle';
   const phaseId = PHASES.find((p) => p.match.includes(step.phase))?.id;
-  const Widget = widgets.get(step.skill.learn.widget);
   const q = step.question;
+  // A question may name its own picture (e.g. a rounding question inside a place-value skill).
+  const Widget = widgets.get((step.phase !== 'learn' && q?.widget) || step.skill.learn.widget);
   const shownAnswer = q && (step.result === 'right' || step.result === 'solution') ? q.answer : undefined;
 
   let bottom: preact.JSX.Element | null = null;
@@ -215,7 +218,8 @@ export function Lesson({ path }: { path: string[] }) {
       <div class="lesson-card">
         {step.phase === 'learn' && exampleInfo && Widget && (
           <>
-            <Expression expr={exampleInfo.expr} value={learnStep === 'result' ? String(exampleInfo.vars.ans) : undefined} />
+            {exampleInfo.prompt && <div class="lesson-sub">{fill(exampleInfo.prompt, ctx)}</div>}
+            {exampleInfo.expr && <Expression expr={exampleInfo.expr} value={learnStep === 'result' ? String(exampleInfo.vars.ans) : undefined} />}
             <div class="lesson-widget-label">{Widget.label}</div>
             <div class="lesson-widget">
               <Widget.component key={qKey} vars={exampleInfo.vars} mode="learn" auto={auto} onStep={onLearnStep} />
@@ -243,9 +247,10 @@ export function Lesson({ path }: { path: string[] }) {
                 ))}
               </div>
             )}
-            {q.prompt && !q.expr && <div class="lesson-prompt">{keepNumbers(q.prompt)}</div>}
+            {q.figure && <QuestionFigure figure={q.figure} answer={shownAnswer} />}
+            {q.prompt && !q.expr && <div class="lesson-prompt"><MathText text={keepNumbers(fill(q.prompt, ctx))} /></div>}
             {q.expr && <Expression expr={q.expr} value={shownAnswer ?? (q.answerMode === 'pad' ? typed || undefined : undefined)} />}
-            {q.expr && q.prompt && <div class="lesson-sub">{q.prompt}</div>}
+            {q.expr && q.prompt && <div class="lesson-sub">{fill(q.prompt, ctx)}</div>}
             <Answers q={q} picked={picked} resolved={step.resolved} result={step.result} typed={typed} setTyped={setTyped} onAnswer={onAnswer} />
           </>
         )}
@@ -276,6 +281,16 @@ export function Lesson({ path }: { path: string[] }) {
   );
 }
 
+function QuestionFigure({ figure, answer }: { figure: { type: string }; answer?: string }) {
+  const F = figures.get(figure.type);
+  if (!F) return null;
+  return (
+    <div class="q-figure">
+      <F figure={figure} answer={answer} />
+    </div>
+  );
+}
+
 /** Keeps a number on the same line as the word before it, so Hebrew sentences don't wrap oddly around digits. */
 const keepNumbers = (text: string) => text.replace(/ (\d)/g, '\u00a0$1').replace(/(\d) /g, '$1\u00a0');
 
@@ -291,12 +306,12 @@ function mentorLine(step: Step, ctx: TextContext, learnStep: WidgetStep, example
   }
   if (step.phase === 'passed') return f('כל הכבוד, {name}! למדנו משהו חדש.');
   if (step.result === 'right') return cheer || f('יפה מאוד!');
-  if (step.result === 'solution') return f(step.skill.hints[3]);
+  if (step.result === 'solution') return f(hintsFor(step.skill, q)[3]);
   if (step.phase === 'placement') {
     if (step.result === 'wrong') return f('תודה! ממשיכים לשאלה הבאה.');
     return f('חימום קצר, כדי לדעת מאיפה מתחילים. אין פה טעויות.');
   }
-  if (step.phase === 'train' && step.hintLevel > 0) return f(step.skill.hints[step.hintLevel - 1]);
+  if (step.phase === 'train' && step.hintLevel > 0) return f(hintsFor(step.skill, q)[step.hintLevel - 1]);
   if (step.result === 'wrong') return step.mistake ? f(step.mistake) : f('כמעט! {g:נסה|נסי} עוד פעם.');
   if (step.phase === 'check') return f('עכשיו אני רק {c:מסתכל|מסתכלת}. {g:אתה יכול|את יכולה}!');
   if (step.phase === 'review') return f('חזרה קצרה על משהו שכבר למדנו.');

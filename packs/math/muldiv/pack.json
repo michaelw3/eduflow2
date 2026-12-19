@@ -1,0 +1,837 @@
+{
+ "id": "math.muldiv",
+ "kind": "subject",
+ "version": 1,
+ "order": 20,
+ "title": "Multiplication and division, grades 2-6",
+ "shared": {
+  "stories": {
+   "mul": [
+    "יש {a} קופסאות, ובכל קופסה {b} {thing}. כמה {thing} יש בסך הכול?",
+    "על כל מדף יש {b} {thing}. יש {a} מדפים. כמה {thing} יש על כל המדפים?",
+    "{a} ילדים, ולכל ילד {b} {thing}. כמה {thing} יש לכולם יחד?",
+    "בכל שקית {b} {thing}. קנינו {a} שקיות. כמה {thing} קנינו?"
+   ],
+   "div": [
+    "{c} {thing} מחלקים שווה בשווה ל-{a} ילדים. כמה {thing} מקבל כל ילד?",
+    "{c} {thing} מסדרים ב-{a} קופסאות, בכל קופסה אותו מספר. כמה {thing} בכל קופסה?",
+    "יש {c} {thing}, ושמים {a} בכל שקית. כמה שקיות צריך?",
+    "{c} {thing} על {a} מדפים, בכל מדף אותו מספר. כמה {thing} על כל מדף?"
+   ],
+   "things": [
+    "תפוחים",
+    "עפרונות",
+    "מדבקות",
+    "כדורים",
+    "סוכריות",
+    "קלפים",
+    "ספרים",
+    "בלונים",
+    "אבנים צבעוניות",
+    "עוגיות",
+    "גולות",
+    "צדפים",
+    "פרחים",
+    "כוכבים",
+    "מכוניות צעצוע",
+    "קוביות",
+    "ביצים",
+    "תותים",
+    "כפתורים",
+    "חרוזים"
+   ]
+  },
+  "mistakes": {
+   "addInstead": "שימו לב: זה כפל, לא חיבור. {a} פעמים {b}.",
+   "tableNext": "כמעט! בדקו שוב בלוח הכפל, אולי קפצנו פעם אחת יותר מדי.",
+   "tablePrev": "כמעט! חסרה עוד קבוצה אחת של {a}.",
+   "noCarry": "שכחנו להעביר את העשרות לעמודה הבאה.",
+   "usedTotal": "זה המספר שבסוף התרגיל. מה חסר כדי להגיע אליו?",
+   "subInstead": "כאן לא מחסרים. {g:חשוב|חשבי} בכפל: כמה פעמים?",
+   "mulInstead": "בחילוק מחפשים כמה פעמים נכנס, לא כופלים.",
+   "roundedUp": "עוד קבוצה שלמה לא נכנסת. מה שלא נכנס הוא השארית.",
+   "remainderAsAnswer": "זו השארית. כמה קבוצות שלמות של {a} יצאו?",
+   "quotientAsRemainder": "זה מספר הקבוצות. כמה נשאר בחוץ?",
+   "remainderTooBig": "השארית תמיד קטנה מהמספר שמחלקים בו.",
+   "leftToRight": "קודם כפל וחילוק, ורק אחר כך חיבור וחיסור. סוגריים פותרים ראשונים."
+  },
+  "hMul": [
+   "כפל זה חיבור של קבוצות שוות: {a} קבוצות של {b}.",
+   "בואו נראה את זה בשורות.",
+   "סופרים בקפיצות של {b}, {a} פעמים.",
+   "{a} × {b} = {c}."
+  ],
+  "hDiv": [
+   "חילוק שואל: כמה פעמים {a} נכנס ב-{c}?",
+   "בואו נראה את זה בקבוצות.",
+   "{g:חשוב|חשבי} בכפל: {a} כפול כמה שווה {c}?",
+   "{a} × {b} = {c}, ולכן {c} ÷ {a} = {b}."
+  ],
+  "hTen": [
+   "כופלים בלי האפסים, ואז מוסיפים אותם בסוף.",
+   "בואו נראה את זה בשורות.",
+   "קודם הספרות, ואז מחזירים את האפסים.",
+   "{a} × {b} = {c}."
+  ],
+  "hArea": [
+   "מפרקים את {a} לעשרות ולאחדות.",
+   "בואו נראה את זה בחלקים.",
+   "{aTens} × {b} = {partTens}, ו-{aOnes} × {b} = {partOnes}.",
+   "{partTens} + {partOnes} = {c}."
+  ],
+  "hArea2": [
+   "מפרקים את שני המספרים לפי ערך המקום.",
+   "בואו נראה את זה בחלקים.",
+   "כופלים כל חלק בכל חלק, ואז מחברים הכול.",
+   "{a} × {b} = {c}."
+  ],
+  "hRem": [
+   "כמה קבוצות שלמות של {a} נכנסות ב-{n}?",
+   "בואו נראה את זה בקבוצות.",
+   "{a} × {b} = {c}, ונשארים עוד {r}.",
+   "{n} ÷ {a} = {b}, ושארית {r}."
+  ],
+  "hLong": [
+   "מחלקים ספרה אחרי ספרה, משמאל לימין.",
+   "תראו את החילוק הארוך.",
+   "בכל צעד: כמה פעמים {a} נכנס? מה נשאר עובר לספרה הבאה.",
+   "{c} ÷ {a} = {b}."
+  ],
+  "hOrder": [
+   "מה עושים קודם: כפל או חיבור?",
+   "תראו את הצעדים.",
+   "קודם {a} × {b} = {c}.",
+   "התשובה: {ans}."
+  ],
+  "lArrMul": {
+   "intro": "{a} שורות, ובכל שורה {b}. כמה יש בסך הכול?",
+   "act": "{g:גע|געי} כדי להוסיף שורה. סופרים בקפיצות של {b}.",
+   "result": "{a} פעמים {b} זה {c}!"
+  },
+  "lArrDiv": {
+   "intro": "יש {n}. נחלק לקבוצות של {a}.",
+   "act": "{g:גע|געי} כדי לסמן עוד קבוצה של {a}.",
+   "result": "יצאו {b} קבוצות. {n} ÷ {a} = {b}!"
+  },
+  "lArrRem": {
+   "intro": "יש {n}. נחלק לקבוצות של {a}. האם הכול ייכנס?",
+   "act": "{g:גע|געי} כדי לסמן עוד קבוצה של {a}.",
+   "result": "יצאו {b} קבוצות ונשארו {r} בחוץ. זו השארית!"
+  },
+  "lArea": {
+   "intro": "מפרקים לפי ערך המקום, וכופלים כל חלק.",
+   "act": "{g:גע|געי} בכל חלק כדי לחשב אותו.",
+   "result": "מחברים את כל החלקים: {a} × {b} = {c}!"
+  },
+  "lLong": {
+   "intro": "מחלקים את {n} ל-{a}, ספרה אחר ספרה משמאל.",
+   "act": "{g:גע|געי} כדי למצוא את הספרה הבאה בתשובה.",
+   "result": "{n} ÷ {a} = {ans}!"
+  },
+  "lOrder": {
+   "intro": "בתרגיל יש חיבור וגם כפל. מה עושים קודם?",
+   "act": "{g:גע|געי} כדי לפתור צעד אחד.",
+   "result": "קודם כפל, אחר כך חיבור. התשובה: {ans}!"
+  }
+ },
+ "skills": [
+  {
+   "id": "mul2510",
+   "topic": "muldiv",
+   "name": "כפל ב-2, 5 ו-10",
+   "grade": 2.0,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     1,
+     10
+    ],
+    "b": [
+     2,
+     10
+    ],
+    "stories": "$stories",
+    "bSet": [
+     2,
+     5,
+     10
+    ]
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 3,
+      "b": 2
+     },
+     {
+      "a": 4,
+      "b": 5
+     },
+     {
+      "a": 2,
+      "b": 10
+     }
+    ],
+    "lines": "$lArrMul"
+   },
+   "hints": "$hMul",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "div2510",
+   "topic": "muldiv",
+   "name": "חלוקה לקבוצות של 2, 5 ו-10",
+   "grade": 2.3,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     2,
+     10
+    ],
+    "b": [
+     1,
+     10
+    ],
+    "stories": "$stories",
+    "aSet": [
+     2,
+     5,
+     10
+    ]
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 2,
+      "b": 4
+     },
+     {
+      "a": 5,
+      "b": 3
+     },
+     {
+      "a": 10,
+      "b": 2
+     }
+    ],
+    "lines": "$lArrDiv"
+   },
+   "hints": "$hDiv",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mul2to5",
+   "topic": "muldiv",
+   "name": "לוח הכפל 2 עד 5",
+   "grade": 2.6,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     2,
+     5
+    ],
+    "b": [
+     1,
+     10
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 3,
+      "b": 4
+     },
+     {
+      "a": 4,
+      "b": 6
+     },
+     {
+      "a": 5,
+      "b": 3
+     }
+    ],
+    "lines": "$lArrMul"
+   },
+   "hints": "$hMul",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "div2to5",
+   "topic": "muldiv",
+   "name": "חילוק בלוח 2 עד 5",
+   "grade": 2.8,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     2,
+     5
+    ],
+    "b": [
+     1,
+     10
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 3,
+      "b": 4
+     },
+     {
+      "a": 4,
+      "b": 5
+     },
+     {
+      "a": 5,
+      "b": 2
+     }
+    ],
+    "lines": "$lArrDiv"
+   },
+   "hints": "$hDiv",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mul6to10",
+   "topic": "muldiv",
+   "name": "לוח הכפל 6 עד 10",
+   "grade": 3.0,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     6,
+     10
+    ],
+    "b": [
+     2,
+     10
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 6,
+      "b": 4
+     },
+     {
+      "a": 7,
+      "b": 3
+     },
+     {
+      "a": 8,
+      "b": 5
+     }
+    ],
+    "lines": "$lArrMul"
+   },
+   "hints": "$hMul",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "div6to10",
+   "topic": "muldiv",
+   "name": "חילוק בלוח 6 עד 10",
+   "grade": 3.2,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     6,
+     10
+    ],
+    "b": [
+     2,
+     10
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 6,
+      "b": 3
+     },
+     {
+      "a": 7,
+      "b": 4
+     },
+     {
+      "a": 8,
+      "b": 2
+     }
+    ],
+    "lines": "$lArrDiv"
+   },
+   "hints": "$hDiv",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mulTens",
+   "topic": "muldiv",
+   "name": "כפל בעשרות ובמאות",
+   "grade": 3.5,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     2,
+     9
+    ],
+    "b": [
+     1,
+     9
+    ],
+    "stories": "$stories",
+    "scaleB": [
+     10,
+     100
+    ]
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 3,
+      "b": 4
+     },
+     {
+      "a": 4,
+      "b": 2
+     },
+     {
+      "a": 2,
+      "b": 5
+     }
+    ],
+    "lines": "$lArrMul"
+   },
+   "hints": "$hTen",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "divRem",
+   "topic": "muldiv",
+   "name": "חילוק עם שארית",
+   "grade": 4.0,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     2,
+     9
+    ],
+    "b": [
+     2,
+     12
+    ],
+    "stories": "$stories",
+    "remainder": true
+   },
+   "kinds": {
+    "result": 3,
+    "rem": 2
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "arrayGrid",
+    "examples": [
+     {
+      "a": 4,
+      "b": 3,
+      "r": 2
+     },
+     {
+      "a": 5,
+      "b": 2,
+      "r": 3
+     },
+     {
+      "a": 3,
+      "b": 4,
+      "r": 1
+     }
+    ],
+    "lines": "$lArrRem"
+   },
+   "hints": "$hRem",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mul2x1",
+   "topic": "muldiv",
+   "name": "כפל דו-ספרתי בחד-ספרתי",
+   "grade": 4.0,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     12,
+     99
+    ],
+    "b": [
+     2,
+     9
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "areaModel",
+    "examples": [
+     {
+      "a": 23,
+      "b": 4
+     },
+     {
+      "a": 36,
+      "b": 3
+     },
+     {
+      "a": 47,
+      "b": 2
+     }
+    ],
+    "lines": "$lArea"
+   },
+   "hints": "$hArea",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "div2by1",
+   "topic": "muldiv",
+   "name": "חילוק דו-ספרתי בחד-ספרתי",
+   "grade": 4.4,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     2,
+     9
+    ],
+    "b": [
+     11,
+     30
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "word": 1,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "longDivision",
+    "examples": [
+     {
+      "a": 3,
+      "b": 14
+     },
+     {
+      "a": 4,
+      "b": 12
+     },
+     {
+      "a": 6,
+      "b": 13
+     }
+    ],
+    "lines": "$lLong"
+   },
+   "hints": "$hLong",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mul3x1",
+   "topic": "muldiv",
+   "name": "כפל תלת-ספרתי בחד-ספרתי",
+   "grade": 4.6,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     101,
+     999
+    ],
+    "b": [
+     2,
+     9
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "areaModel",
+    "examples": [
+     {
+      "a": 234,
+      "b": 3
+     },
+     {
+      "a": 125,
+      "b": 4
+     },
+     {
+      "a": 312,
+      "b": 5
+     }
+    ],
+    "lines": "$lArea"
+   },
+   "hints": "$hArea2",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "divLong",
+   "topic": "muldiv",
+   "name": "חילוק ארוך",
+   "grade": 5.0,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     3,
+     9
+    ],
+    "b": [
+     21,
+     199
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "word": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "longDivision",
+    "examples": [
+     {
+      "a": 4,
+      "b": 36
+     },
+     {
+      "a": 6,
+      "b": 53
+     },
+     {
+      "a": 7,
+      "b": 128
+     }
+    ],
+    "lines": "$lLong"
+   },
+   "hints": "$hLong",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "mul2x2",
+   "topic": "muldiv",
+   "name": "כפל דו-ספרתי בדו-ספרתי",
+   "grade": 5.3,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     12,
+     99
+    ],
+    "b": [
+     11,
+     99
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "word": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "areaModel",
+    "examples": [
+     {
+      "a": 23,
+      "b": 14
+     },
+     {
+      "a": 35,
+      "b": 12
+     },
+     {
+      "a": 42,
+      "b": 21
+     }
+    ],
+    "lines": "$lArea"
+   },
+   "hints": "$hArea2",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "orderOps",
+   "topic": "muldiv",
+   "name": "סדר פעולות",
+   "grade": 5.6,
+   "generator": "muldiv",
+   "params": {
+    "op": "x",
+    "a": [
+     2,
+     9
+    ],
+    "b": [
+     2,
+     9
+    ],
+    "stories": "$stories",
+    "order": true
+   },
+   "kinds": {
+    "order": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "orderOps",
+    "examples": [
+     {
+      "a": 3,
+      "b": 4,
+      "x": 5
+     },
+     {
+      "a": 2,
+      "b": 6,
+      "x": 7
+     },
+     {
+      "a": 4,
+      "b": 5,
+      "x": 3
+     }
+    ],
+    "lines": "$lOrder"
+   },
+   "hints": "$hOrder",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "div3by2",
+   "topic": "muldiv",
+   "name": "חילוק במספר דו-ספרתי",
+   "grade": 6.0,
+   "generator": "muldiv",
+   "params": {
+    "op": "÷",
+    "a": [
+     11,
+     25
+    ],
+    "b": [
+     11,
+     40
+    ],
+    "stories": "$stories"
+   },
+   "kinds": {
+    "result": 4,
+    "word": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "longDivision",
+    "examples": [
+     {
+      "a": 12,
+      "b": 21
+     },
+     {
+      "a": 15,
+      "b": 13
+     },
+     {
+      "a": 21,
+      "b": 32
+     }
+    ],
+    "lines": "$lLong"
+   },
+   "hints": "$hLong",
+   "mistakes": "$mistakes"
+  }
+ ]
+}
