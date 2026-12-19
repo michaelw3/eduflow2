@@ -7,7 +7,7 @@ import { easierSkill, levelBounds, pickSkill, skillNear, skillState, topicAccess
 import { DAY, markSeen, seenRecently, type Progress, type WarmupState } from './progress';
 import { learnRules as R } from './rules';
 
-export type Phase = 'intro' | 'placement' | 'learn' | 'train' | 'check' | 'review' | 'passed' | 'done';
+export type Phase = 'intro' | 'placement' | 'learn' | 'together' | 'train' | 'check' | 'review' | 'passed' | 'done';
 
 export interface Step {
   phase: Phase;
@@ -30,6 +30,8 @@ export interface Step {
   coins?: number;
   /** Warm-up progress: questions done and in all (shown in the warm-up banner). */
   warmup?: { done: number; total: number; resumed: boolean; subject: boolean };
+  /** Practice question turned into a solve-together one (the child accepted the companion's offer). */
+  guided?: boolean;
   /** The child seems to be guessing: the companion slows down and the picture hint is open. */
   calm?: boolean;
   /** Plain-language reason for the engine view. */
@@ -76,6 +78,7 @@ export class LearnSession {
   private missesInARow = 0;
   private placementItems = 0;
   private fastMisses = 0;
+  private togetherItems = 0;
   private calmNext = false;
   private stats: Summary = { answers: 0, firstTryRight: 0, coins: 0, tickets: 0, skillsPassed: [], minutes: 0 };
 
@@ -125,7 +128,7 @@ export class LearnSession {
     if (!q || s.resolved || s.phase === 'learn' || s.phase === 'passed' || s.phase === 'done') return s;
     const correct = isRight(q, value);
     const first = s.tries === 0;
-    const unaided = first && s.hintLevel === 0;
+    const unaided = first && s.hintLevel === 0 && s.phase !== 'together' && !s.guided;
 
     if (first) {
       this.stats.answers++;
@@ -176,6 +179,17 @@ export class LearnSession {
     return this.step;
   }
 
+  /** The child accepts "let's solve it together" on a practice question: it becomes a guided one (counts as help). */
+  together(): Step {
+    const s = this.step;
+    if (s.phase !== 'train' || !s.question || s.resolved || s.guided) return s;
+    this.roundHelped = true;
+    this.streak = 0;
+    this.step = { ...s, guided: true, hintLevel: Math.max(1, s.hintLevel) };
+    this.emit('learn.together', { skill: s.skill.id, key: s.question.key });
+    return this.step;
+  }
+
   /** Next hint step (Train only). The fourth step shows the full solution. */
   hint(): Step {
     const s = this.step;
@@ -221,7 +235,12 @@ export class LearnSession {
         return this.step;
       }
       case 'learn':
-        return this.ask('train', s.skill, 'אחרי ההדגמה: מתאמנים עם רמזים');
+        this.togetherItems = 0;
+        return this.ask('together', s.skill, `אחרי ההדגמה: פותרים יחד 1/${R.together.count}`);
+      case 'together':
+        this.togetherItems++;
+        if (this.togetherItems < R.together.count) return this.ask('together', s.skill, `פותרים יחד ${this.togetherItems + 1}/${R.together.count}`);
+        return this.ask('train', s.skill, 'אחרי שפתרנו יחד: מתאמנים לבד, עם רמזים אם צריך');
       case 'train': {
         this.trainItems++;
         if (this.streak >= R.gate.inARow) return this.startRound('check', s.skill);

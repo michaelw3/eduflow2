@@ -36,6 +36,10 @@ export const learnRules = {
   /** Practice gate: 2 right in a row first time without help -> Check; 6 tries -> new Learn example; 4 more -> end on a win. */
   gate: { inARow: 2, relearnAfter: 6, endAfter: 4 },
   check: { count: 4, passShare: 0.75 },
+  /** After the demo: this many questions solved together (step by step, counts as help) before practice. */
+  together: { count: 2 },
+  /** In practice the companion offers "let's solve it together" after this long without an answer. */
+  helpBubble: { idleMs: 15000 },
   /** Wrong answers on one question before the mentor shows the solution. */
   missesToSolution: 2,
   /** Spaced review of passed skills, in days. */

@@ -132,9 +132,18 @@ describe('learning engine', () => {
     let step = s.start();
     expect(step.phase).toBe('learn');
     const skill = step.skill.id;
+    for (let i = 0; i < R.together.count; i++) {
+      step = s.next();
+      expect(step.phase).toBe('together');
+      const before = progress.topics.addsub.level;
+      step = s.answer(step.question!.answer);
+      // Solved together counts as help: the level doesn't move.
+      expect(progress.topics.addsub.level).toBe(before);
+    }
     step = s.next();
     expect(step.phase).toBe('train');
-    for (let i = 0; i < R.gate.inARow; i++) {
+    // Yes/no and < = > count as half a step, so it can take a few more right answers.
+    for (let i = 0; i < R.gate.inARow * 2 && step.phase === 'train'; i++) {
       step = s.answer(step.question!.answer);
       t += 5000;
       step = s.next();
@@ -208,9 +217,11 @@ describe('learning engine', () => {
       if (fast < R.guessing.inARow) step = s.next();
     }
     expect(progress.topics.addsub.guesses).toBe(R.guessing.inARow);
-    for (let i = 0; i < 10 && step.phase !== 'train'; i++) step = s.next();
     step = s.next();
-    for (let i = 0; i < 10 && step.phase !== 'train'; i++) step = s.next();
+    for (let i = 0; i < 20 && !(step.phase === 'train' && step.question && !step.resolved); i++) {
+      if (step.question && !step.resolved) step = s.answer(step.question.answer, 3000);
+      step = s.next();
+    }
     expect(step.calm).toBe(true);
     expect(step.hintLevel).toBe(1);
   });

@@ -18,11 +18,13 @@ import { MathText } from './MathText';
 import { engineView, saveProgressNow, startMission } from '../service';
 import { widgets, type WidgetStep } from '../widgets/registry';
 import { Answers } from './Answers';
+import { FitBox } from '@/ui/FitBox';
+import { learnRules } from '../engine/rules';
 import { useWide } from '@/ui/useWide';
 import { Expression } from './Expression';
 
 const PHASES: { id: string; label: string; match: Step['phase'][] }[] = [
-  { id: 'learn', label: 'לומדים', match: ['learn'] },
+  { id: 'learn', label: 'לומדים', match: ['learn', 'together'] },
   { id: 'train', label: 'מתאמנים', match: ['train', 'placement'] },
   { id: 'check', label: 'בודקים', match: ['check', 'review', 'passed'] }
 ];
@@ -45,6 +47,7 @@ export function Lesson({ path }: { path: string[] }) {
   const [elapsed, setElapsed] = useState(0);
   const [cheer, setCheer] = useState('');
   const shownAt = useRef(0);
+  const [offer, setOffer] = useState(false);
   const wide = useWide();
 
   useEffect(() => {
@@ -73,9 +76,22 @@ export function Lesson({ path }: { path: string[] }) {
     // A calm question (after fast misses) opens with the picture, to slow things down.
     setPicture(!!step.calm);
     setCheer('');
+    setOffer(false);
     shownAt.current = Date.now();
     if (step.question) void speak(fill(step.question.speech, ctx));
   }, [qKey]);
+
+  // Practice: after a while with no answer, the companion offers to solve it together.
+  const guided = !!step && (step.phase === 'together' || !!step.guided);
+  useEffect(() => {
+    if (!step || step.phase !== 'train' || step.resolved || step.guided || offer) return;
+    if (step.result === 'wrong') {
+      setOffer(true);
+      return;
+    }
+    const t = setTimeout(() => setOffer(true), learnRules.helpBubble.idleMs);
+    return () => clearTimeout(t);
+  }, [qKey, step?.result, step?.resolved, step?.guided]);
 
   const exampleInfo = useMemo(() => {
     if (!step || step.phase !== 'learn' || !step.example) return null;
@@ -125,6 +141,21 @@ export function Lesson({ path }: { path: string[] }) {
     update(session.next());
   };
 
+  const onTogether = () => {
+    play('pop');
+    setOffer(false);
+    setLearnStep('intro');
+    setAuto(0);
+    update(session.together());
+  };
+
+  /** Solving together: the companion reads the skill's lines with this question's numbers. */
+  const onTogetherStep = (s: WidgetStep) => {
+    setLearnStep(s);
+    const line = togetherLine(step, s, ctx);
+    if (line) void speak(line);
+  };
+
   const onLearnStep = (s: WidgetStep) => {
     setLearnStep(s);
     const line = step.skill.learn.lines[s];
@@ -138,7 +169,7 @@ export function Lesson({ path }: { path: string[] }) {
 
   if (step.phase === 'done') return <Done step={step} session={session} creature={creature} ctx={ctx} />;
 
-  const say = mentorLine(step, ctx, learnStep, exampleInfo?.vars, cheer);
+  const say = guided && !step.resolved && !step.result ? togetherLine(step, learnStep, ctx) : mentorLine(step, ctx, learnStep, exampleInfo?.vars, cheer);
   const mood: Mood = step.phase === 'passed' ? 'cheer' : step.result === 'right' ? 'cheer' : step.result === 'wrong' || step.result === 'solution' ? 'comfort' : step.phase === 'learn' ? 'curious' : 'idle';
   const phaseId = PHASES.find((p) => p.match.includes(step.phase))?.id;
   const q = step.question;
@@ -164,6 +195,12 @@ export function Lesson({ path }: { path: string[] }) {
           {fill('{g:תראה|תראי} לי את הצעד הבא', ctx)}
         </button>
       );
+  } else if (guided && !step.resolved && learnStep !== 'result') {
+    bottom = (
+      <button class="btn block secondary" onClick={() => setAuto((a) => a + 1)}>
+        {fill('{g:תראה|תראי} לי את הצעד הבא', ctx)}
+      </button>
+    );
   } else if (step.phase === 'passed') {
     bottom = (
       <button class="btn block" onClick={onNext}>
@@ -258,7 +295,23 @@ export function Lesson({ path }: { path: string[] }) {
           </div>
         )}
 
-        {q && step.phase !== 'learn' && step.phase !== 'passed' && (
+        {q && guided && Widget && (
+          <>
+            <div class="together-q">
+              {q.prompt && !q.expr && <div class="lesson-prompt"><MathText text={keepNumbers(fill(q.prompt, ctx))} /></div>}
+              {q.expr && <Expression expr={q.expr} value={shownAnswer ?? (q.answerMode === 'pad' ? typed || undefined : undefined)} />}
+              {q.expr && q.prompt && <div class="lesson-sub">{fill(q.prompt, ctx)}</div>}
+            </div>
+            <FitBox class="lesson-widget">
+              <Widget.component key={`${qKey}|${step.resolved ? 'show' : 'together'}`} vars={q.vars} mode={step.resolved ? 'show' : 'together'} auto={auto} onStep={onTogetherStep} />
+            </FitBox>
+            {(learnStep === 'result' || step.resolved) && (
+              <Answers q={q} picked={picked} resolved={step.resolved} result={step.result} typed={typed} setTyped={setTyped} onAnswer={onAnswer} />
+            )}
+          </>
+        )}
+
+        {q && !guided && step.phase !== 'learn' && step.phase !== 'passed' && (
           <>
             {step.round && (
               <div class="round-dots" dir="ltr" aria-label={`שאלה ${Math.min(step.round.done + 1, step.round.total)} מתוך ${step.round.total}`}>
@@ -273,6 +326,12 @@ export function Lesson({ path }: { path: string[] }) {
             {q.expr && q.prompt && <div class="lesson-sub">{fill(q.prompt, ctx)}</div>}
             <Answers q={q} picked={picked} resolved={step.resolved} result={step.result} typed={typed} setTyped={setTyped} onAnswer={onAnswer} />
           </>
+        )}
+
+        {offer && step.phase === 'train' && !step.resolved && !step.guided && (
+          <button class="help-bubble" onClick={onTogether}>
+            {fill('רוצה שנפתור את זה יחד?', ctx)}
+          </button>
         )}
 
         {engineView.value && (
@@ -299,6 +358,20 @@ export function Lesson({ path }: { path: string[] }) {
       )}
     </div>
   );
+}
+
+/** What the companion says while solving together: the skill's own lines with this question's numbers. */
+function togetherLine(step: Step, at: WidgetStep, ctx: TextContext): string {
+  const q = step.question;
+  if (!q) return '';
+  const lines = step.skill.learn.lines;
+  const f = (t: string) => fill(fillVars(t, q.vars), ctx);
+  const ok = (t?: string) => (t && !/\{\w+\}/.test(fillVars(t, q.vars)) ? f(t) : '');
+  if (at === 'result') return f('עכשיו הצעד האחרון שלך: מה התשובה?');
+  const first = step.phase === 'together' && step.tries === 0 ? 'פותרים יחד! ' : '';
+  if (at === 'rest') return ok(lines.rest) || ok(lines.act) || f('יפה, ממשיכים. {g:גע|געי} בציור לצעד הבא.');
+  if (at === 'act') return ok(lines.act) || f('יפה! עוד צעד.');
+  return first + (ok(lines.act) || ok(lines.intro) || f('{g:גע|געי} בציור, צעד אחרי צעד.'));
 }
 
 /** The warm-up banner: stays on top for the whole warm-up, so it's clear this happens only once. */
