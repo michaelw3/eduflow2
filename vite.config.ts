@@ -4,14 +4,15 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 
-// Pull-request previews set PREVIEW=pr-<number>: their own data, name and colour, installable side by side.
+// The test copy (latest pull request, at /test/) sets PREVIEW=test: its own data, name and colour.
 const preview = process.env.PREVIEW ?? '';
+const testPr = process.env.TEST_PR ?? '';
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 // Relative base so the same build works on GitHub Pages (/eduflow2/) and inside the Android app.
 export default defineConfig({
   base: './',
-  define: { __APP_VERSION__: JSON.stringify(pkg.version), __PREVIEW__: JSON.stringify(preview) },
+  define: { __APP_VERSION__: JSON.stringify(pkg.version), __PREVIEW__: JSON.stringify(preview), __TEST_PR__: JSON.stringify(testPr) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [
     preact(),
@@ -20,8 +21,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icons/*.png', 'icons/*.svg'],
       manifest: {
-        name: preview ? `EduFlow ${preview.toUpperCase()}` : 'EduFlow',
-        short_name: preview ? `EduFlow ${preview.replace('pr-', '#')}` : 'EduFlow',
+        name: preview ? 'EduFlow Test' : 'EduFlow',
+        short_name: preview ? 'EduFlow Test' : 'EduFlow',
         description: 'לומדים, מתאמנים ומשחקים עם חבר שמח',
         lang: 'he',
         dir: 'rtl',
@@ -41,8 +42,8 @@ export default defineConfig({
         // Everything the app needs is precached, so it works fully offline after the first visit.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,mp3,ogg}'],
         navigateFallback: 'index.html',
-        // Previews live under /pr-<n>/ inside the live app's scope: let them load their own page.
-        navigateFallbackDenylist: [/\/pr-\d+\//],
+        // The test copy lives under /test/ inside the live app's scope: let it load its own page.
+        navigateFallbackDenylist: [/\/test\//, /\/pr-\d+\//],
         // A new version takes over right away (vite-plugin-pwa no longer adds these by itself).
         skipWaiting: true,
         clientsClaim: true

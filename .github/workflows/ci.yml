@@ -3,13 +3,12 @@ name: Checks and web app
 # Light on purpose (free plan): about 1 minute per run, no Android build, no stored artifacts.
 # - Every push to main and every pull request: type check, tests, web build.
 # - Push to main: publish the app at the root of the gh-pages branch (the live site).
-# - Pull request: publish a preview at /pr-<number>/ so it can be tried on a phone before merging.
-#   The preview keeps its own data and is deleted when the pull request is merged or closed.
+# - Pull request: publish it at /test/ (one fixed test address, installed as "EduFlow Test" with its own
+#   data), so it can be tried on a phone before merging. The latest pull request build wins.
 on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened, closed]
 
 permissions:
   contents: read
@@ -20,7 +19,6 @@ concurrency:
 
 jobs:
   check:
-    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -37,7 +35,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          PREVIEW: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || '' }}
+          PREVIEW: ${{ github.event_name == 'pull_request' && 'test' || '' }}
+          TEST_PR: ${{ github.event_name == 'pull_request' && github.event.number || '' }}
 
       - name: Build the live app too, the first time the site branch is made
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
@@ -55,18 +54,5 @@ jobs:
       - name: Publish to the site branch
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         env:
-          TARGET: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || '' }}
+          TARGET: ${{ github.event_name == 'pull_request' && 'test' || '' }}
         run: bash scripts/publish-site.sh "$TARGET"
-
-  remove-preview:
-    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.ref }}
-          sparse-checkout: scripts
-      - run: bash scripts/publish-site.sh "pr-${{ github.event.number }}" --remove
