@@ -1,0 +1,116 @@
+{
+ "id": "math.core",
+ "kind": "subject",
+ "version": 1,
+ "order": 10,
+ "title": "Math subject and its Ministry of Education topics",
+ "subjects": [
+  {
+   "id": "math",
+   "name": "מתמטיקה",
+   "order": 1,
+   "color": "#5B3FD9"
+  }
+ ],
+ "topics": [
+  {
+   "id": "numbers",
+   "subject": "math",
+   "name": "מספרים וערך המקום",
+   "order": 1,
+   "from": 1,
+   "to": 6.99,
+   "icon": "hash"
+  },
+  {
+   "id": "addsub",
+   "subject": "math",
+   "name": "חיבור וחיסור",
+   "order": 2,
+   "from": 1,
+   "to": 4.99,
+   "icon": "plusminus"
+  },
+  {
+   "id": "muldiv",
+   "subject": "math",
+   "name": "כפל וחילוק",
+   "order": 3,
+   "from": 2,
+   "to": 6.99,
+   "icon": "times",
+   "gates": [
+    {
+     "topic": "addsub",
+     "level": 2.0
+    }
+   ]
+  },
+  {
+   "id": "fractions",
+   "subject": "math",
+   "name": "שברים פשוטים",
+   "order": 4,
+   "from": 3,
+   "to": 6.99,
+   "icon": "fraction",
+   "gates": [
+    {
+     "topic": "muldiv",
+     "level": 3.0
+    }
+   ]
+  },
+  {
+   "id": "decimals",
+   "subject": "math",
+   "name": "עשרוניים, אחוזים ויחס",
+   "order": 5,
+   "from": 4,
+   "to": 6.99,
+   "icon": "percent",
+   "gates": [
+    {
+     "topic": "fractions",
+     "level": 4.0
+    }
+   ]
+  },
+  {
+   "id": "wordproblems",
+   "subject": "math",
+   "name": "בעיות מילוליות",
+   "order": 6,
+   "from": 1,
+   "to": 6.99,
+   "icon": "book"
+  },
+  {
+   "id": "data",
+   "subject": "math",
+   "name": "חקר נתונים והסתברות",
+   "order": 7,
+   "from": 2,
+   "to": 6.99,
+   "icon": "chart"
+  },
+  {
+   "id": "geometry",
+   "subject": "math",
+   "name": "גאומטריה",
+   "order": 8,
+   "from": 1,
+   "to": 6.99,
+   "icon": "shape"
+  },
+  {
+   "id": "measure",
+   "subject": "math",
+   "name": "מדידות",
+   "order": 9,
+   "from": 1,
+   "to": 6.99,
+   "icon": "ruler"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { activeChild } from '@/app/state';
+import { go } from '@/app/router';
+import { toggleSound } from '@/app/state';
+import { world } from '@/world/catalog';
+import { Companion } from '@/companion/Companion';
+import type { Mood } from '@/companion/types';
+import { fill, pickLine, type TextContext } from '@/i18n/text';
+import { play, soundOn } from '@/core/audio/sound';
+import { speak, stopSpeaking } from '@/core/audio/voice';
+import { buzz } from '@/core/haptics';
+import { Icon, CoinIcon, TicketIcon } from '@/ui/icons';
+import { learnCatalog } from '../catalog';
+import { generators } from '../generators/registry';
+import { fillVars, type LearnSession, type Step } from '../engine/session';
+import { engineView, saveProgressNow, startMission } from '../service';
+import { widgets, type WidgetStep } from '../widgets/registry';
+import { Answers } from './Answers';
+import { useWide } from '@/ui/useWide';
+import { Expression } from './Expression';
+
+const PHASES: { id: string; label: string; match: Step['phase'][] }[] = [
+  { id: 'learn', label: 'לומדים', match: ['learn'] },
+  { id: 'train', label: 'מתאמנים', match: ['train', 'placement'] },
+  { id: 'check', label: 'בודקים', match: ['check', 'review', 'passed'] }
+];
+
+/** The mission screen: one continuous, time-boxed run inside a topic. Never scrolls. */
+export function Lesson({ path }: { path: string[] }) {
+  const topicId = path[0] ?? '';
+  const child = activeChild.value!;
+  const creature = world.creature(child.companionId) ?? world.starters()[0];
+  const ctx: TextContext = { name: child.name, addressing: child.addressing, me: creature.name, creature: creature.pronoun };
+  const topic = learnCatalog.topic(topicId);
+
+  const sessionRef = useRef<LearnSession | null>(null);
+  const [step, setStep] = useState<Step | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [typed, setTyped] = useState('');
+  const [learnStep, setLearnStep] = useState<WidgetStep>('intro');
+  const [auto, setAuto] = useState(0);
+  const [picture, setPicture] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [cheer, setCheer] = useState('');
+  const wide = useWide();
+
+  useEffect(() => {
+    if (!topic || !learnCatalog.skills(topicId).length) return;
+    const s = startMission(topicId);
+    sessionRef.current = s;
+    setStep(s.start());
+    const t = setInterval(() => setElapsed(s.elapsedMs), 1000);
+    return () => {
+      clearInterval(t);
+      void stopSpeaking();
+      if (s.step.phase !== 'done') {
+        s.finish();
+        void saveProgressNow();
+      }
+    };
+  }, [topicId]);
+
+  // A new question or Learn scene resets the per-question state and reads it aloud.
+  const qKey = step ? `${step.phase}|${step.question?.key ?? ''}|${step.example ? JSON.stringify(step.example) : ''}|${step.skill.id}` : '';
+  useEffect(() => {
+    if (!step) return;
+    setPicked([]);
+    setTyped('');
+    setLearnStep('intro');
+    setPicture(false);
+    setCheer('');
+    if (step.question) void speak(step.question.speech);
+  }, [qKey]);
+
+  const exampleInfo = useMemo(() => {
+    if (!step || step.phase !== 'learn' || !step.example) return null;
+    return generators.require(step.skill.generator).example(step.skill, step.example);
+  }, [qKey]);
+
+  if (!topic) return <Missing />;
+  if (!learnCatalog.skills(topicId).length) return <Missing soon />;
+  if (!step) return null;
+  const session = sessionRef.current!;
+  const minutes = session.minutes;
+  const progressPct = Math.min(100, (elapsed / (minutes * 60_000)) * 100);
+
+  const update = (next: Step) => setStep({ ...next });
+
+  const onAnswer = (value: string) => {
+    if (!step.question || step.resolved || picked.includes(value)) return;
+    const res = session.answer(value);
+    const right = value === step.question.answer;
+    setPicked((p) => [...p, value]);
+    if (right) {
+      play('happy');
+      void buzz();
+      const line = fill(pickLine(creature.lines.cheer), ctx);
+      setCheer(line);
+      void speak(line);
+    } else {
+      play('soft');
+      if (res.result === 'solution') void speak(fill(fillVars(step.skill.hints[3], step.question.vars), ctx));
+      else if (res.mistake) void speak(fill(fillVars(res.mistake, step.question.vars), ctx));
+    }
+    update(res);
+  };
+
+  const onHint = () => {
+    const res = session.hint();
+    if (res.hintLevel === 2) setPicture(true);
+    const text = step.skill.hints[res.hintLevel - 1];
+    if (text && step.question) void speak(fill(fillVars(text, step.question.vars), ctx));
+    play('pop');
+    update(res);
+  };
+
+  const onNext = () => {
+    play('tap');
+    void stopSpeaking();
+    update(session.next());
+  };
+
+  const onLearnStep = (s: WidgetStep) => {
+    setLearnStep(s);
+    const line = step.skill.learn.lines[s];
+    if (line && exampleInfo) void speak(fill(fillVars(line, exampleInfo.vars), ctx));
+  };
+
+  const leave = () => {
+    play('tap');
+    go('/home');
+  };
+
+  if (step.phase === 'done') return <Done step={step} session={session} creature={creature} ctx={ctx} />;
+
+  const say = mentorLine(step, ctx, learnStep, exampleInfo?.vars, cheer);
+  const mood: Mood = step.phase === 'passed' ? 'cheer' : step.result === 'right' ? 'cheer' : step.result === 'wrong' || step.result === 'solution' ? 'comfort' : step.phase === 'learn' ? 'curious' : 'idle';
+  const phaseId = PHASES.find((p) => p.match.includes(step.phase))?.id;
+  const Widget = widgets.get(step.skill.learn.widget);
+  const q = step.question;
+  const shownAnswer = q && (step.result === 'right' || step.result === 'solution') ? q.answer : undefined;
+
+  let bottom: preact.JSX.Element | null = null;
+  if (step.phase === 'learn') {
+    bottom =
+      learnStep === 'result' ? (
+        <button class="btn block" onClick={onNext}>
+          {fill('עכשיו אני {g:מנסה|מנסה}', ctx)}
+        </button>
+      ) : (
+        <button class="btn block secondary" onClick={() => setAuto((a) => a + 1)}>
+          {fill('{g:תראה|תראי} לי את הצעד הבא', ctx)}
+        </button>
+      );
+  } else if (step.phase === 'passed') {
+    bottom = (
+      <button class="btn block" onClick={onNext}>
+        ממשיכים
+      </button>
+    );
+  } else if (step.resolved) {
+    bottom = (
+      <button class="btn block" onClick={onNext}>
+        הלאה
+      </button>
+    );
+  } else if (step.phase === 'train') {
+    bottom = (
+      <div class="row lesson-help">
+        <button class="btn block hint-btn" onClick={onHint}>
+          <Icon name="bulb" /> {fill(step.hintLevel ? 'עוד רמז' : '{me}, רמז?', ctx)}
+        </button>
+        {step.hintLevel >= 2 && Widget && (
+          <button class="icon-btn big" aria-label="לראות את הציור" onClick={() => setPicture(true)}>
+            <Icon name="image" />
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div class="lesson">
+      <div class="lesson-top">
+        <button class="icon-btn" aria-label="יציאה מהמשימה" onClick={leave}>
+          <Icon name="close" />
+        </button>
+        <div class="lesson-bar" role="progressbar" aria-label="זמן המשימה" aria-valuenow={Math.round(progressPct)} aria-valuemin={0} aria-valuemax={100}>
+          <div style={{ width: `${progressPct}%` }} />
+        </div>
+        <button class="icon-btn" aria-label={soundOn.value ? 'כיבוי צלילים' : 'הפעלת צלילים'} onClick={() => void toggleSound()}>
+          <Icon name={soundOn.value ? 'soundOn' : 'soundOff'} />
+        </button>
+      </div>
+
+      <div class="lesson-phases" aria-hidden="true">
+        {step.phase === 'placement' ? (
+          <span class="on wide">חימום קצר</span>
+        ) : (
+          PHASES.map((p) => (
+            <span key={p.id} class={p.id === phaseId ? 'on' : ''}>
+              {step.phase === 'review' && p.id === 'check' ? 'חזרה' : p.label}
+            </span>
+          ))
+        )}
+      </div>
+
+      <div class="lesson-mentor">
+        <Companion creature={creature} mood={mood} size={wide ? 96 : 68} />
+        <div class="bubble lesson-bubble" aria-live="polite">
+          {say}
+        </div>
+      </div>
+
+      <div class="lesson-card">
+        {step.phase === 'learn' && exampleInfo && Widget && (
+          <>
+            <Expression expr={exampleInfo.expr} value={learnStep === 'result' ? String(exampleInfo.vars.ans) : undefined} />
+            <div class="lesson-widget-label">{Widget.label}</div>
+            <div class="lesson-widget">
+              <Widget.component key={qKey} vars={exampleInfo.vars} mode="learn" auto={auto} onStep={onLearnStep} />
+            </div>
+            {learnStep !== 'result' && step.skill.learn.lines.act && <div class="lesson-act">{fill(fillVars(step.skill.learn.lines.act, exampleInfo.vars), ctx)}</div>}
+          </>
+        )}
+
+        {step.phase === 'passed' && (
+          <div class="lesson-passed pop">
+            <div class="chest" aria-hidden="true">
+              <CoinIcon />
+            </div>
+            <div class="big-num" dir="ltr">+{step.coins}</div>
+            <div class="title">{step.skill.name}</div>
+          </div>
+        )}
+
+        {q && step.phase !== 'learn' && step.phase !== 'passed' && (
+          <>
+            {step.round && (
+              <div class="round-dots" dir="ltr" aria-label={`שאלה ${Math.min(step.round.done + 1, step.round.total)} מתוך ${step.round.total}`}>
+                {Array.from({ length: step.round.total }, (_, i) => (
+                  <span key={i} class={i < step.round!.done ? 'done' : i === step.round!.done ? 'now' : ''} />
+                ))}
+              </div>
+            )}
+            {q.prompt && !q.expr && <div class="lesson-prompt">{keepNumbers(q.prompt)}</div>}
+            {q.expr && <Expression expr={q.expr} value={shownAnswer ?? (q.answerMode === 'pad' ? typed || undefined : undefined)} />}
+            {q.expr && q.prompt && <div class="lesson-sub">{q.prompt}</div>}
+            <Answers q={q} picked={picked} resolved={step.resolved} result={step.result} typed={typed} setTyped={setTyped} onAnswer={onAnswer} />
+          </>
+        )}
+
+        {engineView.value && (
+          <div class="engine-line" dir="rtl">
+            {step.why} · {step.skill.id}
+          </div>
+        )}
+      </div>
+
+      <div class="lesson-bottom">{bottom}</div>
+
+      {picture && q && Widget && (
+        <div class="sheet-backdrop" onClick={() => setPicture(false)}>
+          <div class="sheet lesson-picture" role="dialog" aria-modal="true" aria-label={Widget.label}>
+            <div class="row between">
+              <h2 class="title">{Widget.label}</h2>
+              <button class="link-btn" onClick={() => setPicture(false)}>
+                סגירה
+              </button>
+            </div>
+            <Widget.component vars={q.vars} mode="show" />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Keeps a number on the same line as the word before it, so Hebrew sentences don't wrap oddly around digits. */
+const keepNumbers = (text: string) => text.replace(/ (\d)/g, '\u00a0$1').replace(/(\d) /g, '$1\u00a0');
+
+function mentorLine(step: Step, ctx: TextContext, learnStep: WidgetStep, exampleVars: Record<string, number | string> | undefined, cheer: string): string {
+  const q = step.question;
+  const v = q?.vars ?? exampleVars ?? {};
+  const f = (t: string) => fill(fillVars(t, v), ctx);
+  if (step.phase === 'learn') {
+    const lines = step.skill.learn.lines;
+    const order: WidgetStep[] = learnStep === 'result' ? ['result'] : learnStep === 'rest' ? ['rest', 'intro'] : ['intro'];
+    for (const k of order) if (lines[k]) return f(lines[k]);
+    return '';
+  }
+  if (step.phase === 'passed') return f('כל הכבוד, {name}! למדנו משהו חדש.');
+  if (step.result === 'right') return cheer || f('יפה מאוד!');
+  if (step.result === 'solution') return f(step.skill.hints[3]);
+  if (step.phase === 'placement') {
+    if (step.result === 'wrong') return f('תודה! ממשיכים לשאלה הבאה.');
+    return f('חימום קצר, כדי לדעת מאיפה מתחילים. אין פה טעויות.');
+  }
+  if (step.phase === 'train' && step.hintLevel > 0) return f(step.skill.hints[step.hintLevel - 1]);
+  if (step.result === 'wrong') return step.mistake ? f(step.mistake) : f('כמעט! {g:נסה|נסי} עוד פעם.');
+  if (step.phase === 'check') return f('עכשיו אני רק {c:מסתכל|מסתכלת}. {g:אתה יכול|את יכולה}!');
+  if (step.phase === 'review') return f('חזרה קצרה על משהו שכבר למדנו.');
+  return f('תורך! {g:נסה|נסי} בעצמך, אני פה אם צריך.');
+}
+
+function Done({ step, session, creature, ctx }: { step: Step; session: LearnSession; creature: ReturnType<typeof world.starters>[number]; ctx: TextContext }) {
+  const s = session.summary;
+  useEffect(() => {
+    play('unlock');
+    void speak(fill('סיימנו את המשימה! כל הכבוד, {name}.', ctx));
+  }, []);
+  return (
+    <div class="lesson lesson-done">
+      <div class="lesson-done-pet">
+        <Companion creature={creature} mood="cheer" size={150} />
+      </div>
+      <h1 class="big-title center">{fill('סיימנו! כל הכבוד, {name}', ctx)}</h1>
+      <div class="done-stats">
+        <div class="card center">
+          <div class="big-num">{s.answers}</div>
+          <div class="small muted">שאלות</div>
+        </div>
+        <div class="card center">
+          <div class="big-num row" style={{ justifyContent: 'center', gap: '6px' }}>
+            <CoinIcon /> {s.coins}
+          </div>
+          <div class="small muted">מטבעות</div>
+        </div>
+        {s.tickets > 0 && (
+          <div class="card center">
+            <div class="big-num row" style={{ justifyContent: 'center', gap: '6px' }}>
+              <TicketIcon /> {s.tickets}
+            </div>
+            <div class="small muted">כרטיס למשחקים</div>
+          </div>
+        )}
+      </div>
+      <div class="lesson-bottom">
+        <button class="btn block" onClick={() => go('/home')}>
+          חזרה הביתה
+        </button>
+      </div>
+      <span hidden>{step.why}</span>
+    </div>
+  );
+}
+
+function Missing({ soon }: { soon?: boolean }) {
+  return (
+    <div class="lesson lesson-done">
+      <h1 class="big-title center">{soon ? 'הנושא הזה בדרך' : 'לא מצאנו את הנושא'}</h1>
+      <div class="lesson-bottom">
+        <button class="btn block" onClick={() => go('/map')}>
+          למפת הנושאים
+        </button>
+      </div>
+    </div>
+  );
+}

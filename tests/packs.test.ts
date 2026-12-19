@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import '@/world/catalog';
+import '@/learn/catalog';
+import '@/learn/generators/arith';
 import { loadPacks } from '@/core/packs/packs';
 import { bundledPackFiles } from '@/core/packs/bundled';
 import { world } from '@/world/catalog';

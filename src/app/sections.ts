@@ -18,3 +18,16 @@ export interface Section {
 export const sections = new Registry<Section>('sections');
 
 export const orderedSections = () => sections.all().sort((a, b) => a.order - b.order);
+
+/**
+ * Full-screen pages outside the navigation (a lesson, a game). Routed by their first path part,
+ * e.g. "#/lesson/addsub" opens the "lesson" screen with path ["addsub"].
+ */
+export const fullScreens = new Registry<ComponentType<{ path: string[] }>>('full screens');
+
+/** Cards in the parent area added by features (learning, tasks...), shown in order after "children". */
+export interface ParentPanel {
+  order: number;
+  component: ComponentType;
+}
+export const parentPanels = new Registry<ParentPanel>('parent panels');

@@ -43,6 +43,8 @@ export interface Child extends SyncMeta {
   companionId: string;
   /** Creatures the child owns (the first one is free). */
   ownedCompanions: string[];
+  /** Topics a parent asked to focus on (the engine picks only from these until they are strong). */
+  focusTopics?: string[];
 }
 
 /** One line in the event log: who did what, when. Uploading this log is how sync will work. */
