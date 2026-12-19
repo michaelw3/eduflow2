@@ -1,0 +1,717 @@
+{
+ "id": "math.measure",
+ "kind": "subject",
+ "version": 1,
+ "order": 45,
+ "title": "Measurement, grades 1-6",
+ "shared": {
+  "mistakes": {
+   "hourOff": "{g:בדוק|בדקי} שוב את השעה.",
+   "hourShort": "{g:בדוק|בדקי} שוב כמה שעות עברו.",
+   "handsSwapped": "התבלבלנו בין המחוגים: הקצר מראה שעה, הארוך מראה דקות.",
+   "minuteNumber": "כל מספר בשעון שווה 5 דקות למחוג הארוך.",
+   "hundred": "בשעה יש 60 דקות, לא 100.",
+   "readEnd": "העיפרון לא מתחיל ב-0. צריך לחסר את ההתחלה.",
+   "countedTicks": "סופרים את הרווחים בין הקווים, לא את הקווים.",
+   "wrongWay": "התהפך: מגדולים לקטנים כופלים, ומקטנים לגדולים מחלקים.",
+   "tenOff": "{g:בדוק|בדקי} כמה {small} יש ב{oneFrom} אחד.",
+   "tenOffDown": "{g:בדוק|בדקי} כמה {small} יש ב{oneFrom} אחד.",
+   "forgotMinutes": "שכחנו להוסיף את הדקות.",
+   "concat": "לא כותבים את המספרים אחד ליד השני. כופלים את השעות ב-60.",
+   "counted": "ספרנו כמה מטבעות יש. כמה הם שווים?",
+   "missedOne": "שכחנו מטבע אחד.",
+   "added": "בעודף מחסרים, לא מחברים.",
+   "offTen": "{g:בדוק|בדקי} שוב את העשרות.",
+   "addedUp": "כאן כופלים: מהירות כפול זמן.",
+   "multiplied": "כאן מחלקים, לא כופלים."
+  },
+  "hints": [
+   "{g:חשוב|חשבי} על היחידות.",
+   "בואו נראה את זה.",
+   "{g:בדוק|בדקי} כל שלב.",
+   "התשובה: {ans}."
+  ],
+  "byKind": {
+   "readClock": [
+    "המחוג הקצר מראה את השעה, והמחוג הארוך את הדקות.",
+    "בואו נראה את זה.",
+    "הקצר ליד {h}. הארוך על {handNum}, וכל מספר הוא 5 דקות.",
+    "השעה {ans}."
+   ],
+   "elapsed": [
+    "{g:התחל|התחילי} מ-{sh} {g:והוסף|והוסיפי} את הזמן.",
+    "בואו נראה את זה.",
+    "קודם השעות השלמות, ואחר כך הדקות: {sh} ועוד {durText}.",
+    "סיימנו ב-{ans}."
+   ],
+   "duration": [
+    "כמה זמן עבר מ-{sh} עד {eh}?",
+    "בואו נראה את זה.",
+    "{g:קפוץ|קפצי} עד השעה העגולה ואז {g:המשך|המשיכי}. בשעה יש 60 דקות.",
+    "עברו {ans} דקות."
+   ],
+   "ruler": [
+    "מודדים מההתחלה של העיפרון ועד הסוף שלו.",
+    "בואו נמדוד.",
+    "העיפרון מתחיל ב-{a} ונגמר ב-{b}.",
+    "{b} − {a} = {ans} ס״מ."
+   ],
+   "convert": [
+    "ב{oneFrom} אחד יש {factor} {small}.",
+    "בואו נראה את זה.",
+    "מגדולים לקטנים כופלים, מקטנים לגדולים מחלקים: {op} {factor}.",
+    "{A} {from} = {ans} {to}."
+   ],
+   "timeMix": [
+    "בשעה אחת יש 60 דקות.",
+    "בואו נראה את זה.",
+    "{A} × 60 = {hm}, ועוד {mins}.",
+    "התשובה: {ans} דקות."
+   ],
+   "compareUnits": [
+    "{g:המר|המירי} לאותה יחידה ואז {g:השווה|השווי}.",
+    "בואו נראה את זה.",
+    "{A} {big} = {conv} {small}.",
+    "עכשיו משווים: {ans}."
+   ],
+   "coinsSum": [
+    "{g:התחל|התחילי} מהמטבע הגדול ביותר.",
+    "בואו נספור יחד.",
+    "{g:חבר|חברי} אחד אחד: {coins}.",
+    "יש {sum} ₪."
+   ],
+   "change": [
+    "עודף הוא מה שנשאר מהשטר אחרי התשלום.",
+    "בואו נראה את זה.",
+    "{note} − {price}",
+    "העודף: {ans} ₪."
+   ],
+   "speed": [
+    "מהירות היא כמה ק״מ עוברים בשעה אחת.",
+    "בואו נראה את זה.",
+    "דרך = מהירות × זמן. זמן = דרך ÷ מהירות. מהירות = דרך ÷ זמן.",
+    "התשובה: {ans}."
+   ]
+  },
+  "lClock": {
+   "intro": "המחוג הקצר מראה שעה, והארוך מראה דקות.",
+   "act": "{g:גע|געי} כדי להזיז את המחוג הארוך.",
+   "result": "השעה {ans}!"
+  },
+  "lRuler": {
+   "intro": "מודדים מתחילת הדבר ועד סופו.",
+   "act": "{g:גע|געי} כדי לספור עוד סנטימטר.",
+   "result": "האורך הוא {ans} ס״מ!"
+  },
+  "lConvert": {
+   "intro": "ב{oneFrom} אחד יש {factor} {small}.",
+   "act": "{g:גע|געי} כדי לפרק עוד {big} אחד.",
+   "result": "{A} {from} = {ans} {to}!"
+  },
+  "lCoins": {
+   "intro": "סופרים כסף: מתחילים מהגדול.",
+   "act": "{g:גע|געי} כדי להוסיף עוד מטבע.",
+   "result": "יש {ans} ₪!"
+  },
+  "lSpeed": {
+   "intro": "במהירות {v} קמ״ש עוברים {v} ק״מ בכל שעה.",
+   "act": "{g:גע|געי} כדי להתקדם.",
+   "result": "{t} שעות כפול {v} קמ״ש: {ans} ק״מ!"
+  },
+  "lTimeline": {
+   "intro": "מתחילים ב-{sh}.",
+   "act": "{g:גע|געי} כדי להתקדם בזמן.",
+   "result": "{sh} ועוד {durText} זה {ans}!"
+  }
+ },
+ "skills": [
+  {
+   "id": "clockHalf",
+   "topic": "measure",
+   "name": "שעון: שעות שלמות וחצאים, וסרגל",
+   "grade": 1.0,
+   "generator": "measure",
+   "params": {
+    "step": 30,
+    "ruler": 25
+   },
+   "kinds": {
+    "readClock": 2,
+    "ruler": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "h": 3,
+      "m": 0
+     },
+     {
+      "h": 7,
+      "m": 30
+     },
+     {
+      "h": 11,
+      "m": 0
+     }
+    ],
+    "lines": "$lClock"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readClock": "$byKind.readClock",
+    "ruler": "$byKind.ruler"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "clockQuarter",
+   "topic": "measure",
+   "name": "שעון: רבעי שעה",
+   "grade": 1.5,
+   "generator": "measure",
+   "params": {
+    "step": 15,
+    "ruler": 25
+   },
+   "kinds": {
+    "readClock": 2,
+    "ruler": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "h": 4,
+      "m": 15
+     },
+     {
+      "h": 9,
+      "m": 45
+     },
+     {
+      "h": 2,
+      "m": 30
+     }
+    ],
+    "lines": "$lClock"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readClock": "$byKind.readClock",
+    "ruler": "$byKind.ruler"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "money1",
+   "topic": "measure",
+   "name": "כסף: שקלים",
+   "grade": 2.0,
+   "generator": "measure",
+   "params": {
+    "coins": [
+     10,
+     5,
+     2,
+     1
+    ],
+    "notes": [
+     20,
+     50
+    ],
+    "learn": "coins"
+   },
+   "kinds": {
+    "coinsSum": 2,
+    "change": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "c1": 10,
+      "c2": 5,
+      "c3": 2
+     },
+     {
+      "c1": 5,
+      "c2": 2,
+      "c3": 1
+     },
+     {
+      "c1": 10,
+      "c2": 10,
+      "c3": 1
+     }
+    ],
+    "lines": "$lCoins"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "coinsSum": "$byKind.coinsSum",
+    "change": "$byKind.change"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "clock5",
+   "topic": "measure",
+   "name": "שעון: כל 5 דקות",
+   "grade": 2.5,
+   "generator": "measure",
+   "params": {
+    "step": 5
+   },
+   "kinds": {
+    "readClock": 3,
+    "elapsed": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "h": 2,
+      "m": 20
+     },
+     {
+      "h": 6,
+      "m": 35
+     },
+     {
+      "h": 8,
+      "m": 50
+     }
+    ],
+    "lines": "$lClock"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readClock": "$byKind.readClock",
+    "elapsed": "$byKind.elapsed"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "length",
+   "topic": "measure",
+   "name": "יחידות אורך",
+   "grade": 3.0,
+   "generator": "measure",
+   "params": {
+    "pairs": [
+     "מ׳>ס״מ",
+     "ס״מ>מ״מ",
+     "ק״מ>מ׳",
+     "ס״מ>מ׳",
+     "מ׳>ק״מ",
+     "מ״מ>ס״מ"
+    ],
+    "learn": "convert"
+   },
+   "kinds": {
+    "convert": 3,
+    "compareUnits": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "a": 3,
+      "f": 100
+     },
+     {
+      "a": 5,
+      "f": 10
+     },
+     {
+      "a": 2,
+      "f": 100
+     }
+    ],
+    "lines": "$lConvert"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "convert": "$byKind.convert",
+    "compareUnits": "$byKind.compareUnits"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "clock1",
+   "topic": "measure",
+   "name": "שעון: כל דקה",
+   "grade": 3.2,
+   "generator": "measure",
+   "params": {
+    "step": 1
+   },
+   "kinds": {
+    "readClock": 2,
+    "duration": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "h": 4,
+      "m": 7
+     },
+     {
+      "h": 9,
+      "m": 23
+     },
+     {
+      "h": 1,
+      "m": 48
+     }
+    ],
+    "lines": "$lClock"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readClock": "$byKind.readClock",
+    "duration": "$byKind.duration"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "weight",
+   "topic": "measure",
+   "name": "משקל ונפח",
+   "grade": 3.5,
+   "generator": "measure",
+   "params": {
+    "pairs": [
+     "ק״ג>גרם",
+     "ליטר>מ״ל",
+     "גרם>ק״ג",
+     "מ״ל>ליטר",
+     "טון>ק״ג"
+    ],
+    "learn": "convert"
+   },
+   "kinds": {
+    "convert": 3,
+    "compareUnits": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "a": 2,
+      "f": 1000
+     },
+     {
+      "a": 3,
+      "f": 1000
+     },
+     {
+      "a": 5,
+      "f": 1000
+     }
+    ],
+    "lines": "$lConvert"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "convert": "$byKind.convert",
+    "compareUnits": "$byKind.compareUnits"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "elapsed",
+   "topic": "measure",
+   "name": "כמה זמן עבר",
+   "grade": 3.8,
+   "generator": "measure",
+   "params": {
+    "step": 5,
+    "learn": "timeline"
+   },
+   "kinds": {
+    "elapsed": 1,
+    "duration": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "h": 3,
+      "m": 15,
+      "d": 45
+     },
+     {
+      "h": 9,
+      "m": 40,
+      "d": 30
+     },
+     {
+      "h": 4,
+      "m": 50,
+      "d": 75
+     }
+    ],
+    "lines": "$lTimeline"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "elapsed": "$byKind.elapsed",
+    "duration": "$byKind.duration"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "timeUnits",
+   "topic": "measure",
+   "name": "יחידות זמן",
+   "grade": 4.0,
+   "generator": "measure",
+   "params": {
+    "pairs": [
+     "שעות>דקות",
+     "דקות>שניות",
+     "ימים>שעות",
+     "שבועות>ימים",
+     "דקות>שעות",
+     "שניות>דקות"
+    ],
+    "learn": "convert"
+   },
+   "kinds": {
+    "convert": 2,
+    "timeMix": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "a": 2,
+      "f": 60
+     },
+     {
+      "a": 3,
+      "f": 60
+     },
+     {
+      "a": 4,
+      "f": 60
+     }
+    ],
+    "lines": "$lConvert"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "convert": "$byKind.convert",
+    "timeMix": "$byKind.timeMix"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "money2",
+   "topic": "measure",
+   "name": "כסף: שקלים ואגורות",
+   "grade": 4.3,
+   "generator": "measure",
+   "params": {
+    "coins": [
+     50,
+     20,
+     10,
+     5,
+     2,
+     1,
+     0.5,
+     0.1
+    ],
+    "notes": [
+     20,
+     50,
+     100
+    ],
+    "agorot": true,
+    "learn": "coins"
+   },
+   "kinds": {
+    "coinsSum": 1,
+    "change": 2
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "c1": 20,
+      "c2": 5,
+      "c3": 0.5
+     },
+     {
+      "c1": 10,
+      "c2": 2,
+      "c3": 0.1
+     },
+     {
+      "c1": 50,
+      "c2": 1,
+      "c3": 0.5
+     }
+    ],
+    "lines": "$lCoins"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "coinsSum": "$byKind.coinsSum",
+    "change": "$byKind.change"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "unitsDecimal",
+   "topic": "measure",
+   "name": "המרות עם מספרים עשרוניים",
+   "grade": 4.8,
+   "generator": "measure",
+   "params": {
+    "pairs": [
+     "מ׳>ס״מ",
+     "ס״מ>מ״מ",
+     "ק״מ>מ׳",
+     "ס״מ>מ׳",
+     "מ׳>ק״מ",
+     "מ״מ>ס״מ",
+     "ק״ג>גרם",
+     "ליטר>מ״ל",
+     "גרם>ק״ג",
+     "מ״ל>ליטר",
+     "טון>ק״ג"
+    ],
+    "decimals": true,
+    "learn": "convert"
+   },
+   "kinds": {
+    "convert": 3,
+    "compareUnits": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "a": 2,
+      "f": 1000
+     },
+     {
+      "a": 3,
+      "f": 100
+     },
+     {
+      "a": 4,
+      "f": 10
+     }
+    ],
+    "lines": "$lConvert"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "convert": "$byKind.convert",
+    "compareUnits": "$byKind.compareUnits"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "areaUnits",
+   "topic": "measure",
+   "name": "יחידות שטח ונפח",
+   "grade": 5.3,
+   "generator": "measure",
+   "params": {
+    "pairs": [
+     "מ״ר>סמ״ר",
+     "ליטר³>סמ״ק",
+     "מ״ק>ליטר³",
+     "סמ״ק>ליטר³",
+     "סמ״ר>מ״ר"
+    ],
+    "decimals": true,
+    "learn": "convert"
+   },
+   "kinds": {
+    "convert": 3,
+    "compareUnits": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "a": 2,
+      "f": 10000
+     },
+     {
+      "a": 3,
+      "f": 1000
+     },
+     {
+      "a": 1,
+      "f": 10000
+     }
+    ],
+    "lines": "$lConvert"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "convert": "$byKind.convert",
+    "compareUnits": "$byKind.compareUnits"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "speed",
+   "topic": "measure",
+   "name": "מהירות, דרך וזמן",
+   "grade": 5.8,
+   "generator": "measure",
+   "params": {
+    "learn": "speed"
+   },
+   "kinds": {
+    "speed": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "measurePicture",
+    "examples": [
+     {
+      "v": 60,
+      "t": 3
+     },
+     {
+      "v": 5,
+      "t": 2
+     },
+     {
+      "v": 80,
+      "t": 4
+     }
+    ],
+    "lines": "$lSpeed"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "speed": "$byKind.speed"
+   },
+   "mistakes": "$mistakes"
+  }
+ ]
+}

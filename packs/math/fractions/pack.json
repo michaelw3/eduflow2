@@ -1,0 +1,769 @@
+{
+ "id": "math.fractions",
+ "kind": "subject",
+ "version": 1,
+ "order": 25,
+ "title": "Fractions, grades 3-6",
+ "shared": {
+  "mistakes": {
+   "countedUnshaded": "ספרנו את החלקים הלא צבועים. כמה חלקים צבועים?",
+   "shadedOverUnshaded": "המכנה, המספר למטה, הוא כל החלקים, לא רק הלא צבועים.",
+   "flipped": "התהפך: החלקים הצבועים למעלה, וכל החלקים למטה.",
+   "addDen": "את המכנה לא מחברים. החלקים נשארים באותו גודל.",
+   "oneOff": "כמעט! {g:ספור|ספרי} שוב את החלקים.",
+   "addedInstead": "כאן מחסרים, לא מחברים.",
+   "addInstead": "כאן כופלים, לא מוסיפים. בכמה כפלנו את המספר השני?",
+   "sameTop": "גם את המונה צריך לכפול.",
+   "sameBottom": "גם את המכנה צריך לכפול.",
+   "topOnly": "צריך לחלק גם את המונה וגם את המכנה באותו מספר.",
+   "bottomOnly": "צריך לחלק גם את המונה וגם את המכנה באותו מספר.",
+   "onlyOnePart": "זה חלק אחד בלבד. כמה חלקים צריך?",
+   "forgotDivide": "שכחנו לחלק קודם ל-{d} חלקים שווים.",
+   "divByTop": "מחלקים במכנה, המספר שלמטה, ואז כופלים במונה.",
+   "wholeUp": "{g:בדוק|בדקי} שוב כמה שלמים יש.",
+   "remWrong": "{g:בדוק|בדקי} שוב כמה חלקים נשארו.",
+   "swapped": "התבלבלנו בין השלמים לחלקים שנשארו.",
+   "addNum": "קודם כופלים את השלמים במכנה, ואז מוסיפים את המונה.",
+   "noAdd": "שכחנו להוסיף את החלקים שמעבר לשלמים.",
+   "wholeTimesTop": "כופלים את השלמים במכנה, לא במונה.",
+   "addAll": "אי אפשר לחבר מונים ומכנים ישר. צריך מכנה משותף.",
+   "sameDenOnly": "שינינו את המכנה, אבל צריך לשנות גם את המונים.",
+   "bothTimes": "כשכופלים במספר שלם, רק המונה גדל.",
+   "crossMul": "בכפל שברים כופלים מונה במונה ומכנה במכנה.",
+   "multipliedInstead": "בחילוק שברים הופכים את השבר השני ואז כופלים.",
+   "flippedFirst": "הופכים רק את השבר השני."
+  },
+  "hints": [
+   "{g:חשוב|חשבי} על החלקים של השלם.",
+   "בואו נראה את זה.",
+   "{g:בדוק|בדקי} את המונה ואת המכנה.",
+   "התשובה: {ans}."
+  ],
+  "byKind": {
+   "identify": [
+    "כמה חלקים יש בסך הכול? זה המכנה, המספר למטה.",
+    "בואו נראה את זה.",
+    "יש {d} חלקים שווים, ו-{n} מהם צבועים.",
+    "{n} מתוך {d}: {ans}."
+   ],
+   "compare": [
+    "{g:חשוב|חשבי} איזה שבר מכסה יותר מהשלם.",
+    "בואו נראה את שני השברים.",
+    "{tip}",
+    "{x1} {ans} {x2}."
+   ],
+   "equivalent": [
+    "כופלים את המונה ואת המכנה באותו מספר.",
+    "בואו נראה שזה אותו גודל.",
+    "{d} × {k} = {dk}, אז גם {n} × {k}.",
+    "{x1} = {x2}."
+   ],
+   "simplify": [
+    "מחלקים את המונה ואת המכנה באותו מספר.",
+    "בואו נראה שזה אותו גודל.",
+    "{nk} ו-{dk} מתחלקים שניהם ב-{k}.",
+    "{x2} = {ans}."
+   ],
+   "addSame": [
+    "כשהמכנה זהה, {op} רק את המונים.",
+    "בואו נראה את זה.",
+    "{a} {sign} {b} = {s}, והמכנה נשאר {d}.",
+    "התשובה: {ans}."
+   ],
+   "subSame": [
+    "כשהמכנה זהה, {op} רק את המונים.",
+    "בואו נראה את זה.",
+    "{a} {sign} {b} = {s}, והמכנה נשאר {d}.",
+    "התשובה: {ans}."
+   ],
+   "ofNumber": [
+    "מחלקים את {N} ל-{d} חלקים שווים.",
+    "בואו נראה את זה.",
+    "חלק אחד הוא {unit}. לוקחים {n} חלקים.",
+    "{n} × {unit} = {ans}."
+   ],
+   "mixed": [
+    "כמה שלמים יש ב-{x1}? כל {d} חלקים הם שלם אחד.",
+    "בואו נראה את זה.",
+    "{n} ÷ {d} = {w}, ונשארו {r}.",
+    "{x1} = {ans}."
+   ],
+   "toImproper": [
+    "כל שלם הוא {d} חלקים.",
+    "בואו נראה את זה.",
+    "{w} × {d} = {wd}, ועוד {r}.",
+    "יש {ans} חלקים בסך הכול."
+   ],
+   "addDiff": [
+    "אי אפשר לחבר חלקים בגדלים שונים. צריך מכנה משותף.",
+    "בואו נראה את זה.",
+    "המכנה המשותף הוא {L}: {e1} {sign} {e2}.",
+    "התשובה: {ans}."
+   ],
+   "subDiff": [
+    "אי אפשר לחסר חלקים בגדלים שונים. צריך מכנה משותף.",
+    "בואו נראה את זה.",
+    "המכנה המשותף הוא {L}: {e1} {sign} {e2}.",
+    "התשובה: {ans}."
+   ],
+   "mulWhole": [
+    "{N} פעמים {x1}: כמו לחבר אותו {N} פעמים.",
+    "בואו נראה את זה.",
+    "{N} × {a} = {Na}, והמכנה נשאר {b}.",
+    "התשובה: {ans}."
+   ],
+   "mulFrac": [
+    "כופלים מונה במונה ומכנה במכנה.",
+    "בואו נראה את זה בשטח.",
+    "{a} × {c} = {ac}, ו-{b} × {e} = {be}.",
+    "{ac}/{be} = {ans}."
+   ],
+   "divFrac": [
+    "כמה פעמים {x2} נכנס ב-{x1}?",
+    "בואו נראה את זה.",
+    "מחלקים בשבר כמו כופלים בהפוך שלו: {x1} × {inv}.",
+    "התשובה: {ans}."
+   ]
+  },
+  "lParts": {
+   "intro": "מחלקים שלם ל-{d} חלקים שווים.",
+   "act": "{g:גע|געי} כדי לצבוע עוד חלק.",
+   "result": "צבענו {n} מתוך {d} חלקים: {ans}!"
+  },
+  "lCompare": {
+   "intro": "איזה שבר גדול יותר: {x1} או {x2}?",
+   "act": "{g:גע|געי} כדי לצבוע.",
+   "result": "רואים בפסים: {x1} {ans} {x2}!"
+  },
+  "lEquiv": {
+   "intro": "{x1} ו-{x2}: האם זה אותו גודל?",
+   "act": "{g:גע|געי} כדי לצבוע.",
+   "result": "אותו אורך בדיוק! {x1} = {x2}."
+  },
+  "lAdd": {
+   "intro": "מחברים חלקים באותו גודל: {a} ועוד {b}.",
+   "act": "{g:גע|געי} כדי לצבוע.",
+   "result": "{s} חלקים מתוך {d}: {ans}!"
+  },
+  "lOf": {
+   "intro": "מחלקים את {N} ל-{d} חלקים שווים. בכל חלק {unit}.",
+   "act": "{g:גע|געי} כדי לקחת עוד חלק.",
+   "result": "{n} חלקים של {unit}: {ans}!"
+  },
+  "lMixed": {
+   "intro": "כל {d} חלקים הם שלם אחד. כמה שלמים יש ב-{x1}?",
+   "act": "{g:גע|געי} כדי למלא עוד שלם.",
+   "result": "{x1} = {ans}!"
+  },
+  "lCommon": {
+   "intro": "חלקים בגדלים שונים. נחתוך את שניהם לחלקים שווים.",
+   "act": "{g:גע|געי} כדי לצבוע.",
+   "result": "עכשיו אפשר לחבר: {e1} + {e2} = {ans}."
+  },
+  "lArea": {
+   "intro": "{a}/{b} מהעמודות ו-{c}/{e} מהשורות.",
+   "act": "{g:גע|געי} כדי לצבוע.",
+   "result": "החפיפה היא {ac} מתוך {be}: {ans}."
+  },
+  "lDiv": {
+   "intro": "כמה פעמים {x2} נכנס ב-{x1}?",
+   "act": "{g:גע|געי} כדי למדוד עוד חלק.",
+   "result": "{x1} ÷ {x2} = {ans}."
+  }
+ },
+ "skills": [
+  {
+   "id": "fracParts",
+   "topic": "fractions",
+   "name": "חלקים של שלם",
+   "grade": 3.0,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "kinds": {
+    "identify": 3,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 1,
+      "d": 4
+     },
+     {
+      "n": 3,
+      "d": 8
+     },
+     {
+      "n": 2,
+      "d": 3
+     }
+    ],
+    "lines": "$lParts"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "identify": "$byKind.identify",
+    "compare": "$byKind.compare"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracCompare",
+   "topic": "fractions",
+   "name": "השוואת שברים",
+   "grade": 3.5,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "cmp": [
+     "den",
+     "num"
+    ],
+    "learn": "compare"
+   },
+   "kinds": {
+    "compare": 3,
+    "identify": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 2,
+      "d": 5,
+      "n2": 4,
+      "d2": 5
+     },
+     {
+      "n": 1,
+      "d": 3,
+      "n2": 1,
+      "d2": 6
+     },
+     {
+      "n": 3,
+      "d": 4,
+      "n2": 3,
+      "d2": 8
+     }
+    ],
+    "lines": "$lCompare"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "compare": "$byKind.compare",
+    "identify": "$byKind.identify"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracSame",
+   "topic": "fractions",
+   "name": "חיבור וחיסור במכנה זהה",
+   "grade": 4.0,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10,
+     12
+    ],
+    "learn": "add"
+   },
+   "kinds": {
+    "addSame": 1,
+    "subSame": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 2,
+      "d": 7,
+      "b": 3
+     },
+     {
+      "n": 1,
+      "d": 5,
+      "b": 2
+     },
+     {
+      "n": 3,
+      "d": 8,
+      "b": 4
+     }
+    ],
+    "lines": "$lAdd"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "addSame": "$byKind.addSame",
+    "subSame": "$byKind.subSame"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracOf",
+   "topic": "fractions",
+   "name": "שבר מכמות",
+   "grade": 4.2,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ],
+    "maxOf": 80,
+    "learn": "of"
+   },
+   "kinds": {
+    "ofNumber": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 3,
+      "d": 4,
+      "N": 12
+     },
+     {
+      "n": 2,
+      "d": 5,
+      "N": 20
+     },
+     {
+      "n": 2,
+      "d": 3,
+      "N": 15
+     }
+    ],
+    "lines": "$lOf"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "ofNumber": "$byKind.ofNumber"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracEquiv",
+   "topic": "fractions",
+   "name": "שברים שקולים",
+   "grade": 4.5,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10,
+     12
+    ],
+    "k": [
+     2,
+     5
+    ],
+    "learn": "equiv"
+   },
+   "kinds": {
+    "equivalent": 3,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 1,
+      "d": 2,
+      "k": 2
+     },
+     {
+      "n": 2,
+      "d": 3,
+      "k": 2
+     },
+     {
+      "n": 3,
+      "d": 4,
+      "k": 3
+     }
+    ],
+    "lines": "$lEquiv"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "equivalent": "$byKind.equivalent",
+    "compare": "$byKind.compare"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracSimplify",
+   "topic": "fractions",
+   "name": "צמצום שברים",
+   "grade": 4.8,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "k": [
+     2,
+     8
+    ],
+    "learn": "equiv"
+   },
+   "kinds": {
+    "simplify": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 1,
+      "d": 2,
+      "k": 3
+     },
+     {
+      "n": 2,
+      "d": 3,
+      "k": 2
+     },
+     {
+      "n": 3,
+      "d": 4,
+      "k": 2
+     }
+    ],
+    "lines": "$lEquiv"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "simplify": "$byKind.simplify"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracMixed",
+   "topic": "fractions",
+   "name": "מספרים מעורבים",
+   "grade": 5.0,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ],
+    "learn": "mixed"
+   },
+   "kinds": {
+    "mixed": 1,
+    "toImproper": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 7,
+      "d": 3
+     },
+     {
+      "n": 9,
+      "d": 4
+     },
+     {
+      "n": 11,
+      "d": 5
+     }
+    ],
+    "lines": "$lMixed"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "mixed": "$byKind.mixed",
+    "toImproper": "$byKind.toImproper"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracMulWhole",
+   "topic": "fractions",
+   "name": "כפל שבר במספר שלם",
+   "grade": 5.3,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "whole": [
+     2,
+     12
+    ],
+    "learn": "mixed"
+   },
+   "kinds": {
+    "mulWhole": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 6,
+      "d": 4
+     },
+     {
+      "n": 10,
+      "d": 3
+     },
+     {
+      "n": 8,
+      "d": 5
+     }
+    ],
+    "lines": "$lMixed"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "mulWhole": "$byKind.mulWhole"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracDiff",
+   "topic": "fractions",
+   "name": "חיבור וחיסור במכנים שונים",
+   "grade": 5.6,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10,
+     12
+    ],
+    "cmp": [
+     "any"
+    ],
+    "learn": "common"
+   },
+   "kinds": {
+    "addDiff": 2,
+    "subDiff": 2,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 1,
+      "d": 2,
+      "c": 1,
+      "e": 3
+     },
+     {
+      "n": 1,
+      "d": 4,
+      "c": 2,
+      "e": 3
+     },
+     {
+      "n": 2,
+      "d": 5,
+      "c": 1,
+      "e": 2
+     }
+    ],
+    "lines": "$lCommon"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "addDiff": "$byKind.addDiff",
+    "subDiff": "$byKind.subDiff",
+    "compare": "$byKind.compare"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracMul",
+   "topic": "fractions",
+   "name": "כפל שברים",
+   "grade": 6.0,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ],
+    "learn": "area"
+   },
+   "kinds": {
+    "mulFrac": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionArea",
+    "examples": [
+     {
+      "n": 1,
+      "d": 2,
+      "c": 2,
+      "e": 3
+     },
+     {
+      "n": 3,
+      "d": 4,
+      "c": 1,
+      "e": 2
+     },
+     {
+      "n": 2,
+      "d": 3,
+      "c": 3,
+      "e": 5
+     }
+    ],
+    "lines": "$lArea"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "mulFrac": "$byKind.mulFrac"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "fracDiv",
+   "topic": "fractions",
+   "name": "חילוק שברים",
+   "grade": 6.4,
+   "generator": "fraction",
+   "params": {
+    "dens": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10
+    ],
+    "learn": "div"
+   },
+   "kinds": {
+    "divFrac": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "fractionBars",
+    "examples": [
+     {
+      "n": 3,
+      "d": 4,
+      "c": 1,
+      "e": 4
+     },
+     {
+      "n": 1,
+      "d": 2,
+      "c": 1,
+      "e": 6
+     },
+     {
+      "n": 2,
+      "d": 3,
+      "c": 1,
+      "e": 3
+     }
+    ],
+    "lines": "$lDiv"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "divFrac": "$byKind.divFrac"
+   },
+   "mistakes": "$mistakes"
+  }
+ ]
+}

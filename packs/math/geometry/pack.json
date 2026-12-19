@@ -1,0 +1,688 @@
+{
+ "id": "math.geometry",
+ "kind": "subject",
+ "version": 1,
+ "order": 40,
+ "title": "Geometry, grades 1-6",
+ "shared": {
+  "mistakes": {
+   "oneMore": "כמעט! {g:ספור|ספרי} שוב, אולי ספרנו אחת פעמיים.",
+   "oneLess": "כמעט! אולי דילגנו על אחת.",
+   "sidesInstead": "זה מספר הצלעות. ציר סימטריה מחלק את הצורה לשני חצאים זהים.",
+   "half": "{g:בדוק|בדקי} גם קיפולים באלכסון.",
+   "halfWay": "חיברנו רק חצי מהדרך. במלבן יש 4 צלעות.",
+   "area": "זה השטח. היקף הוא הדרך מסביב.",
+   "twoSides": "שכחנו צלע אחת. במלבן יש 4 צלעות.",
+   "missedSide": "שכחנו צלע אחת.",
+   "extraSide": "ספרנו צלע אחת פעמיים.",
+   "perimeter": "זה ההיקף. שטח הוא כמה משבצות יש בפנים.",
+   "wPlusH": "בשטח כופלים אורך ברוחב, לא מחברים.",
+   "from360": "360 מעלות זה במרובע. במשולש הסכום הוא 180.",
+   "from90": "במשולש הסכום הוא 180, לא 90.",
+   "sum": "זה סכום שתי הזוויות. כמה חסר עד 180?",
+   "noHalf": "שכחנו לחלק ב-2.",
+   "sides": "כאן לא מחברים צלעות. צריך בסיס כפול גובה.",
+   "halved": "במקבילית לא מחלקים ב-2.",
+   "same": "{g:בדוק|בדקי}: מבקשים רדיוס או קוטר?",
+   "squared": "קוטר זה רדיוס כפול 2, לא רדיוס כפול רדיוס.",
+   "double": "הרדיוס הוא חצי מהקוטר.",
+   "noTwo": "השתמשנו ברדיוס. ההיקף הוא קוטר כפול π.",
+   "circumference": "זה ההיקף. שטח הוא רדיוס כפול רדיוס כפול π.",
+   "noSquare": "צריך רדיוס כפול רדיוס.",
+   "diameterSquared": "השתמשנו בקוטר. צריך את הרדיוס.",
+   "addedAll": "בנפח כופלים, לא מחברים.",
+   "base": "זו רק שכבה אחת. כמה שכבות יש?",
+   "surface": "זה שטח הפנים. נפח הוא כמה קוביות נכנסות בפנים."
+  },
+  "hints": [
+   "{g:הסתכל|הסתכלי} טוב על הצורה.",
+   "בואו נראה את זה.",
+   "{g:בדוק|בדקי} כל חלק.",
+   "התשובה: {ans}."
+  ],
+  "byKind": {
+   "nameShape": [
+    "{g:ספור|ספרי} את הצלעות ואת הפינות.",
+    "בואו נראה את זה.",
+    "{g:בדוק|בדקי} אם יש לה פינות, וכמה.",
+    "זה {name}."
+   ],
+   "sides": [
+    "{g:גע|געי} בכל אחת ו{g:ספור|ספרי}.",
+    "בואו נספור יחד.",
+    "{g:התחל|התחילי} מפינה אחת ו{g:עבור|עברי} מסביב.",
+    "ל{name} יש {sides} {what}."
+   ],
+   "symmetry": [
+    "ציר סימטריה מקפל את הצורה לשני חצאים שמתאימים בדיוק.",
+    "בואו נראה את זה.",
+    "{g:נסה|נסי} לקפל בדמיון: לאורך, לרוחב ובאלכסון.",
+    "יש {ans} צירי סימטריה."
+   ],
+   "angleType": [
+    "{g:השווה|השווי} לפינה של דף: זו זווית ישרה.",
+    "בואו נשווה לזווית ישרה.",
+    "קטנה מישרה היא חדה, גדולה מישרה היא קהה, וקו ישר הוא זווית שטוחה.",
+    "זו זווית {type}: {deg} מעלות."
+   ],
+   "perimeter": [
+    "היקף הוא הדרך מסביב לצורה.",
+    "בואו נלך מסביב.",
+    "מחברים את כל הצלעות: {lens}.",
+    "ההיקף הוא {sum} ס״מ."
+   ],
+   "areaGrid": [
+    "שטח הוא כמה משבצות יש בתוך הצורה.",
+    "בואו נספור שורה אחרי שורה.",
+    "{g:ספור|ספרי} כמה משבצות בכל שורה ו{g:חבר|חברי}.",
+    "השטח הוא {area} סמ״ר."
+   ],
+   "areaRect": [
+    "שטח מלבן הוא אורך כפול רוחב.",
+    "בואו נראה את המשבצות.",
+    "{w} × {h}",
+    "השטח הוא {area} סמ״ר."
+   ],
+   "missingAngle": [
+    "סכום הזוויות במשולש הוא תמיד 180 מעלות.",
+    "בואו נראה את זה.",
+    "{a} + {b}, וכמה חסר עד 180?",
+    "180 − {a} − {b} = {c}."
+   ],
+   "areaTri": [
+    "שטח משולש הוא חצי ממלבן: בסיס כפול גובה, חלקי 2.",
+    "בואו נראה את הגובה.",
+    "{b} × {h} = {bh}, ועכשיו חצי.",
+    "{bh} ÷ 2 = {ans}."
+   ],
+   "areaPar": [
+    "שטח מקבילית הוא בסיס כפול גובה.",
+    "בואו נראה את הגובה.",
+    "הגובה הוא הקו המקווקו, לא הצלע המשופעת.",
+    "{b} × {h} = {bh}."
+   ],
+   "radius": [
+    "הקוטר עובר דרך המרכז מצד לצד: שני רדיוסים.",
+    "בואו נראה את זה.",
+    "קוטר = רדיוס × 2.",
+    "רדיוס {r}, קוטר {d}."
+   ],
+   "circumference": [
+    "היקף מעגל = קוטר × π.",
+    "בואו נראה את הקוטר.",
+    "הקוטר הוא {d}, ו-π הוא 3.14.",
+    "{d} × 3.14 = {ans}."
+   ],
+   "areaCircle": [
+    "שטח עיגול = רדיוס × רדיוס × π.",
+    "בואו נראה את הרדיוס.",
+    "{r} × {r} = {rr}, ואז כפול 3.14.",
+    "{rr} × 3.14 = {ans}."
+   ],
+   "volume": [
+    "נפח תיבה הוא אורך × רוחב × גובה.",
+    "בואו נמלא את התיבה בשכבות.",
+    "בכל שכבה {lw} קוביות, ויש {h} שכבות.",
+    "{l} × {w} × {h} = {ans}."
+   ]
+  },
+  "lCorners": {
+   "intro": "זה {name}. בואו נספור את הקודקודים, הפינות.",
+   "act": "{g:גע|געי} בצורה כדי לסמן עוד פינה.",
+   "result": "ל{name} יש {sides} קודקודים!"
+  },
+  "lAngle": {
+   "intro": "זווית של {deg} מעלות. נשווה אותה לפינה של דף.",
+   "act": "{g:גע|געי} כדי להשוות.",
+   "result": "זו זווית {type}!"
+  },
+  "lPerimeter": {
+   "intro": "נלך מסביב למלבן ונחבר את הצלעות.",
+   "act": "{g:גע|געי} כדי ללכת עוד צלע.",
+   "result": "ההיקף הוא {sum} ס״מ!"
+  },
+  "lArea": {
+   "intro": "כמה משבצות יש בתוך המלבן?",
+   "act": "{g:גע|געי} כדי למלא עוד שורה.",
+   "result": "{h} שורות של {w}: השטח הוא {area} סמ״ר!"
+  },
+  "lTriangle": {
+   "intro": "במשולש יש שלוש זוויות. כמה הן יחד?",
+   "act": "{g:גע|געי} כדי לגלות עוד זווית.",
+   "result": "{a} + {b} + {c} = 180. תמיד 180!"
+  },
+  "lTriHeight": {
+   "intro": "בסיס {b} וגובה {h}. הגובה יורד ישר למטה.",
+   "act": "{g:גע|געי} כדי לראות.",
+   "result": "שטח המשולש: {b} × {h} ÷ 2 = {ans}!"
+  },
+  "lCircle": {
+   "intro": "מהמרכז לשפה: זה הרדיוס.",
+   "act": "{g:גע|געי} כדי לראות עוד.",
+   "result": "הקוטר הוא שני רדיוסים: {d}!"
+  },
+  "lVolume": {
+   "intro": "נמלא את התיבה בקוביות, שכבה אחרי שכבה.",
+   "act": "{g:גע|געי} כדי להוסיף שכבה.",
+   "result": "{h} שכבות של {lw}: הנפח הוא {ans} סמ״ק!"
+  }
+ },
+ "skills": [
+  {
+   "id": "shapes1",
+   "topic": "geometry",
+   "name": "צורות",
+   "grade": 1.0,
+   "generator": "geo",
+   "params": {
+    "shapes": [
+     "triangle",
+     "square",
+     "rectangle",
+     "circle"
+    ]
+   },
+   "kinds": {
+    "nameShape": 3,
+    "sides": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "shape": 0
+     },
+     {
+      "shape": 1
+     },
+     {
+      "shape": 4
+     }
+    ],
+    "lines": "$lCorners"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "nameShape": "$byKind.nameShape",
+    "sides": "$byKind.sides"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "shapes2",
+   "topic": "geometry",
+   "name": "צלעות וקודקודים",
+   "grade": 1.5,
+   "generator": "geo",
+   "params": {
+    "shapes": [
+     "triangle",
+     "square",
+     "rectangle",
+     "pentagon",
+     "hexagon"
+    ]
+   },
+   "kinds": {
+    "sides": 2,
+    "nameShape": 2
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "shape": 0
+     },
+     {
+      "shape": 2
+     },
+     {
+      "shape": 3
+     }
+    ],
+    "lines": "$lCorners"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "sides": "$byKind.sides",
+    "nameShape": "$byKind.nameShape"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "polygons",
+   "topic": "geometry",
+   "name": "מצולעים ומרובעים",
+   "grade": 2.0,
+   "generator": "geo",
+   "params": {
+    "shapes": [
+     "triangle",
+     "square",
+     "rectangle",
+     "rhombus",
+     "parallelogram",
+     "trapezoid",
+     "pentagon",
+     "hexagon",
+     "octagon",
+     "circle"
+    ]
+   },
+   "kinds": {
+    "nameShape": 3,
+    "sides": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "shape": 3
+     },
+     {
+      "shape": 4
+     },
+     {
+      "shape": 1
+     }
+    ],
+    "lines": "$lCorners"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "nameShape": "$byKind.nameShape",
+    "sides": "$byKind.sides"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "angles",
+   "topic": "geometry",
+   "name": "סוגי זוויות",
+   "grade": 2.5,
+   "generator": "geo",
+   "params": {
+    "angles": [
+     "חדה",
+     "ישרה",
+     "קהה"
+    ],
+    "learn": "angle"
+   },
+   "kinds": {
+    "angleType": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "deg": 90
+     },
+     {
+      "deg": 40
+     },
+     {
+      "deg": 130
+     }
+    ],
+    "lines": "$lAngle"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "angleType": "$byKind.angleType"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "perimeter",
+   "topic": "geometry",
+   "name": "היקף",
+   "grade": 3.0,
+   "generator": "geo",
+   "params": {
+    "len": [
+     2,
+     12
+    ],
+    "learn": "perimeter"
+   },
+   "kinds": {
+    "perimeter": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "w": 5,
+      "h": 3
+     },
+     {
+      "w": 6,
+      "h": 2
+     },
+     {
+      "w": 7,
+      "h": 4
+     }
+    ],
+    "lines": "$lPerimeter"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "perimeter": "$byKind.perimeter"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "areaGrid",
+   "topic": "geometry",
+   "name": "שטח במשבצות וסימטריה",
+   "grade": 3.5,
+   "generator": "geo",
+   "params": {
+    "shapes": [
+     "square",
+     "rectangle",
+     "isosceles",
+     "parallelogram",
+     "rhombus",
+     "triangle",
+     "pentagon",
+     "hexagon"
+    ],
+    "learn": "area"
+   },
+   "kinds": {
+    "areaGrid": 3,
+    "symmetry": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "w": 4,
+      "h": 3
+     },
+     {
+      "w": 5,
+      "h": 2
+     },
+     {
+      "w": 3,
+      "h": 3
+     }
+    ],
+    "lines": "$lArea"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "areaGrid": "$byKind.areaGrid",
+    "symmetry": "$byKind.symmetry"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "areaRect",
+   "topic": "geometry",
+   "name": "שטח והיקף של מלבן",
+   "grade": 4.0,
+   "generator": "geo",
+   "params": {
+    "len": [
+     2,
+     15
+    ],
+    "learn": "area"
+   },
+   "kinds": {
+    "areaRect": 2,
+    "perimeter": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "w": 6,
+      "h": 4
+     },
+     {
+      "w": 8,
+      "h": 3
+     },
+     {
+      "w": 5,
+      "h": 5
+     }
+    ],
+    "lines": "$lArea"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "areaRect": "$byKind.areaRect",
+    "perimeter": "$byKind.perimeter"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "triAngles",
+   "topic": "geometry",
+   "name": "זוויות במשולש",
+   "grade": 4.5,
+   "generator": "geo",
+   "params": {
+    "angles": [
+     "חדה",
+     "ישרה",
+     "קהה",
+     "שטוחה"
+    ],
+    "learn": "triangle"
+   },
+   "kinds": {
+    "missingAngle": 2,
+    "angleType": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "a": 60,
+      "b": 70
+     },
+     {
+      "a": 45,
+      "b": 45
+     },
+     {
+      "a": 30,
+      "b": 80
+     }
+    ],
+    "lines": "$lTriangle"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "missingAngle": "$byKind.missingAngle",
+    "angleType": "$byKind.angleType"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "areaTriPar",
+   "topic": "geometry",
+   "name": "שטח משולש ומקבילית",
+   "grade": 5.0,
+   "generator": "geo",
+   "params": {
+    "len": [
+     2,
+     14
+    ],
+    "learn": "triHeight"
+   },
+   "kinds": {
+    "areaTri": 1,
+    "areaPar": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "b": 6,
+      "h": 4
+     },
+     {
+      "b": 8,
+      "h": 3
+     },
+     {
+      "b": 10,
+      "h": 5
+     }
+    ],
+    "lines": "$lTriHeight"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "areaTri": "$byKind.areaTri",
+    "areaPar": "$byKind.areaPar"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "volume",
+   "topic": "geometry",
+   "name": "נפח תיבה",
+   "grade": 5.5,
+   "generator": "geo",
+   "params": {
+    "len": [
+     2,
+     9
+    ],
+    "learn": "volume"
+   },
+   "kinds": {
+    "volume": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "l": 3,
+      "w": 2,
+      "h": 2
+     },
+     {
+      "l": 4,
+      "w": 3,
+      "h": 2
+     },
+     {
+      "l": 2,
+      "w": 2,
+      "h": 5
+     }
+    ],
+    "lines": "$lVolume"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "volume": "$byKind.volume"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "circle",
+   "topic": "geometry",
+   "name": "מעגל: רדיוס, קוטר והיקף",
+   "grade": 6.0,
+   "generator": "geo",
+   "params": {
+    "len": [
+     1,
+     40
+    ],
+    "learn": "circle"
+   },
+   "kinds": {
+    "radius": 1,
+    "circumference": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "r": 3
+     },
+     {
+      "r": 5
+     },
+     {
+      "r": 2
+     }
+    ],
+    "lines": "$lCircle"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "radius": "$byKind.radius",
+    "circumference": "$byKind.circumference"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "circleArea",
+   "topic": "geometry",
+   "name": "שטח עיגול",
+   "grade": 6.4,
+   "generator": "geo",
+   "params": {
+    "len": [
+     1,
+     40
+    ],
+    "learn": "circle"
+   },
+   "kinds": {
+    "areaCircle": 2,
+    "circumference": 1,
+    "radius": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "shapeBoard",
+    "examples": [
+     {
+      "r": 4
+     },
+     {
+      "r": 6
+     },
+     {
+      "r": 10
+     }
+    ],
+    "lines": "$lCircle"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "areaCircle": "$byKind.areaCircle",
+    "circumference": "$byKind.circumference",
+    "radius": "$byKind.radius"
+   },
+   "mistakes": "$mistakes"
+  }
+ ]
+}

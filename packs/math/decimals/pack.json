@@ -1,0 +1,543 @@
+{
+ "id": "math.decimals",
+ "kind": "subject",
+ "version": 1,
+ "order": 30,
+ "title": "Decimals, percent and ratio, grades 4-6",
+ "shared": {
+  "mistakes": {
+   "wholeNumber": "זה מספר הריבועים. כמה זה מתוך 100?",
+   "tenTimes": "כל עמודה היא עשירית, וכל ריבוע קטן הוא מאית.",
+   "tooSmall": "יותר מדי אפסים. {n} מאיות זה שתי ספרות אחרי הנקודה.",
+   "shiftedUp": "{g:בדוק|בדקי} כמה ספרות צריכות להיות אחרי הנקודה.",
+   "shiftedDown": "{g:בדוק|בדקי} כמה ספרות צריכות להיות אחרי הנקודה.",
+   "misaligned": "יישרנו את הספרות מימין. צריך ליישר נקודה מתחת לנקודה.",
+   "carryLost": "{g:בדוק|בדקי} שוב את ההעברה בין העמודות.",
+   "wrongWay": "התהפך הכיוון: בכפל המספר גדל, ובחילוק הוא קטן.",
+   "zerosAdded": "במספר עשרוני לא מוסיפים אפסים בסוף. מזיזים את הספרות.",
+   "oneStep": "זזנו מקום אחד בלבד. ב-{k} זזים {moves} מקומות.",
+   "pointLost": "שכחנו את הנקודה.",
+   "pointWrong": "{g:ספור|ספרי} כמה ספרות יש אחרי הנקודה בתרגיל.",
+   "pointWrong2": "{g:ספור|ספרי} כמה ספרות יש אחרי הנקודה בתרגיל.",
+   "otherWay": "{g:בדוק|בדקי} שוב לאן {n} קרוב יותר.",
+   "truncated": "בעיגול לא מוחקים סתם ספרות. {g:בדוק|בדקי} לאן קרוב יותר.",
+   "tenth": "זה 10%. כמה זה {pc}%?",
+   "minus": "אחוזים זה לא חיסור. {pc}% זה {fracText} מהכמות.",
+   "rest": "זה מה שנשאר. כמה זה {pc}%?",
+   "topOnly": "צריך להגיע למכנה 100.",
+   "bottom": "צריך להגיע למכנה 100.",
+   "added": "ביחס כופלים, לא מוסיפים.",
+   "timesWrong": "{g:בדוק|בדקי} כמה קבוצות יש."
+  },
+  "hints": [
+   "{g:חשוב|חשבי} על עשיריות ומאיות.",
+   "בואו נראה את זה.",
+   "{g:בדוק|בדקי} איפה הנקודה.",
+   "התשובה: {ans}."
+  ],
+  "byKind": {
+   "readGrid": [
+    "כל הריבוע הגדול הוא שלם אחד, ויש בו 100 ריבועים קטנים.",
+    "בואו נראה את זה.",
+    "צבועים {n} ריבועים מתוך 100: {tens} עשיריות ו-{ones} מאיות.",
+    "{n} מאיות: {ans}."
+   ],
+   "fracToDec": [
+    "המכנה הוא {den}, כלומר {placeName}.",
+    "בואו נראה את זה.",
+    "יש {pl} ספרות אחרי הנקודה, בשביל {placeName}.",
+    "{n}/{den} = {ans}."
+   ],
+   "compare": [
+    "משווים קודם את השלמים, ואז ספרה אחרי ספרה אחרי הנקודה.",
+    "בואו נראה את זה.",
+    "אפשר להוסיף אפסים בסוף: {aL} ו-{bL}.",
+    "{a} {ans} {b}."
+   ],
+   "add": [
+    "מיישרים נקודה מתחת לנקודה.",
+    "בואו נראה את זה בטור.",
+    "{aL} {sign} {bL}",
+    "התשובה: {ans}."
+   ],
+   "sub": [
+    "מיישרים נקודה מתחת לנקודה.",
+    "בואו נראה את זה בטור.",
+    "{aL} {sign} {bL}",
+    "התשובה: {ans}."
+   ],
+   "shift": [
+    "ב-{op} {k} הספרות זזות.",
+    "בואו נראה את זה.",
+    "ב-{k} יש {moves} אפסים, אז זזים {moves} מקומות.",
+    "{a} {op} {k} = {ans}."
+   ],
+   "mulDec": [
+    "קודם כופלים בלי הנקודה.",
+    "בואו נראה את זה.",
+    "בלי נקודה יוצא {raw}. בתרגיל יש {pts} ספרות אחרי הנקודה.",
+    "התשובה: {ans}."
+   ],
+   "roundDec": [
+    "בין אילו שני מספרים נמצא {n}?",
+    "בואו נראה את זה.",
+    "{n} נמצא בין {loS} ל-{hiS}. האמצע הוא {half}.",
+    "{n} קרוב יותר ל-{ansS}."
+   ],
+   "percentOf": [
+    "אחוז הוא חלק אחד ממאה.",
+    "בואו נראה את זה.",
+    "{pc}% זה {fracText} מהכמות.",
+    "{pc}% מ-{N} = {ans}."
+   ],
+   "percentFrac": [
+    "אחוזים הם חלקים ממאה.",
+    "בואו נראה את זה.",
+    "{n}/{d} = {fracText}. כמה זה מתוך 100?",
+    "{n}/{d} = {ans}%."
+   ],
+   "ratio": [
+    "על כל {a} {x} יש {b} {y}. זו קבוצה אחת.",
+    "בואו נבנה קבוצות.",
+    "יש {k} קבוצות כאלה.",
+    "{k} × {b} = {kb}, ו-{k} × {a} = {ka}."
+   ]
+  },
+  "lGrid": {
+   "intro": "ריבוע אחד גדול הוא שלם. בתוכו 100 ריבועים קטנים.",
+   "act": "{g:גע|געי} כדי לצבוע עוד עמודה, עשירית אחת.",
+   "result": "{n} מאיות: {ans}!"
+  },
+  "lAdd": {
+   "intro": "מחברים עשרוניים: נקודה מתחת לנקודה.",
+   "act": "{g:גע|געי} כדי ליישר ולחבר.",
+   "result": "{a} + {b} = {ans}!"
+  },
+  "lShift": {
+   "intro": "{a} כפול {k}: הספרות זזות.",
+   "act": "{g:גע|געי} כדי להזיז מקום אחד.",
+   "result": "{a} × {k} = {ans}!"
+  },
+  "lPercent": {
+   "intro": "100% זה הכול: {N}. נחלק לעשרה חלקים.",
+   "act": "{g:גע|געי} כדי לצבוע עוד 10%.",
+   "result": "{pc}% מ-{N} = {ans}!"
+  },
+  "lRatio": {
+   "intro": "על כל {a} {x} יש {b} {y}.",
+   "act": "{g:גע|געי} כדי להוסיף עוד קבוצה.",
+   "result": "{k} קבוצות: {ka} {x} ו-{kb} {y}!"
+  }
+ },
+ "skills": [
+  {
+   "id": "decTenths",
+   "topic": "decimals",
+   "name": "עשיריות ומאיות",
+   "grade": 4.0,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1,
+     2
+    ],
+    "whole": 1
+   },
+   "kinds": {
+    "readGrid": 2,
+    "fracToDec": 2,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "n": 37
+     },
+     {
+      "n": 60
+     },
+     {
+      "n": 8
+     }
+    ],
+    "lines": "$lGrid"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "readGrid": "$byKind.readGrid",
+    "fracToDec": "$byKind.fracToDec",
+    "compare": "$byKind.compare"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "decCompare",
+   "topic": "decimals",
+   "name": "השוואת מספרים עשרוניים",
+   "grade": 4.3,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1,
+     2,
+     3
+    ],
+    "whole": 9
+   },
+   "kinds": {
+    "compare": 3,
+    "readGrid": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "n": 37
+     },
+     {
+      "n": 60
+     },
+     {
+      "n": 8
+     }
+    ],
+    "lines": "$lGrid"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "compare": "$byKind.compare",
+    "readGrid": "$byKind.readGrid"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "decAdd",
+   "topic": "decimals",
+   "name": "חיבור וחיסור עשרוניים",
+   "grade": 4.6,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1,
+     2
+    ],
+    "whole": 20,
+    "learn": "add"
+   },
+   "kinds": {
+    "add": 1,
+    "sub": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "a": 235,
+      "b": 140
+     },
+     {
+      "a": 405,
+      "b": 85
+     },
+     {
+      "a": 120,
+      "b": 65
+     }
+    ],
+    "lines": "$lAdd"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "add": "$byKind.add",
+    "sub": "$byKind.sub"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "decShift",
+   "topic": "decimals",
+   "name": "כפל וחילוק ב-10, 100 ו-1,000",
+   "grade": 5.0,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1,
+     2,
+     3
+    ],
+    "whole": 99,
+    "shifts": [
+     10,
+     100,
+     1000
+    ],
+    "learn": "shift"
+   },
+   "kinds": {
+    "shift": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "n": 347,
+      "pl": 2,
+      "k": 10
+     },
+     {
+      "n": 52,
+      "pl": 1,
+      "k": 100
+     },
+     {
+      "n": 1234,
+      "pl": 3,
+      "k": 10
+     }
+    ],
+    "lines": "$lShift"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "shift": "$byKind.shift"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "decRound",
+   "topic": "decimals",
+   "name": "עיגול מספרים עשרוניים",
+   "grade": 5.2,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     2,
+     3
+    ],
+    "whole": 20
+   },
+   "kinds": {
+    "roundDec": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "n": 37
+     },
+     {
+      "n": 60
+     },
+     {
+      "n": 8
+     }
+    ],
+    "lines": "$lGrid"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "roundDec": "$byKind.roundDec"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "percent",
+   "topic": "decimals",
+   "name": "אחוזים",
+   "grade": 5.5,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1
+    ],
+    "whole": 1,
+    "percents": [
+     10,
+     20,
+     25,
+     50,
+     75
+    ],
+    "learn": "percent"
+   },
+   "kinds": {
+    "percentOf": 2,
+    "percentFrac": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "pc": 25,
+      "N": 80
+     },
+     {
+      "pc": 50,
+      "N": 30
+     },
+     {
+      "pc": 10,
+      "N": 70
+     }
+    ],
+    "lines": "$lPercent"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "percentOf": "$byKind.percentOf",
+    "percentFrac": "$byKind.percentFrac"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "decMul",
+   "topic": "decimals",
+   "name": "כפל מספרים עשרוניים",
+   "grade": 5.8,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1,
+     2
+    ],
+    "whole": 9,
+    "learn": "shift"
+   },
+   "kinds": {
+    "mulDec": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "n": 12,
+      "pl": 1,
+      "k": 10
+     },
+     {
+      "n": 35,
+      "pl": 2,
+      "k": 100
+     },
+     {
+      "n": 4,
+      "pl": 1,
+      "k": 10
+     }
+    ],
+    "lines": "$lShift"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "mulDec": "$byKind.mulDec"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "percent2",
+   "topic": "decimals",
+   "name": "אחוזים מכל הסוגים",
+   "grade": 6.0,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1
+    ],
+    "whole": 1,
+    "percents": [
+     5,
+     15,
+     30,
+     35,
+     40,
+     60,
+     70,
+     80,
+     90
+    ],
+    "learn": "percent"
+   },
+   "kinds": {
+    "percentOf": 3,
+    "percentFrac": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "pc": 30,
+      "N": 50
+     },
+     {
+      "pc": 60,
+      "N": 40
+     },
+     {
+      "pc": 40,
+      "N": 90
+     }
+    ],
+    "lines": "$lPercent"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "percentOf": "$byKind.percentOf",
+    "percentFrac": "$byKind.percentFrac"
+   },
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "ratio",
+   "topic": "decimals",
+   "name": "יחס",
+   "grade": 6.3,
+   "generator": "decimal",
+   "params": {
+    "places": [
+     1
+    ],
+    "whole": 1,
+    "learn": "ratio"
+   },
+   "kinds": {
+    "ratio": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "decimalPicture",
+    "examples": [
+     {
+      "a": 2,
+      "b": 3,
+      "k": 4
+     },
+     {
+      "a": 1,
+      "b": 4,
+      "k": 5
+     },
+     {
+      "a": 3,
+      "b": 5,
+      "k": 2
+     }
+    ],
+    "lines": "$lRatio"
+   },
+   "hints": "$hints",
+   "hintsByKind": {
+    "ratio": "$byKind.ratio"
+   },
+   "mistakes": "$mistakes"
+  }
+ ]
+}

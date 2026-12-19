@@ -113,7 +113,7 @@ export function Home() {
             )}
           </div>
 
-          <div class="card row between" style={{ padding: '12px 16px' }}>
+          <div class="card row between" style={{ padding: '12px 14px', gap: '8px' }}>
             <div style={{ fontSize: "14px", fontWeight: 700, whiteSpace: "nowrap" }}>השבוע שלי</div>
             <div class="week">
               {weekStrip(days, today).map((d) => (

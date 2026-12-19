@@ -3,11 +3,11 @@ import { generators } from '../generators/registry';
 import { weightedPick } from '../generators/random';
 import type { Question, Skill } from '../types';
 import { targetDifficulty, updateLevel } from './model';
-import { easierSkill, levelBounds, pickSkill, skillNear, skillState, topicState } from './planner';
-import { DAY, markSeen, seenRecently, type Progress } from './progress';
+import { easierSkill, levelBounds, pickSkill, skillNear, skillState, topicAccess, topicState } from './planner';
+import { DAY, markSeen, seenRecently, type Progress, type WarmupState } from './progress';
 import { learnRules as R } from './rules';
 
-export type Phase = 'placement' | 'learn' | 'train' | 'check' | 'review' | 'passed' | 'done';
+export type Phase = 'intro' | 'placement' | 'learn' | 'together' | 'train' | 'check' | 'review' | 'passed' | 'done';
 
 export interface Step {
   phase: Phase;
@@ -28,6 +28,12 @@ export interface Step {
   round?: { done: number; total: number; right: number };
   /** Coins earned when a skill was just passed. */
   coins?: number;
+  /** Warm-up progress: questions done and in all (shown in the warm-up banner). */
+  warmup?: { done: number; total: number; resumed: boolean; subject: boolean };
+  /** Practice question turned into a solve-together one (the child accepted the companion's offer). */
+  guided?: boolean;
+  /** The child seems to be guessing: the companion slows down and the picture hint is open. */
+  calm?: boolean;
   /** Plain-language reason for the engine view. */
   why: string;
 }
@@ -71,6 +77,9 @@ export class LearnSession {
   private roundHelped = false;
   private missesInARow = 0;
   private placementItems = 0;
+  private fastMisses = 0;
+  private togetherItems = 0;
+  private calmNext = false;
   private stats: Summary = { answers: 0, firstTryRight: 0, coins: 0, tickets: 0, skillsPassed: [], minutes: 0 };
 
   constructor(o: SessionOptions) {
@@ -100,10 +109,14 @@ export class LearnSession {
   start(): Step {
     const t = this.topic;
     t.lastPlayed = this.o.now();
+    const w = this.warmup();
+    if (w && !w.done) return this.intro(w);
     if (!t.placed) {
       const skill = skillNear(this.o.topicId, t.level);
       if (!skill) throw new Error(`topic ${this.o.topicId} has no skills`);
-      return this.ask('placement', skill, `בדיקת פתיחה: מתחילים ברמת הכיתה (${t.level.toFixed(1)})`);
+      this.ask('placement', skill, `בדיקת פתיחה לנושא חדש: מתחילים ברמת הכיתה (${t.level.toFixed(1)})`);
+      this.step.warmup = { done: 0, total: R.placement.maxItems, resumed: false, subject: false };
+      return this.step;
     }
     return this.chooseRound();
   }
@@ -113,9 +126,9 @@ export class LearnSession {
     const s = this.step;
     const q = s.question;
     if (!q || s.resolved || s.phase === 'learn' || s.phase === 'passed' || s.phase === 'done') return s;
-    const correct = value === q.answer;
+    const correct = isRight(q, value);
     const first = s.tries === 0;
-    const unaided = first && s.hintLevel === 0;
+    const unaided = first && s.hintLevel === 0 && s.phase !== 'together' && !s.guided;
 
     if (first) {
       this.stats.answers++;
@@ -126,16 +139,24 @@ export class LearnSession {
         st.firstRight++;
         this.stats.firstTryRight++;
       }
-      if (unaided) {
-        const t = this.topic;
-        Object.assign(t, updateLevel(t, s.skill.grade, correct, R.guess[q.answerMode] ?? 0, levelBounds(this.o.topicId)));
-      }
-      this.emit('learn.answer', { skill: s.skill.id, key: q.key, kind: q.kind, phase: s.phase, correct, unaided, ms, level: +this.topic.level.toFixed(2) });
+      // The level that moves is the one of the question's own topic (the warm-up spans topics).
+      const t = topicState(this.o.progress, s.skill.topic, this.o.grade);
+      if (unaided) Object.assign(t, updateLevel(t, s.skill.grade, correct, R.guess[q.answerMode] ?? 0, levelBounds(s.skill.topic)));
+      const guess = !correct && q.answerMode !== 'pad' && ms > 0 && ms < R.guessing.fastMs;
+      if (guess) {
+        t.guesses = (t.guesses ?? 0) + 1;
+        this.fastMisses++;
+        if (this.fastMisses >= R.guessing.inARow && s.phase !== 'placement') {
+          this.calmNext = true;
+          this.fastMisses = 0;
+        }
+      } else if (correct || q.answerMode === 'pad') this.fastMisses = 0;
+      this.emit('learn.answer', { skill: s.skill.id, key: q.key, kind: q.kind, phase: s.phase, correct, unaided, ms, guess, level: +t.level.toFixed(2) });
     }
 
     if (correct) {
       if (first) this.missesInARow = 0;
-      if (s.phase === 'train') this.streak = unaided ? this.streak + 1 : 0;
+      if (s.phase === 'train') this.streak = unaided ? this.streak + (R.guessing.gateWeight[q.answerMode] ?? 1) : 0;
       if ((s.phase === 'check' || s.phase === 'review') && s.round && first) s.round.right++;
       return this.resolve('right');
     }
@@ -147,13 +168,25 @@ export class LearnSession {
     s.tries++;
     const mistakeId = q.mistakeOf[value];
     s.mistake = mistakeId && s.skill.mistakes[mistakeId] ? s.skill.mistakes[mistakeId] : undefined;
-    // Placement never lingers on a question; elsewhere two misses show the solution.
+    // Placement never lingers on a question. Options questions get one tap only (no second guess);
+    // typed answers get a second try before the solution.
     if (s.phase === 'placement') return this.resolve('wrong');
-    if (s.tries >= R.missesToSolution) {
+    if (q.answerMode !== 'pad' || s.tries >= R.missesToSolution) {
       if (s.phase === 'train') this.streak = 0;
       return this.resolve('solution');
     }
     this.step = { ...s, result: 'wrong' };
+    return this.step;
+  }
+
+  /** The child accepts "let's solve it together" on a practice question: it becomes a guided one (counts as help). */
+  together(): Step {
+    const s = this.step;
+    if (s.phase !== 'train' || !s.question || s.resolved || s.guided) return s;
+    this.roundHelped = true;
+    this.streak = 0;
+    this.step = { ...s, guided: true, hintLevel: Math.max(1, s.hintLevel) };
+    this.emit('learn.together', { skill: s.skill.id, key: s.question.key });
     return this.step;
   }
 
@@ -176,10 +209,19 @@ export class LearnSession {
     const s = this.step;
     if (s.phase === 'done') return s;
     if (s.question && !s.resolved) return s;
-    if (this.timeUp) return this.finish();
+    // The warm-up is finished even past mission time, so it never has to start over.
+    if (this.timeUp && s.phase !== 'intro' && s.phase !== 'placement') return this.finish();
 
     switch (s.phase) {
+      case 'intro':
+        return this.askWarmup();
       case 'placement': {
+        const w = this.warmup();
+        if (w && !w.done) {
+          w.asked++;
+          if (w.asked < w.order.length) return this.askWarmup();
+          return this.endWarmup(w);
+        }
         this.placementItems++;
         const t = this.topic;
         if (this.placementItems >= R.placement.maxItems || t.sd <= R.placement.stopSd) {
@@ -188,10 +230,17 @@ export class LearnSession {
           return this.chooseRound();
         }
         const skill = skillNear(this.o.topicId, t.level, s.skill.id)!;
-        return this.ask('placement', skill, `בדיקת פתיחה ${this.placementItems + 1}/${R.placement.maxItems}: רמה ${t.level.toFixed(1)} ± ${t.sd.toFixed(1)}`);
+        this.ask('placement', skill, `בדיקת פתיחה ${this.placementItems + 1}/${R.placement.maxItems}: רמה ${t.level.toFixed(1)} ± ${t.sd.toFixed(1)}`);
+        this.step.warmup = { done: this.placementItems, total: R.placement.maxItems, resumed: false, subject: false };
+        return this.step;
       }
       case 'learn':
-        return this.ask('train', s.skill, 'אחרי ההדגמה: מתאמנים עם רמזים');
+        this.togetherItems = 0;
+        return this.ask('together', s.skill, `אחרי ההדגמה: פותרים יחד 1/${R.together.count}`);
+      case 'together':
+        this.togetherItems++;
+        if (this.togetherItems < R.together.count) return this.ask('together', s.skill, `פותרים יחד ${this.togetherItems + 1}/${R.together.count}`);
+        return this.ask('train', s.skill, 'אחרי שפתרנו יחד: מתאמנים לבד, עם רמזים אם צריך');
       case 'train': {
         this.trainItems++;
         if (this.streak >= R.gate.inARow) return this.startRound('check', s.skill);
@@ -264,6 +313,52 @@ export class LearnSession {
 
   // ----- internals -----
 
+  /** The subject's warm-up, created the first time (over the topics open for this child). */
+  private warmup(): WarmupState | null {
+    const subject = C.topic(this.o.topicId)?.subject;
+    if (!subject) return null;
+    const all = (this.o.progress.warmups ??= {});
+    if (all[subject]) return all[subject];
+    const topics = C.topics(subject)
+      .filter((t) => topicAccess(t, this.o.grade, this.o.progress).state === 'open' && !this.o.progress.topics[t.id]?.placed)
+      .map((t) => t.id);
+    if (!topics.length) return (all[subject] = { order: [], asked: 0, done: true });
+    const W = R.warmup;
+    const total = Math.min(W.maxItems, Math.max(W.minItems, topics.length * W.perTopic));
+    const order: string[] = [];
+    for (let i = 0; order.length < total; i++) order.push(topics[i % topics.length]);
+    return (all[subject] = { order, asked: 0, done: false });
+  }
+
+  private intro(w: WarmupState): Step {
+    const skill = skillNear(w.order[w.asked], topicState(this.o.progress, w.order[w.asked], this.o.grade).level)!;
+    this.step = { phase: 'intro', skill, tries: 0, hintLevel: 0, resolved: true, warmup: { done: w.asked, total: w.order.length, resumed: w.asked > 0, subject: true }, why: 'חימום: פעם אחת לכל מקצוע' };
+    return this.step;
+  }
+
+  private askWarmup(): Step {
+    const w = this.warmup()!;
+    const topicId = w.order[w.asked];
+    const t = topicState(this.o.progress, topicId, this.o.grade);
+    const prev = this.step?.skill.id;
+    const skill = skillNear(topicId, t.level, prev)!;
+    this.ask('placement', skill, `חימום ${w.asked + 1}/${w.order.length}: ${C.topic(topicId)?.name ?? topicId} · רמה ${t.level.toFixed(1)} ± ${t.sd.toFixed(1)}`);
+    this.step.warmup = { done: w.asked, total: w.order.length, resumed: false, subject: true };
+    return this.step;
+  }
+
+  private endWarmup(w: WarmupState): Step {
+    w.done = true;
+    for (const id of new Set(w.order)) {
+      const t = topicState(this.o.progress, id, this.o.grade);
+      t.placed = true;
+      this.emit('learn.placed', { topic: id, level: +t.level.toFixed(2) });
+    }
+    this.emit('learn.warmupDone', { subject: C.topic(this.o.topicId)?.subject, topics: [...new Set(w.order)] });
+    if (!this.topic.placed) return this.start();
+    return this.chooseRound();
+  }
+
   private emit(type: string, data: Record<string, unknown>) {
     this.o.onEvent?.({ type, data });
   }
@@ -313,7 +408,13 @@ export class LearnSession {
     const question = this.makeQuestion(skill, phase);
     if (!question) return this.finish();
     markSeen(this.o.progress, skill.id, question.key, question.numbersKey, this.o.now());
-    this.step = { phase, skill, question, tries: 0, hintLevel: 0, resolved: false, round, why };
+    // After a run of fast misses the next question starts calm: the picture hint is open (counts as help).
+    const calm = this.calmNext && phase === 'train';
+    if (calm) {
+      this.calmNext = false;
+      this.roundHelped = true;
+    }
+    this.step = { phase, skill, question, tries: 0, hintLevel: calm ? 1 : 0, resolved: false, round, calm, why: calm ? `נראה כמו ניחושים: מאטים ופותחים תמונה · ${why}` : why };
     return this.step;
   }
 
@@ -338,6 +439,19 @@ export class LearnSession {
     }
     return null;
   }
+}
+
+/** The four hints for a question: its kind's own when the skill has them, otherwise the skill's. */
+/** Typed numbers count by value ("2.50" and ".5" are fine); everything else must match exactly. */
+export function isRight(q: Question, value: string): boolean {
+  if (value === q.answer) return true;
+  if (q.answerMode !== 'pad') return false;
+  const num = /^\d*\.?\d+$|^\d+\.$/;
+  return num.test(value) && num.test(q.answer) && Math.abs(Number(value) - Number(q.answer)) < 1e-9;
+}
+
+export function hintsFor(skill: Skill, q?: Question): [string, string, string, string] {
+  return (q && skill.hintsByKind[q.kind]) || skill.hints;
 }
 
 /** Fills a hint or line template with the question's values. */

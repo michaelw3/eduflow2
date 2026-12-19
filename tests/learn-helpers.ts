@@ -1,6 +1,6 @@
 import '@/world/catalog';
 import '@/learn/catalog';
-import '@/learn/generators/arith';
+import '@/learn/generators';
 import { loadPacks } from '@/core/packs/packs';
 import { bundledPackFiles } from '@/core/packs/bundled';
 import { LearnSession, type Step } from '@/learn/engine/session';
@@ -56,4 +56,7 @@ export function simulateMission(child: SimChild, progress: Progress, opts: { top
   return log;
 }
 
-export const freshProgress = (id = 'sim') => emptyProgress(id);
+/** A new child whose math warm-up is already behind them (so a topic starts with its own short placement). */
+export const freshProgress = (id = 'sim') => ({ ...emptyProgress(id), warmups: { math: { order: [], asked: 0, done: true } } });
+/** A brand-new child: the subject warm-up still to come. */
+export const newChildProgress = (id = 'sim') => emptyProgress(id);

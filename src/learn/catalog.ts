@@ -16,9 +16,13 @@ export const requestedWidgets = new Set<string>();
 
 function resolve(value: unknown, shared: Record<string, unknown>, where: string): unknown {
   if (typeof value === 'string' && value.startsWith('$')) {
-    const key = value.slice(1);
-    if (!(key in shared)) throw new PackError(where, `unknown shared value "${value}"`);
-    return resolve(shared[key], shared, where);
+    // "$name" or a dotted path into a shared object ("$byKind.round").
+    let found: unknown = shared;
+    for (const part of value.slice(1).split('.')) {
+      if (!isObj(found) || !(part in found)) throw new PackError(where, `unknown shared value "${value}"`);
+      found = found[part];
+    }
+    return resolve(found, shared, where);
   }
   if (Array.isArray(value)) return value.map((v) => resolve(v, shared, where));
   if (isObj(value)) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolve(v, shared, where)]));
@@ -45,6 +49,13 @@ function readSkill(raw: unknown, where: string, header: PackHeader, shared: Reco
   const lines = obj(learn.lines, `${where}.learn.lines`);
   const hints = strList(o, 'hints', where);
   if (hints.length !== 4) throw new PackError(where, 'needs exactly 4 hints (nudge, picture, step, solution)');
+  const hintsByKind: Record<string, [string, string, string, string]> = {};
+  if (isObj(o.hintsByKind)) {
+    for (const [k, list] of Object.entries(o.hintsByKind)) {
+      if (!Array.isArray(list) || list.length !== 4 || !list.every((x) => typeof x === 'string')) throw new PackError(`${where}.hintsByKind.${k}`, 'needs exactly 4 hints');
+      hintsByKind[k] = list as [string, string, string, string];
+    }
+  }
   const widget = str(learn, 'widget', `${where}.learn`);
   requestedWidgets.add(widget);
   return {
@@ -59,6 +70,7 @@ function readSkill(raw: unknown, where: string, header: PackHeader, shared: Reco
     answer,
     learn: { widget, examples: examples as Record<string, number>[], lines: lines as Record<string, string> },
     hints: hints as [string, string, string, string],
+    hintsByKind,
     mistakes: (isObj(o.mistakes) ? o.mistakes : {}) as Record<string, string>,
     pack: header.id
   };

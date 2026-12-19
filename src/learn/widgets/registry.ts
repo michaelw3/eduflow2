@@ -11,8 +11,11 @@ export type WidgetStep = 'intro' | 'act' | 'rest' | 'result';
 
 export interface WidgetProps {
   vars: Vars;
-  /** "learn": the child acts it out step by step. "show": the finished picture (hint 2, solutions). */
-  mode: 'learn' | 'show';
+  /**
+   * "learn": the child acts it out step by step. "together": the same with a real question, stopping
+   * one action before the end so the child does the last step and answers. "show": the finished picture.
+   */
+  mode: 'learn' | 'together' | 'show';
   /** Increments when the child presses "next step": the widget does one action for them. */
   auto?: number;
   onStep?: (step: WidgetStep) => void;
@@ -39,19 +42,21 @@ export const num = (v: Vars, k: string) => Number(v[k] ?? 0);
  */
 export function useActions(total: number, restAt: number | null, props: WidgetProps, say?: (k: number) => number | string | null) {
   const show = props.mode === 'show';
+  // Together: the last action is the child's own answer.
+  const end = props.mode === 'together' ? Math.max(0, total - 1) : total;
   const [n, setN] = useState(show ? total : 0);
   const nRef = useRef(n);
   const act = () => {
     if (show) return;
     const c = nRef.current;
-    if (c >= total) return;
+    if (c >= end) return;
     const k = c + 1;
     nRef.current = k;
     setN(k);
-    play(k >= total ? 'happy' : 'tap');
+    play(k >= end ? 'happy' : 'tap');
     const spoken = say?.(k);
     if (spoken !== null && spoken !== undefined) void speak(String(spoken));
-    if (k >= total) props.onStep?.('result');
+    if (k >= end) props.onStep?.('result');
     else if (restAt !== null && k === restAt) props.onStep?.('rest');
     else if (k === 1) props.onStep?.('act');
   };
@@ -59,10 +64,10 @@ export function useActions(total: number, restAt: number | null, props: WidgetPr
   useEffect(() => {
     if (first.current) {
       first.current = false;
-      if (!show && total === 0) props.onStep?.('result');
+      if (!show && end === 0) props.onStep?.('result');
       return;
     }
     act();
   }, [props.auto]);
-  return { n, act, done: n >= total, show };
+  return { n, act, done: n >= end, show };
 }

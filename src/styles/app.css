@@ -140,8 +140,8 @@ h1, h2, h3, p { margin: 0; }
 .ob-hero { display: flex; justify-content: center; gap: 0; margin: 8px 0; }
 
 /* ---------- Week strip ---------- */
-.week { display: flex; gap: 6px; }
-.week span { width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.week { display: flex; gap: clamp(2px, 1.2vw, 6px); flex: 0 1 auto; min-width: 0; }
+.week span { flex: 0 1 30px; width: 30px; min-width: 22px; aspect-ratio: 1; height: auto; border-radius: 50%; background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
 .week span.done { background: #C9530A; color: #fff; }
 .week span.today { border: 2px dashed var(--flame); color: var(--flame-ink); background: transparent; }
 
@@ -198,3 +198,10 @@ h1, h2, h3, p { margin: 0; }
 .ob.fit { height: 100%; min-height: 0; overflow: hidden; }
 .ob.fit .grow-box { flex: 1; min-height: 120px; display: flex; align-items: center; justify-content: center; position: relative; }
 .ob.fit .room { flex: 1; min-height: 200px; }
+
+.focus-line { gap: 10px; }
+.focus-summary { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.focus-group h3 { margin: 4px 0; font-size: 16px; color: var(--muted); }
+.focus-item { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 17px; font-weight: 600; border-bottom: 1px solid #EEF0F7; cursor: pointer; }
+.focus-item input { width: 22px; height: 22px; accent-color: var(--primary); }
+.btn.small { padding: 8px 16px; font-size: 15px; min-height: 40px; width: auto; flex: none; }

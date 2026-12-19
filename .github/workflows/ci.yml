@@ -20,7 +20,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: write
     steps:
@@ -32,6 +32,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - name: Layout check (kid screens never spill, clip or scroll)
+        id: layout
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          npx vite build --logLevel error --outDir /tmp/layout-dist
+          npx playwright install --with-deps chromium >/dev/null
+          LAYOUT_DIST=/tmp/layout-dist npm run layout
       - name: Build
         run: npm run build
         env:
@@ -51,8 +59,18 @@ jobs:
             mv /tmp/main/dist /tmp/live
           fi
 
+      - name: Keep layout screenshots of a failure on the site (at /test/shots/), not as stored artifacts
+        if: steps.layout.outcome == 'failure'
+        run: cp -r /tmp/layout-check dist/shots
+
       - name: Publish to the site branch
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           TARGET: ${{ github.event_name == 'pull_request' && 'test' || '' }}
         run: bash scripts/publish-site.sh "$TARGET"
+
+      - name: Fail the check if the layout check failed
+        if: steps.layout.outcome == 'failure'
+        run: |
+          echo "Layout check failed. Screenshots: https://michaelw3.github.io/eduflow2/test/shots/"
+          exit 1
