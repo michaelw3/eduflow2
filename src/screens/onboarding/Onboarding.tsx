@@ -10,6 +10,7 @@ import { fill, pickLine } from '@/i18n/text';
 import { speak } from '@/core/audio/voice';
 import { play } from '@/core/audio/sound';
 import { go } from '@/app/router';
+import { useFitSize } from '@/ui/useFitSize';
 
 type Step = 'welcome' | 'password' | 'child' | 'handover' | 'pick' | 'meet';
 const PARENT_STEPS: Step[] = ['welcome', 'password', 'child', 'handover'];
@@ -173,14 +174,15 @@ function Meet({ onDone }: { onDone: () => void }) {
   const ctx = { name: child.name, addressing: child.addressing, me: creature.name, creature: creature.pronoun };
   const [line] = useState(() => fill(pickLine(creature.lines.pick), ctx));
   const [pokes, setPokes] = useState(0);
+  const room = useFitSize<HTMLDivElement>({ heightShare: 1, widthShare: 0.62, min: 110, max: 300, reserve: 110 });
 
   useEffect(() => {
     void speak(line);
   }, []);
 
   return (
-    <div class="ob">
-      <div class="room" style={{ minHeight: '380px' }}>
+    <div class="ob fit">
+      <div class="room" ref={room.ref}>
         <div class="room-floor" />
         <div class="room-window" />
         <div class="bubble" style={{ right: '20px' }}>{line}</div>
@@ -192,14 +194,14 @@ function Meet({ onDone }: { onDone: () => void }) {
             setPokes(pokes + 1);
           }}
         >
-          <Companion creature={creature} mood="cheer" size={220} pokes={pokes} />
+          <Companion creature={creature} mood="cheer" size={room.size} pokes={pokes} />
         </button>
       </div>
       <div class="stack center" style={{ gap: '6px' }}>
         <h1 class="big-title">{fill('{me} {c:הצטרף|הצטרפה}!', ctx)}</h1>
         <p class="muted">{fill('בכל יום שלומדים, {me} {c:גדל|גדלה} ודברים חדשים נפתחים.', ctx)}</p>
       </div>
-      <div class="ob-actions">
+      <div class="ob-actions" style={{ marginTop: 0 }}>
         <button class="btn block" onClick={onDone}>
           לבית שלנו
         </button>

@@ -13,7 +13,7 @@ import { currentStreak, learningDays, weekStrip } from '@/core/habits';
 import { now } from '@/core/clock';
 import type { AppEvent } from '@/core/data/types';
 import { sections } from '@/app/sections';
-import { useWide } from '@/ui/useWide';
+import { useFitSize } from '@/ui/useFitSize';
 
 let greetedThisSession = false;
 
@@ -28,7 +28,7 @@ export function Home() {
   const [mood, setMood] = useState<Mood>(late ? 'sleepy' : 'happy');
   const [pokes, setPokes] = useState(0);
   const [events, setEvents] = useState<AppEvent[]>([]);
-  const wide = useWide();
+  const room = useFitSize<HTMLDivElement>({ heightShare: 1, widthShare: 0.62, min: 96, max: 340, reserve: 118 });
 
   useEffect(() => {
     void getRepo().events({ childId: child.id }).then(setEvents);
@@ -60,14 +60,14 @@ export function Home() {
     <>
       <TopBar coins={0} tickets={0} streak={currentStreak(days, today)} greeting={fill(late ? 'ערב טוב, {name}!' : hour < 12 ? 'בוקר טוב, {name}!' : 'היי {name}!', ctx)} />
       <div class="home-grid">
-        <div class="room">
+        <div class="room" ref={room.ref}>
           <div class="room-floor" />
           <div class="room-window" />
           <div class="room-shelf" />
           <div class="room-plant" />
           <div class="bubble" aria-live="polite">{line}</div>
           <button class="room-pet" aria-label={`ללטף את ${creature.name}`} onClick={tapPet}>
-            <Companion creature={creature} mood={mood} size={wide ? 320 : 210} pokes={pokes} />
+            <Companion creature={creature} mood={mood} size={room.size} pokes={pokes} />
           </button>
           <div class="room-foot">
             {creature.name} · {creature.species}
@@ -93,11 +93,11 @@ export function Home() {
             <button class="btn block" disabled={!lessonsReady}>
               יוצאים למשימה
             </button>
-            {!lessonsReady && <p class="hint center">{fill('{me} {c:מכין|מכינה} את השיעורים הראשונים. הם מגיעים בעדכון הבא.', ctx)}</p>}
+            {!lessonsReady && <p class="hint center mission-hint">{fill('{me} {c:מכין|מכינה} את השיעורים הראשונים. הם מגיעים בעדכון הבא.', ctx)}</p>}
           </div>
 
           <div class="card row between" style={{ padding: '12px 16px' }}>
-            <div style={{ fontSize: '14px', fontWeight: 700 }}>השבוע שלי</div>
+            <div style={{ fontSize: "14px", fontWeight: 700, whiteSpace: "nowrap" }}>השבוע שלי</div>
             <div class="week">
               {weekStrip(days, today).map((d) => (
                 <span key={d.key} class={d.done ? 'done' : d.isToday ? 'today' : ''} aria-label={`${d.letter}${d.done ? ', למדתי' : ''}`}>
