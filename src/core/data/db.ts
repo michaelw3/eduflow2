@@ -8,7 +8,7 @@ export class EduFlowDB extends Dexie {
   events!: Table<AppEvent, string>;
   kv!: Table<KeyValue, string>;
 
-  /** Preview builds of a pull request keep their own data, so testing one never touches the real app. */
+  /** The test copy keeps its own data, so testing never touches the real app. */
   constructor(name = __PREVIEW__ ? `eduflow-${__PREVIEW__}` : 'eduflow') {
     super(name);
     this.version(1).stores({

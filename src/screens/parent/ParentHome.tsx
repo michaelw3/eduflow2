@@ -124,7 +124,7 @@ export function ParentHome() {
         </button>
       </section>
 
-      <p class="hint center">EduFlow {APP_VERSION}{PREVIEW ? ` · תצוגה מקדימה ${PREVIEW.toUpperCase()}` : ''}</p>
+      <p class="hint center">EduFlow {APP_VERSION}{PREVIEW ? ' · גרסת בדיקה' : ''}{PREVIEW && __TEST_PR__ ? ` (PR ${__TEST_PR__})` : ''}</p>
 
       {open?.kind === 'addChild' && (
         <Sheet title="ילד חדש" onClose={close}>

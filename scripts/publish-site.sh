@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Publishes the web build to the gh-pages branch, which GitHub Pages serves.
-#   publish-site.sh ""            -> dist/ becomes the live app at the root (previews are kept)
-#   publish-site.sh pr-4          -> dist/ becomes the preview at /pr-4/
-#   publish-site.sh pr-4 --remove -> deletes the preview at /pr-4/
+#   publish-site.sh ""            -> dist/ becomes the live app at the root (the test copy is kept)
+#   publish-site.sh test          -> dist/ becomes the test copy at /test/
+#   publish-site.sh test --remove -> deletes the test copy
 # If /tmp/live exists (first run), it is put at the root too, so the live site never goes empty.
 set -euo pipefail
 
@@ -37,8 +37,8 @@ if [ -n "$TARGET" ]; then
     cp -r /tmp/live/. .
   fi
 else
-  # Replace the live app, keep the previews.
-  find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name 'pr-*' ! -name '.nojekyll' -exec rm -rf {} +
+  # Replace the live app, keep the test copy.
+  find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name 'test' ! -name '.nojekyll' -exec rm -rf {} +
   cp -r "$SRC/." .
 fi
 
