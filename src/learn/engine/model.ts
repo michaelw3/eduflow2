@@ -7,6 +7,8 @@ export interface TopicState {
   placed: boolean;
   answers: number;
   lastPlayed?: number;
+  /** Wrong first answers given faster than the guessing threshold (shown to parents). */
+  guesses?: number;
 }
 
 export interface SkillState {

@@ -44,6 +44,7 @@ export function Lesson({ path }: { path: string[] }) {
   const [picture, setPicture] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [cheer, setCheer] = useState('');
+  const shownAt = useRef(0);
   const wide = useWide();
 
   useEffect(() => {
@@ -69,8 +70,10 @@ export function Lesson({ path }: { path: string[] }) {
     setPicked([]);
     setTyped('');
     setLearnStep('intro');
-    setPicture(false);
+    // A calm question (after fast misses) opens with the picture, to slow things down.
+    setPicture(!!step.calm);
     setCheer('');
+    shownAt.current = Date.now();
     if (step.question) void speak(fill(step.question.speech, ctx));
   }, [qKey]);
 
@@ -90,7 +93,7 @@ export function Lesson({ path }: { path: string[] }) {
 
   const onAnswer = (value: string) => {
     if (!step.question || step.resolved || picked.includes(value)) return;
-    const res = session.answer(value);
+    const res = session.answer(value, Date.now() - shownAt.current);
     const right = value === step.question.answer;
     setPicked((p) => [...p, value]);
     if (right) {
@@ -144,7 +147,13 @@ export function Lesson({ path }: { path: string[] }) {
   const shownAnswer = q && (step.result === 'right' || step.result === 'solution') ? q.answer : undefined;
 
   let bottom: preact.JSX.Element | null = null;
-  if (step.phase === 'learn') {
+  if (step.phase === 'intro') {
+    bottom = (
+      <button class="btn block" onClick={onNext}>
+        {step.warmup?.resumed ? 'ממשיכים את החימום' : 'מתחילים את החימום'}
+      </button>
+    );
+  } else if (step.phase === 'learn') {
     bottom =
       learnStep === 'result' ? (
         <button class="btn block" onClick={onNext}>
@@ -196,17 +205,17 @@ export function Lesson({ path }: { path: string[] }) {
         </button>
       </div>
 
-      <div class="lesson-phases" aria-hidden="true">
-        {step.phase === 'placement' ? (
-          <span class="on wide">חימום קצר</span>
-        ) : (
-          PHASES.map((p) => (
+      {step.warmup ? (
+        <WarmupBanner w={step.warmup} subject={learnCatalog.subject(step.skill.subject)?.name ?? ''} intro={step.phase === 'intro'} />
+      ) : (
+        <div class="lesson-phases" aria-hidden="true">
+          {PHASES.map((p) => (
             <span key={p.id} class={p.id === phaseId ? 'on' : ''}>
               {step.phase === 'review' && p.id === 'check' ? 'חזרה' : p.label}
             </span>
-          ))
-        )}
-      </div>
+          ))}
+        </div>
+      )}
 
       <div class="lesson-mentor">
         <Companion creature={creature} mood={mood} size={wide ? 96 : 68} />
@@ -216,6 +225,17 @@ export function Lesson({ path }: { path: string[] }) {
       </div>
 
       <div class="lesson-card">
+        {step.phase === 'intro' && step.warmup && (
+          <div class="warmup-intro">
+            <h2>{step.warmup.resumed ? 'ממשיכים מאיפה שעצרנו' : 'לפני שמתחילים: חימום'}</h2>
+            <ul>
+              <li>{fill(`שאלות קצרות מכל הנושאים ב${learnCatalog.subject(step.skill.subject)?.name ?? 'מקצוע'}, כדי שאדע מאיפה {g:אתה מתחיל|את מתחילה}.`, ctx)}</li>
+              <li>עושים אותו רק פעם אחת. אין פה טעויות.</li>
+              <li>{step.warmup.resumed ? `כבר ענית על ${step.warmup.done} מתוך ${step.warmup.total}.` : `${step.warmup.total} שאלות. אם יוצאים באמצע, ממשיכים מאותו מקום.`}</li>
+            </ul>
+          </div>
+        )}
+
         {step.phase === 'learn' && exampleInfo && Widget && (
           <>
             {exampleInfo.prompt && <div class="lesson-sub">{fill(exampleInfo.prompt, ctx)}</div>}
@@ -281,6 +301,22 @@ export function Lesson({ path }: { path: string[] }) {
   );
 }
 
+/** The warm-up banner: stays on top for the whole warm-up, so it's clear this happens only once. */
+function WarmupBanner({ w, subject, intro }: { w: NonNullable<Step['warmup']>; subject: string; intro: boolean }) {
+  const at = intro ? w.done : Math.min(w.done + 1, w.total);
+  const label = w.subject ? `חימום ב${subject} · פעם אחת בלבד` : 'חימום לנושא חדש · פעם אחת בלבד';
+  return (
+    <div class="warmup-banner" role="status">
+      <span>
+        {label} · {intro && !w.done ? `${w.total} שאלות` : `${at} מתוך ${w.total}`}
+      </span>
+      <div class="wb-bar">
+        <div style={{ width: `${(w.done / w.total) * 100}%` }} />
+      </div>
+    </div>
+  );
+}
+
 function QuestionFigure({ figure, answer }: { figure: { type: string }; answer?: string }) {
   const F = figures.get(figure.type);
   if (!F) return null;
@@ -307,10 +343,12 @@ function mentorLine(step: Step, ctx: TextContext, learnStep: WidgetStep, example
   if (step.phase === 'passed') return f('כל הכבוד, {name}! למדנו משהו חדש.');
   if (step.result === 'right') return cheer || f('יפה מאוד!');
   if (step.result === 'solution') return f(hintsFor(step.skill, q)[3]);
+  if (step.phase === 'intro') return f(step.warmup?.resumed ? 'יופי שחזרת! נסיים את החימום ואז נתחיל ללמוד.' : 'היי {name}! קודם חימום קצר, פעם אחת בלבד.');
   if (step.phase === 'placement') {
     if (step.result === 'wrong') return f('תודה! ממשיכים לשאלה הבאה.');
-    return f('חימום קצר, כדי לדעת מאיפה מתחילים. אין פה טעויות.');
+    return f('זה חימום, פעם אחת בלבד. אין פה טעויות, רק {g:תענה|תעני} הכי טוב שאפשר.');
   }
+  if (step.calm && !step.result) return f('רגע, בלי למהר. {g:קרא|קראי} את השאלה, {g:תסתכל|תסתכלי} בציור, ואז {g:ענה|עני}.');
   if (step.phase === 'train' && step.hintLevel > 0) return f(hintsFor(step.skill, q)[step.hintLevel - 1]);
   if (step.result === 'wrong') return step.mistake ? f(step.mistake) : f('כמעט! {g:נסה|נסי} עוד פעם.');
   if (step.phase === 'check') return f('עכשיו אני רק {c:מסתכל|מסתכלת}. {g:אתה יכול|את יכולה}!');

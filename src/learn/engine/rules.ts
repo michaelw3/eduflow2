@@ -20,7 +20,19 @@ export const learnRules = {
     /** Skip Learn when the child is already this far above the skill. */
     skipLearnMargin: 0.5
   },
+  /**
+   * Warm-up: once per subject, round-robin over the subject's open topics, `perTopic` questions each
+   * (between minItems and maxItems in all). A topic that opens later gets its own short warm-up.
+   */
+  warmup: { perTopic: 2, minItems: 6, maxItems: 18 },
   placement: { maxItems: 6, stopSd: 0.5 },
+  /**
+   * Guessing: in an options question only the first tap counts and a miss shows the solution.
+   * A wrong first answer faster than fastMs counts as a likely guess; after `inARow` of them the
+   * companion slows down and opens the picture hint. Yes/no and < = > count as half a step at the gate. Parents see a
+   * "guessing" sign on a topic with at least parentMin guesses making up parentShare of its answers.
+   */
+  guessing: { fastMs: 1500, inARow: 2, parentMin: 3, parentShare: 0.15, gateWeight: { yesno: 0.5, compare: 0.5 } as Record<string, number> },
   /** Practice gate: 2 right in a row first time without help -> Check; 6 tries -> new Learn example; 4 more -> end on a win. */
   gate: { inARow: 2, relearnAfter: 6, endAfter: 4 },
   check: { count: 4, passShare: 0.75 },

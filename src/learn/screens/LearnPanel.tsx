@@ -1,3 +1,4 @@
+import { learnRules } from '../engine/rules';
 import { useEffect, useState } from 'preact/hooks';
 import { activeChild, children, family, getRepo, updateChild, updateFamilySettings } from '@/app/state';
 import { Chips, Toggle } from '@/ui/controls';
@@ -11,6 +12,9 @@ const levelText = (lvl: number) => {
   const g = Math.floor(lvl);
   return g < 1 ? 'לפני כיתה א׳' : `${gradeName(g)} (${lvl.toFixed(1)})`;
 };
+
+/** Enough fast wrong answers in a topic to tell the parent the child may be guessing. */
+const guessing = (st: { guesses?: number; answers: number }) => (st.guesses ?? 0) >= learnRules.guessing.parentMin && (st.guesses ?? 0) / Math.max(1, st.answers) >= learnRules.guessing.parentShare;
 
 /** Parent area: lesson length, focus topics, levels per topic, and the engine view switch. */
 export function LearnPanel() {
@@ -75,6 +79,7 @@ export function LearnPanel() {
               <span class="small muted">
                 {!st || !st.placed ? 'עוד לא נבדק' : levelText(st.level)}
                 {focus.includes(t.id) && progress && focusDone(progress, t.id, child.grade) ? ' · הושלם' : ''}
+                {st && guessing(st) ? ` · נראה שיש ניחושים (${st.guesses})` : ''}
               </span>
             </div>
           );

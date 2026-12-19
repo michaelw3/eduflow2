@@ -10,7 +10,16 @@ export interface Progress {
   seen: Record<string, number>;
   /** Per skill: the numbers of its latest questions (near-copy guard). */
   recent: Record<string, string[]>;
+  /** Per subject: its one-time warm-up (resumes where it stopped). */
+  warmups?: Record<string, WarmupState>;
   updatedAt: number;
+}
+
+export interface WarmupState {
+  /** Topic of each warm-up question, in order (fixed when the warm-up starts, so it resumes the same way). */
+  order: string[];
+  asked: number;
+  done: boolean;
 }
 
 export const emptyProgress = (childId: string): Progress => ({ childId, topics: {}, skills: {}, seen: {}, recent: {}, updatedAt: 0 });

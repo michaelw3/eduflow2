@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { freshProgress, simulateMission } from './learn-helpers';
+import { newChildProgress, freshProgress, simulateMission } from './learn-helpers';
 import { learnCatalog } from '@/learn/catalog';
 import { generators } from '@/learn/generators/registry';
 import { fillVars } from '@/learn/engine/session';
@@ -9,6 +9,10 @@ import { topicAccess } from '@/learn/engine/planner';
 import { newTopicState } from '@/learn/engine/model';
 import { learnRules as R } from '@/learn/engine/rules';
 import { arithVars } from '@/learn/generators/arith';
+import type { Question } from '@/learn/types';
+
+const wrongOf = (q: Question) =>
+  q.options?.find((o) => o !== q.answer) ?? (q.answerMode === 'yesno' ? (q.answer === 'yes' ? 'no' : 'yes') : ['<', '=', '>'].find((o) => o !== q.answer)!);
 
 const DAY = 86_400_000;
 
@@ -146,22 +150,105 @@ describe('learning engine', () => {
     expect(events).toContain('reward.granted');
   });
 
-  it('shows the solution after two misses and never counts a retry', () => {
+  it('gives typed answers a second try, then the solution, and never counts a retry', () => {
     const progress = freshProgress();
     progress.topics.addsub = { level: 2.0, sd: 0.4, placed: true, answers: 10 };
-    const s = new LearnSession({ progress, topicId: 'addsub', grade: 2, minutes: 30, now: () => 0, rand: seeded(4) });
+    const s = new LearnSession({ progress, topicId: 'addsub', grade: 2, minutes: 60, now: () => 0, rand: seeded(4) });
     s.start();
     let step = s.next();
+    for (let i = 0; i < 40 && !(step.phase === 'train' && step.question?.answerMode === 'pad'); i++) {
+      if (step.question && !step.resolved) step = s.answer(step.question.answer);
+      step = s.next();
+    }
+    expect(step.question?.answerMode).toBe('pad');
     const before = progress.topics.addsub.level;
-    const wrong = step.question!.answerMode === 'yesno' ? (step.question!.answer === 'yes' ? 'no' : 'yes') : 'x';
-    step = s.answer(wrong);
+    step = s.answer('99999');
     expect(step.resolved).toBe(false);
     const afterFirst = progress.topics.addsub.level;
     expect(afterFirst).toBeLessThan(before);
-    step = s.answer(wrong);
+    step = s.answer('99998');
     expect(step.resolved).toBe(true);
     expect(step.result).toBe('solution');
     expect(progress.topics.addsub.level).toBe(afterFirst);
+  });
+
+  it('gives an options question one tap only: a miss shows the solution', () => {
+    const progress = freshProgress();
+    progress.topics.addsub = { level: 2.0, sd: 0.4, placed: true, answers: 10 };
+    const s = new LearnSession({ progress, topicId: 'addsub', grade: 2, minutes: 60, now: () => 0, rand: seeded(5) });
+    s.start();
+    let step = s.next();
+    for (let i = 0; i < 60 && !(step.phase === 'train' && step.question && step.question.answerMode !== 'pad'); i++) {
+      if (step.question && !step.resolved) step = s.answer(step.question.answer);
+      step = s.next();
+    }
+    const q = step.question!;
+    expect(q.answerMode).not.toBe('pad');
+    const wrong = wrongOf(q);
+    step = s.answer(wrong);
+    expect(step.resolved).toBe(true);
+    expect(step.result).toBe('solution');
+  });
+
+  it('treats fast misses on options as guessing and slows down', () => {
+    const progress = freshProgress();
+    progress.topics.addsub = { level: 2.0, sd: 0.4, placed: true, answers: 10 };
+    const s = new LearnSession({ progress, topicId: 'addsub', grade: 2, minutes: 60, now: () => 0, rand: seeded(6) });
+    s.start();
+    let step = s.next();
+    let fast = 0;
+    for (let i = 0; i < 80 && fast < R.guessing.inARow; i++) {
+      const q = step.question;
+      if (q && !step.resolved) {
+        if (step.phase === 'train' && q.answerMode !== 'pad') {
+          step = s.answer(wrongOf(q), 400);
+          fast++;
+        } else step = s.answer(q.answer, 3000);
+      }
+      if (fast < R.guessing.inARow) step = s.next();
+    }
+    expect(progress.topics.addsub.guesses).toBe(R.guessing.inARow);
+    for (let i = 0; i < 10 && step.phase !== 'train'; i++) step = s.next();
+    step = s.next();
+    for (let i = 0; i < 10 && step.phase !== 'train'; i++) step = s.next();
+    expect(step.calm).toBe(true);
+    expect(step.hintLevel).toBe(1);
+  });
+
+  it('runs one warm-up per subject over its open topics, and resumes it after leaving', () => {
+    const progress = newChildProgress();
+    const opts = { progress, grade: 3, minutes: 1, now: () => 0, rand: seeded(3) };
+    const s1 = new LearnSession({ ...opts, topicId: 'fractions' });
+    let step = s1.start();
+    expect(step.phase).toBe('intro');
+    const total = step.warmup!.total;
+    const topics = new Set(progress.warmups!.math.order);
+    expect(topics.size).toBeGreaterThan(3);
+    expect(total).toBe(Math.min(R.warmup.maxItems, Math.max(R.warmup.minItems, topics.size * R.warmup.perTopic)));
+    step = s1.next();
+    const seenTopics = new Set<string>();
+    for (let i = 0; i < 5; i++) {
+      expect(step.phase).toBe('placement');
+      expect(step.warmup).toMatchObject({ done: i, total, subject: true });
+      seenTopics.add(step.skill.topic);
+      step = s1.answer(step.question!.answer);
+      step = s1.next();
+    }
+    expect(seenTopics.size).toBe(5);
+    s1.finish();
+    // Back later, from another math topic: the same warm-up continues where it stopped.
+    const s2 = new LearnSession({ ...opts, topicId: 'addsub' });
+    step = s2.start();
+    expect(step.phase).toBe('intro');
+    expect(step.warmup).toMatchObject({ done: 5, total, resumed: true });
+    step = s2.next();
+    while (step.phase === 'placement') {
+      step = s2.answer(step.question!.answer);
+      step = s2.next();
+    }
+    expect(progress.warmups!.math.done).toBe(true);
+    for (const id of topics) expect(progress.topics[id].placed).toBe(true);
+    expect(['learn', 'train', 'review']).toContain(step.phase);
   });
 
   it('locks topics above the grade until their base topic is strong enough', () => {

@@ -18,7 +18,7 @@ interface Props {
 export function Answers(p: Props) {
   const { q } = p;
   if (q.answerMode === 'pad') return <Pad {...p} />;
-  const opts: { value: string; label: string; aria?: string }[] =
+  const opts: { value: string; label: string; aria?: string; note?: string }[] =
     q.answerMode === 'yesno'
       ? [
           { value: 'yes', label: 'נכון' },
@@ -26,9 +26,9 @@ export function Answers(p: Props) {
         ]
       : q.answerMode === 'compare'
         ? [
-            { value: '<', label: '<', aria: 'קטן מ' },
-            { value: '=', label: '=', aria: 'שווה ל' },
-            { value: '>', label: '>', aria: 'גדול מ' }
+            { value: '<', label: '<', aria: 'קטן מ', note: 'קטן מ־' },
+            { value: '=', label: '=', aria: 'שווה ל', note: 'שווה ל־' },
+            { value: '>', label: '>', aria: 'גדול מ', note: 'גדול מ־' }
           ]
         : (q.options ?? []).map((o) => ({ value: o, label: o }));
   const words = q.answerMode === 'choice' && opts.some((o) => isWords(o.label));
@@ -42,6 +42,7 @@ export function Answers(p: Props) {
         return (
           <button key={o.value} class={`answer ${state}`} aria-label={o.aria} disabled={p.resolved || isPicked} onClick={() => p.onAnswer(o.value)}>
             <MathText text={o.label} />
+            {o.note && <small class="answer-note" dir="rtl">{o.note}</small>}
           </button>
         );
       })}
