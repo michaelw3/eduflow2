@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.michaelw3.eduflow",
+  "appName": "EduFlow",
+  "webDir": "dist",
+  "backgroundColor": "#EAF3FF",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "LIGHT" }
+  }
+}

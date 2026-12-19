@@ -1,0 +1,113 @@
+import { useEffect, useState } from 'preact/hooks';
+import { activeChild, getRepo, logEvent } from '@/app/state';
+import { world } from '@/world/catalog';
+import { Companion } from '@/companion/Companion';
+import type { Mood } from '@/companion/types';
+import { fill, pickLine } from '@/i18n/text';
+import { play } from '@/core/audio/sound';
+import { speak } from '@/core/audio/voice';
+import { buzz } from '@/core/haptics';
+import { TopBar } from '@/ui/TopBar';
+import { Icon } from '@/ui/icons';
+import { currentStreak, learningDays, weekStrip } from '@/core/habits';
+import { now } from '@/core/clock';
+import type { AppEvent } from '@/core/data/types';
+import { sections } from '@/app/sections';
+import { useWide } from '@/ui/useWide';
+
+let greetedThisSession = false;
+
+export function Home() {
+  const child = activeChild.value!;
+  const creature = world.creature(child.companionId) ?? world.starters()[0];
+  const ctx = { name: child.name, addressing: child.addressing, me: creature.name, creature: creature.pronoun };
+  const hour = new Date(now()).getHours();
+  const late = hour >= 21 || hour < 6;
+
+  const [line, setLine] = useState(() => fill(pickLine(late ? creature.lines.sleepy : creature.lines.greet), ctx));
+  const [mood, setMood] = useState<Mood>(late ? 'sleepy' : 'happy');
+  const [pokes, setPokes] = useState(0);
+  const [events, setEvents] = useState<AppEvent[]>([]);
+  const wide = useWide();
+
+  useEffect(() => {
+    void getRepo().events({ childId: child.id }).then(setEvents);
+    if (!greetedThisSession) {
+      greetedThisSession = true;
+      void speak(line);
+    }
+    const calm = setTimeout(() => setMood((m) => (m === 'happy' ? 'idle' : m)), 4000);
+    return () => clearTimeout(calm);
+  }, [child.id]);
+
+  const days = learningDays(events);
+  const today = now();
+
+  const tapPet = () => {
+    play('pop');
+    void buzz();
+    const next = fill(pickLine(creature.lines.tap, line), ctx);
+    setLine(next);
+    setMood('happy');
+    setPokes((p) => p + 1);
+    void speak(next);
+    void logEvent('companion.petted', { creatureId: creature.id });
+  };
+
+  const lessonsReady = sections.has('learn');
+
+  return (
+    <>
+      <TopBar coins={0} tickets={0} streak={currentStreak(days, today)} greeting={fill(late ? 'ערב טוב, {name}!' : hour < 12 ? 'בוקר טוב, {name}!' : 'היי {name}!', ctx)} />
+      <div class="home-grid">
+        <div class="room">
+          <div class="room-floor" />
+          <div class="room-window" />
+          <div class="room-shelf" />
+          <div class="room-plant" />
+          <div class="bubble" aria-live="polite">{line}</div>
+          <button class="room-pet" aria-label={`ללטף את ${creature.name}`} onClick={tapPet}>
+            <Companion creature={creature} mood={mood} size={wide ? 320 : 210} pokes={pokes} />
+          </button>
+          <div class="room-foot">
+            {creature.name} · {creature.species}
+          </div>
+        </div>
+
+        <div class="home-side">
+          <div class="card stack">
+            <div class="row between">
+              <div>
+                <div class="label">המשימה של היום</div>
+                <div class="title">שיעורים בדרך</div>
+              </div>
+              <div class="row small muted" style={{ gap: '4px' }}>
+                <Icon name="clock" size={16} /> 6 דק׳
+              </div>
+            </div>
+            <div class="steps3" aria-hidden="true">
+              <span class="on">לומדים</span>
+              <span>מתאמנים</span>
+              <span>בודקים</span>
+            </div>
+            <button class="btn block" disabled={!lessonsReady}>
+              יוצאים למשימה
+            </button>
+            {!lessonsReady && <p class="hint center">{fill('{me} {c:מכין|מכינה} את השיעורים הראשונים. הם מגיעים בעדכון הבא.', ctx)}</p>}
+          </div>
+
+          <div class="card row between" style={{ padding: '12px 16px' }}>
+            <div style={{ fontSize: '14px', fontWeight: 700 }}>השבוע שלי</div>
+            <div class="week">
+              {weekStrip(days, today).map((d) => (
+                <span key={d.key} class={d.done ? 'done' : d.isToday ? 'today' : ''} aria-label={`${d.letter}${d.done ? ', למדתי' : ''}`}>
+                  {d.letter}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
