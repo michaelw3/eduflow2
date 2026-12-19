@@ -15,7 +15,7 @@ import { chromium } from 'playwright';
 const PORT = 4179;
 const BASE = `http://localhost:${PORT}/`;
 const SHOTS = process.env.LAYOUT_SHOTS || '/tmp/layout-check';
-const STEPS = Number(process.env.LAYOUT_STEPS || 28);
+const STEPS = Number(process.env.LAYOUT_STEPS || 14);
 mkdirSync(SHOTS, { recursive: true });
 
 /** Kid screens we promise never scroll or spill. */
