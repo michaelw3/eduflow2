@@ -25,7 +25,7 @@ import { speak, voiceOn, voiceRate } from '@/core/audio/voice';
 import { MIN_PASSWORD_LENGTH, passwordProblem } from '@/core/auth/password';
 import type { Child } from '@/core/data/types';
 import { go } from '@/app/router';
-import { APP_VERSION } from '@/app/version';
+import { APP_VERSION, PREVIEW } from '@/app/version';
 
 type Open = null | { kind: 'addChild' } | { kind: 'editChild'; child: Child } | { kind: 'password' } | { kind: 'wipe' };
 
@@ -124,7 +124,7 @@ export function ParentHome() {
         </button>
       </section>
 
-      <p class="hint center">EduFlow {APP_VERSION}</p>
+      <p class="hint center">EduFlow {APP_VERSION}{PREVIEW ? ` · תצוגה מקדימה ${PREVIEW.toUpperCase()}` : ''}</p>
 
       {open?.kind === 'addChild' && (
         <Sheet title="ילד חדש" onClose={close}>
