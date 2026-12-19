@@ -1,0 +1,93 @@
+name: Android APK
+
+# Runs ONLY when started by hand (Actions -> Android APK -> Run workflow)
+# or when a GitHub Release is published. Never on push (free-plan minutes).
+# The APK is attached to a GitHub Release; nothing is stored as a build artifact.
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+
+      - name: Check and build the web app
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Prepare the Android project
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor "#5B3FD9" --iconBackgroundColorDark "#5B3FD9" --splashBackgroundColor "#EAF3FF" --splashBackgroundColorDark "#EAF3FF"
+          node scripts/set-android-version.mjs ${{ github.run_number }}
+          npx cap sync android
+
+      - name: Build
+        working-directory: android
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          if [ -n "$KS_B64" ]; then
+            ./gradlew --no-daemon assembleRelease
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out "$GITHUB_WORKSPACE/EduFlow.apk" "$RUNNER_TEMP/aligned.apk"
+            "$BT/apksigner" verify "$GITHUB_WORKSPACE/EduFlow.apk"
+            rm -f "$RUNNER_TEMP/release.jks"
+            echo "SIGNED=release" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing key in the repository secrets: building a test (debug-signed) APK."
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/EduFlow.apk"
+            echo "SIGNED=test" >> "$GITHUB_ENV"
+          fi
+
+      - name: Attach to the published release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: EduFlow.apk
+
+      - name: Attach to the "latest test build" pre-release
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: EduFlow test build (latest)
+          prerelease: true
+          make_latest: false
+          files: EduFlow.apk
+          body: |
+            Latest hand-started build of EduFlow (${{ env.SIGNED }} build, run ${{ github.run_number }}, ${{ github.sha }}).
+            Download EduFlow.apk on the phone or tablet, open it and allow installing from this source when Android asks.
