@@ -22,5 +22,14 @@ void boot();
 
 // Offline support. Inside the Android app the files are already on the device.
 if (!(window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.()) {
-  registerSW({ immediate: true });
+  registerSW({
+    immediate: true,
+    // Look for a new version whenever the app comes back to the screen, not only at start.
+    onRegisteredSW(_url, reg) {
+      if (!reg) return;
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') void reg.update();
+      });
+    }
+  });
 }
