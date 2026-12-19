@@ -117,6 +117,8 @@ async function onboard(p) {
 async function runScreen(browser, [screen, viewport], list, fails) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'he-IL' });
   const p = await ctx.newPage();
+  // A step that can't find its button fails fast instead of waiting for 30 seconds, many times over.
+  p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => fails.push(`${screen}: page error ${e.message}`));
   const report = async (where) => {
     const bad = await p.evaluate(problems);
