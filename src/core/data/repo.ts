@@ -1,5 +1,6 @@
 import { EduFlowDB } from './db';
 import type { AppEvent, Child, Family } from './types';
+import type { Progress } from '@/learn/engine/progress';
 import { newId } from '../ids';
 import { now } from '../clock';
 
@@ -16,6 +17,8 @@ export interface Repo {
   saveChild(child: Child, event: EventInput): Promise<void>;
   log(event: EventInput): Promise<AppEvent>;
   events(filter?: { childId?: string; type?: string; since?: number }): Promise<AppEvent[]>;
+  getProgress(childId: string): Promise<Progress | undefined>;
+  saveProgress(progress: Progress): Promise<void>;
   getValue<T>(key: string): Promise<T | undefined>;
   setValue(key: string, value: unknown): Promise<void>;
   wipe(): Promise<void>;
@@ -87,6 +90,14 @@ export class LocalRepo implements Repo {
     return rows;
   }
 
+  async getProgress(childId: string) {
+    return this.db.progress.get(childId);
+  }
+
+  async saveProgress(progress: Progress) {
+    await this.db.progress.put(progress);
+  }
+
   async getValue<T>(key: string) {
     const row = await this.db.kv.get(key);
     return row?.value as T | undefined;
@@ -99,8 +110,8 @@ export class LocalRepo implements Repo {
   /** Deletes everything on this device except the device id. */
   async wipe() {
     const device = await this.deviceId();
-    await this.db.transaction('rw', [this.db.family, this.db.children, this.db.events, this.db.kv], async () => {
-      await Promise.all([this.db.family.clear(), this.db.children.clear(), this.db.events.clear(), this.db.kv.clear()]);
+    await this.db.transaction('rw', [this.db.family, this.db.children, this.db.events, this.db.kv, this.db.progress], async () => {
+      await Promise.all([this.db.family.clear(), this.db.children.clear(), this.db.events.clear(), this.db.kv.clear(), this.db.progress.clear()]);
       await this.db.kv.put({ key: 'deviceId', value: device });
     });
   }

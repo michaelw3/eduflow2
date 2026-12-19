@@ -12,8 +12,10 @@ import { Icon } from '@/ui/icons';
 import { currentStreak, learningDays, weekStrip } from '@/core/habits';
 import { now } from '@/core/clock';
 import type { AppEvent } from '@/core/data/types';
-import { sections } from '@/app/sections';
 import { useFitSize } from '@/ui/useFitSize';
+import { family } from '@/app/state';
+import { go } from '@/app/router';
+import { missionFor } from '@/app/missions';
 
 let greetedThisSession = false;
 
@@ -54,11 +56,12 @@ export function Home() {
     void logEvent('companion.petted', { creatureId: creature.id });
   };
 
-  const lessonsReady = sections.has('learn');
+  const mission = missionFor();
+  const minutes = family.value?.settings.sessionMinutes ?? 6;
 
   return (
     <>
-      <TopBar coins={0} tickets={0} streak={currentStreak(days, today)} greeting={fill(late ? 'ערב טוב, {name}!' : hour < 12 ? 'בוקר טוב, {name}!' : 'היי {name}!', ctx)} />
+      <TopBar streak={currentStreak(days, today)} greeting={fill(late ? 'ערב טוב, {name}!' : hour < 12 ? 'בוקר טוב, {name}!' : 'היי {name}!', ctx)} />
       <div class="home-grid">
         <div class="room" ref={room.ref}>
           <div class="room-floor" />
@@ -79,10 +82,10 @@ export function Home() {
             <div class="row between">
               <div>
                 <div class="label">המשימה של היום</div>
-                <div class="title">שיעורים בדרך</div>
+                <div class="title">{mission?.title ?? 'שיעורים בדרך'}</div>
               </div>
               <div class="row small muted" style={{ gap: '4px' }}>
-                <Icon name="clock" size={16} /> 6 דק׳
+                <Icon name="clock" size={16} /> {minutes} דק׳
               </div>
             </div>
             <div class="steps3" aria-hidden="true">
@@ -90,10 +93,24 @@ export function Home() {
               <span>מתאמנים</span>
               <span>בודקים</span>
             </div>
-            <button class="btn block" disabled={!lessonsReady}>
+            <button
+              class="btn block"
+              disabled={!mission}
+              onClick={() => {
+                if (!mission) return;
+                play('pop');
+                go(mission.path);
+              }}
+            >
               יוצאים למשימה
             </button>
-            {!lessonsReady && <p class="hint center mission-hint">{fill('{me} {c:מכין|מכינה} את השיעורים הראשונים. הם מגיעים בעדכון הבא.', ctx)}</p>}
+            {mission ? (
+              <button class="link-btn mission-other" onClick={() => go('/map')}>
+                משהו אחר?
+              </button>
+            ) : (
+              <p class="hint center mission-hint">{fill('{me} {c:מכין|מכינה} את השיעורים הראשונים.', ctx)}</p>
+            )}
           </div>
 
           <div class="card row between" style={{ padding: '12px 16px' }}>

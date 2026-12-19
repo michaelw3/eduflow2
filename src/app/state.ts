@@ -106,6 +106,8 @@ export interface ChildInput {
   addressing: Addressing;
   age: number;
   grade: number;
+  /** Topics a parent asked to focus on (learning feature). */
+  focusTopics?: string[];
 }
 
 export async function addChild(input: ChildInput): Promise<Child> {

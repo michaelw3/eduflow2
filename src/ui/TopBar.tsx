@@ -1,9 +1,11 @@
 import { CoinIcon, FlameIcon, Icon, TicketIcon } from './icons';
 import { soundOn } from '@/core/audio/sound';
 import { toggleSound } from '@/app/state';
+import { wallet } from '@/core/wallet';
 
-/** Coins, tickets, streak and the sound switch. Balances come from the rewards ledger (phase 4). */
-export function TopBar({ coins, tickets, streak, greeting }: { coins: number; tickets: number; streak: number; greeting?: string }) {
+/** Coins, tickets, streak and the sound switch. Balances come from the rewards in the event log. */
+export function TopBar({ streak, greeting }: { streak: number; greeting?: string }) {
+  const { coins, tickets } = wallet.value;
   return (
     <div class="row between wrap" style={{ gap: '8px' }}>
       {greeting && <div class="big-title tablet-only">{greeting}</div>}

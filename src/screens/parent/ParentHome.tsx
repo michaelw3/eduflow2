@@ -5,13 +5,11 @@ import {
   changeParentPassword,
   checkParentPassword,
   children,
-  family,
   parentUnlocked,
   removeChild,
   savePrefs,
   setActiveChild,
   updateChild,
-  updateFamilySettings,
   wipeEverything
 } from '@/app/state';
 import { Chips, PasswordInput, Sheet, Toggle } from '@/ui/controls';
@@ -26,12 +24,12 @@ import { MIN_PASSWORD_LENGTH, passwordProblem } from '@/core/auth/password';
 import type { Child } from '@/core/data/types';
 import { go } from '@/app/router';
 import { APP_VERSION, PREVIEW } from '@/app/version';
+import { parentPanels } from '@/app/sections';
 
 type Open = null | { kind: 'addChild' } | { kind: 'editChild'; child: Child } | { kind: 'password' } | { kind: 'wipe' };
 
 export function ParentHome() {
   const [open, setOpen] = useState<Open>(null);
-  const fam = family.value!;
   const kids = children.value;
   const close = () => setOpen(null);
 
@@ -79,17 +77,16 @@ export function ParentHome() {
         )}
       </section>
 
-      <section class="card stack">
-        <h2 class="title" style={{ fontSize: '19px' }}>משימות, פרסים ודוחות</h2>
-        <p class="hint">הקצאת משימות, אישור, מטבעות, כרטיסים, מעקב ₪ ודוחות התקדמות מגיעים בעדכון 4 של התוכנית.</p>
-      </section>
+      {parentPanels
+        .all()
+        .sort((a, b) => a.order - b.order)
+        .map((p, i) => (
+          <p.component key={i} />
+        ))}
 
       <section class="card stack">
-        <h2 class="title" style={{ fontSize: '19px' }}>למידה</h2>
-        <div class="field">
-          <label>אורך שיעור יומי</label>
-          <Chips label="אורך שיעור" options={[3, 6, 10] as const} value={fam.settings.sessionMinutes} render={(m) => `${m} דק׳`} onChange={(m) => void updateFamilySettings({ sessionMinutes: m })} />
-        </div>
+        <h2 class="title" style={{ fontSize: '19px' }}>משימות ופרסים</h2>
+        <p class="hint">הקצאת משימות, אישור, מטבעות, כרטיסים ומעקב ₪ מגיעים בעדכון 4 של התוכנית.</p>
       </section>
 
       <section class="card stack">

@@ -20,7 +20,22 @@ const paths: Record<string, JSX.Element> = {
   trash: (<><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></>),
   info: (<><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>),
   swap: (<><path d="M4 8h13l-3-3M20 16H7l3 3" /></>),
-  check: (<path d="M5 12l5 5 9-10" />)
+  check: (<path d="M5 12l5 5 9-10" />),
+  close: (<path d="M6 6l12 12M18 6L6 18" />),
+  bulb: (<><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" /></>),
+  star: (<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />),
+  image: (<><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 8" /></>),
+  backspace: (<><path d="M21 5H9l-6 7 6 7h12z" /><path d="M12 9l6 6M18 9l-6 6" /></>),
+  hash: (<path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18" />),
+  plusminus: (<path d="M4 8h8M8 4v8M13 18h7M15 4l-6 16" />),
+  times: (<path d="M6 6l12 12M18 6L6 18" />),
+  fraction: (<><path d="M5 12h14" /><circle cx="12" cy="6" r="1.5" /><circle cx="12" cy="18" r="1.5" /></>),
+  percent: (<><path d="M19 5L5 19" /><circle cx="7" cy="7" r="2.5" /><circle cx="17" cy="17" r="2.5" /></>),
+  book: (<><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" /><path d="M4 19V5" /></>),
+  chart: (<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />),
+  shape: (<><path d="M3 20l6-10 6 10z" /><circle cx="17" cy="7" r="4" /></>),
+  ruler: (<><rect x="2" y="8" width="20" height="8" rx="1" /><path d="M6 8v3M10 8v4M14 8v3M18 8v4" /></>),
+  topic: (<><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></>)
 };
 
 export function Icon({ name, size = 24, color = 'currentColor' }: { name: keyof typeof paths | string; size?: number; color?: string }) {

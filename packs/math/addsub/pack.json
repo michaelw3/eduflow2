@@ -1,0 +1,1144 @@
+{
+ "id": "math.addsub",
+ "kind": "subject",
+ "version": 1,
+ "order": 20,
+ "title": "Addition and subtraction, grades 1-4",
+ "shared": {
+  "addStories": {
+   "templates": [
+    "בסל היו {a} {thing}. הוסיפו עוד {b}. כמה {thing} יש עכשיו?",
+    "על המדף יש {a} {thing} ובארגז עוד {b}. כמה {thing} יש בסך הכול?",
+    "דנה אספה {a} {thing} ויואב אסף {b}. כמה {thing} אספו יחד?",
+    "בבוקר ספרנו {a} {thing}, ובצהריים הגיעו עוד {b}. כמה {thing} יש עכשיו?"
+   ],
+   "things": [
+    "תפוחים",
+    "בלונים",
+    "כדורים",
+    "מדבקות",
+    "עפרונות",
+    "ספרים",
+    "כוכבים",
+    "צדפים",
+    "גולות",
+    "עוגיות",
+    "פרחים",
+    "מכוניות צעצוע",
+    "קוביות",
+    "דגים",
+    "פרפרים",
+    "חרוזים",
+    "אבנים צבעוניות",
+    "קלפים",
+    "בננות",
+    "כובעים"
+   ]
+  },
+  "subStories": {
+   "templates": [
+    "בסל היו {a} {thing}. לקחו {b}. כמה {thing} נשארו?",
+    "על השולחן היו {a} {thing}. {b} נפלו על הרצפה. כמה {thing} נשארו על השולחן?",
+    "לנועה היו {a} {thing}. היא נתנה {b} לחבר. כמה {thing} נשארו לה?",
+    "במשחק היו {a} {thing}. נעלמו {b}. כמה {thing} נשארו?"
+   ],
+   "things": [
+    "תפוחים",
+    "בלונים",
+    "כדורים",
+    "מדבקות",
+    "עפרונות",
+    "ספרים",
+    "כוכבים",
+    "צדפים",
+    "גולות",
+    "עוגיות",
+    "פרחים",
+    "מכוניות צעצוע",
+    "קוביות",
+    "דגים",
+    "פרפרים",
+    "חרוזים",
+    "אבנים צבעוניות",
+    "קלפים",
+    "בננות",
+    "כובעים"
+   ]
+  },
+  "mistakes": {
+   "offByOne": "כמעט! בדקו שוב את הספירה, אולי נספר אחד יותר מדי.",
+   "offByOneDown": "כמעט! בדקו שוב את הספירה, אולי חסר אחד.",
+   "wrongOp": "שימו לב לסימן בתרגיל: חיבור או חיסור?",
+   "noCarry": "שכחנו להעביר את ה-1 לעמודה הבאה.",
+   "borrowSwap": "בחיסור לא הופכים סדר בעמודה. כשחסר, פורטים מהעמודה הבאה.",
+   "offByTen": "האחדות נכונות. בדקו את העשרות.",
+   "offByTenDown": "האחדות נכונות. בדקו את העשרות.",
+   "usedTotal": "זה המספר שבסוף התרגיל. מה חסר כדי להגיע אליו?",
+   "addedInstead": "כאן מחפשים כמה חסר, לא מחברים הכול."
+  },
+  "hAddSmall": [
+   "אפשר לספור קדימה מהמספר הגדול.",
+   "בואו נראה את זה בעצמים.",
+   "מתחילים ב-{big} וסופרים עוד {small}.",
+   "{a} ועוד {b} שווה {ans}."
+  ],
+  "hSubSmall": [
+   "בחיסור לוקחים ממה שיש.",
+   "בואו נראה את זה בעצמים.",
+   "מתחילים ב-{a} וסופרים אחורה {b}.",
+   "{a} פחות {b} שווה {ans}."
+  ],
+  "hAddCross": [
+   "קודם משלימים לעשר.",
+   "תראו את מסגרת העשר.",
+   "{a} ועוד {toTen} זה {nextTen}, ונשארו עוד {rest}.",
+   "{nextTen} ועוד {rest} שווה {ans}."
+  ],
+  "hSubCross": [
+   "קודם יורדים עד העשר.",
+   "תראו את ציר המספרים.",
+   "{a} פחות {toTen} זה {nextTen}, ועוד פחות {rest}.",
+   "{nextTen} פחות {rest} שווה {ans}."
+  ],
+  "hTens": [
+   "חושבים בעשרות: כמה עשרות יש?",
+   "תראו את מוטות העשרות.",
+   "{a} זה {aTensCount} עשרות, ו-{b} זה {bTensCount} עשרות.",
+   "{a} {sign} {b} שווה {ans}."
+  ],
+  "hAdd2": [
+   "מחברים קודם עשרות, אחר כך אחדות.",
+   "תראו את מוטות העשרות והקוביות.",
+   "{aTens} ועוד {bTens}, ואז {aOnes} ועוד {bOnes}.",
+   "{a} ועוד {b} שווה {ans}."
+  ],
+  "hSub2": [
+   "מחסרים קודם עשרות, אחר כך אחדות. אם אין מספיק אחדות, פורטים עשרת.",
+   "תראו את מוטות העשרות והקוביות.",
+   "{a} פחות {bTens}, ואחר כך פחות {bOnes}.",
+   "{a} פחות {b} שווה {ans}."
+  ],
+  "hColAdd": [
+   "כותבים אחד מתחת לשני ומחברים מימין לשמאל: אחדות, עשרות, מאות.",
+   "תראו את התרגיל בטור.",
+   "כשסכום בעמודה עובר 9, כותבים את האחדות ומעבירים 1 לעמודה הבאה.",
+   "{a} ועוד {b} שווה {ans}."
+  ],
+  "hColSub": [
+   "כותבים אחד מתחת לשני ומחסרים מימין לשמאל.",
+   "תראו את התרגיל בטור.",
+   "כשהספרה למעלה קטנה מהספרה למטה, פורטים 1 מהעמודה הבאה.",
+   "{a} פחות {b} שווה {ans}."
+  ],
+  "lCountersAdd": {
+   "intro": "יש לנו {a}. {g:בוא|בואי} נוסיף עוד {b}.",
+   "act": "{g:געו|געו} בקופסה כדי להוסיף אחד אחד. נוסיף {b}.",
+   "result": "ספרנו הכול: {a} ועוד {b} שווה {ans}!"
+  },
+  "lCountersSub": {
+   "intro": "יש לנו {a}. נוריד {b}.",
+   "act": "{g:גע|געי} בעיגולים כדי להוריד {b}.",
+   "result": "נשארו {ans}. {a} פחות {b} שווה {ans}!"
+  },
+  "lTenAdd": {
+   "intro": "{a} ועוד {b}. טריק: קודם ממלאים את העשר.",
+   "act": "כמה חסר עד עשר? {g:הזז|הזיזי} {toTen} למסגרת.",
+   "rest": "מילאנו עשר! נשארו עוד {rest}.",
+   "result": "עשר ועוד {rest} זה {ans}. אז {a} ועוד {b} שווה {ans}!"
+  },
+  "lTenBond": {
+   "intro": "במסגרת יש {a}. כמה חסר עד {ans}?",
+   "act": "{g:מלא|מלאי} את המסגרת, ונספור כמה הוספנו.",
+   "result": "הוספנו {b}. {a} ועוד {b} שווה {ans}!"
+  },
+  "lLineSub": {
+   "intro": "מתחילים ב-{a} על הציר וקופצים אחורה {b}.",
+   "act": "{g:קפוץ|קפצי} אחורה: {g:גע|געי} בציר {b} פעמים.",
+   "rest": "הגענו ל-{nextTen}, עשר עגול. עוד {rest} קפיצות.",
+   "result": "נחתנו על {ans}. {a} פחות {b} שווה {ans}!"
+  },
+  "lBlocksAdd": {
+   "intro": "{a} זה {aTensCount} עשרות ו-{aOnes} אחדות. נוסיף {b}.",
+   "act": "{g:הוסף|הוסיפי} את המוטות והקוביות של {b}.",
+   "rest": "כשיש 10 קוביות, הן הופכות למוט אחד של עשר.",
+   "result": "ספרנו עשרות ואחדות: {ans}!"
+  },
+  "lBlocksSub": {
+   "intro": "{a} זה {aTensCount} עשרות ו-{aOnes} אחדות. נוריד {b}.",
+   "act": "{g:גע|געי} במוטות ובקוביות כדי להוריד {b}.",
+   "rest": "חסרות קוביות? פורטים מוט אחד ל-10 קוביות.",
+   "result": "נשארו {ans}. {a} פחות {b} שווה {ans}!"
+  },
+  "lColumn": {
+   "intro": "כותבים {a} ומתחתיו {b}, ספרה מתחת לספרה.",
+   "act": "{g:גע|געי} בכל עמודה, מימין לשמאל, כדי לפתור אותה.",
+   "rest": "שימו לב למה שעובר בין העמודות.",
+   "result": "התשובה: {ans}!"
+  }
+ },
+ "skills": [
+  {
+   "id": "add5",
+   "topic": "addsub",
+   "name": "חיבור עד 5",
+   "grade": 1.0,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     0,
+     5
+    ],
+    "b": [
+     1,
+     5
+    ],
+    "stories": "$addStories",
+    "maxResult": 5
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "counters",
+    "examples": [
+     {
+      "a": 2,
+      "b": 1
+     },
+     {
+      "a": 3,
+      "b": 2
+     },
+     {
+      "a": 1,
+      "b": 3
+     }
+    ],
+    "lines": "$lCountersAdd"
+   },
+   "hints": "$hAddSmall",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub5",
+   "topic": "addsub",
+   "name": "חיסור עד 5",
+   "grade": 1.15,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     1,
+     5
+    ],
+    "b": [
+     1,
+     5
+    ],
+    "stories": "$subStories"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "counters",
+    "examples": [
+     {
+      "a": 4,
+      "b": 1
+     },
+     {
+      "a": 5,
+      "b": 2
+     },
+     {
+      "a": 3,
+      "b": 2
+     }
+    ],
+    "lines": "$lCountersSub"
+   },
+   "hints": "$hSubSmall",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add10",
+   "topic": "addsub",
+   "name": "חיבור עד 10",
+   "grade": 1.3,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     1,
+     9
+    ],
+    "b": [
+     1,
+     9
+    ],
+    "stories": "$addStories",
+    "maxResult": 10
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "counters",
+    "examples": [
+     {
+      "a": 6,
+      "b": 3
+     },
+     {
+      "a": 4,
+      "b": 5
+     },
+     {
+      "a": 7,
+      "b": 2
+     }
+    ],
+    "lines": "$lCountersAdd"
+   },
+   "hints": "$hAddSmall",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub10",
+   "topic": "addsub",
+   "name": "חיסור עד 10",
+   "grade": 1.5,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     2,
+     10
+    ],
+    "b": [
+     1,
+     9
+    ],
+    "stories": "$subStories"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "counters",
+    "examples": [
+     {
+      "a": 9,
+      "b": 3
+     },
+     {
+      "a": 8,
+      "b": 5
+     },
+     {
+      "a": 10,
+      "b": 4
+     }
+    ],
+    "lines": "$lCountersSub"
+   },
+   "hints": "$hSubSmall",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "bond10",
+   "topic": "addsub",
+   "name": "משלימים לעשר",
+   "grade": 1.65,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     1,
+     9
+    ],
+    "b": [
+     1,
+     9
+    ],
+    "stories": "$addStories",
+    "maxResult": 10,
+    "minResult": 10
+   },
+   "kinds": {
+    "missing": 5,
+    "word": 1,
+    "truefalse": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "tenFrame",
+    "examples": [
+     {
+      "a": 7,
+      "b": 3
+     },
+     {
+      "a": 4,
+      "b": 6
+     },
+     {
+      "a": 8,
+      "b": 2
+     }
+    ],
+    "lines": "$lTenBond"
+   },
+   "hints": "$hAddCross",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add20",
+   "topic": "addsub",
+   "name": "חיבור עד 20 בלי מעבר עשר",
+   "grade": 1.8,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     10,
+     18
+    ],
+    "b": [
+     1,
+     9
+    ],
+    "stories": "$addStories",
+    "rule": "noCross",
+    "maxResult": 19
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "counters",
+    "examples": [
+     {
+      "a": 12,
+      "b": 5
+     },
+     {
+      "a": 14,
+      "b": 3
+     },
+     {
+      "a": 11,
+      "b": 6
+     }
+    ],
+    "lines": "$lCountersAdd"
+   },
+   "hints": "$hAddSmall",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub20",
+   "topic": "addsub",
+   "name": "חיסור עד 20 בלי מעבר עשר",
+   "grade": 1.9,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     11,
+     19
+    ],
+    "b": [
+     1,
+     9
+    ],
+    "stories": "$subStories",
+    "rule": "noCross",
+    "minResult": 10
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "counters",
+    "examples": [
+     {
+      "a": 17,
+      "b": 4
+     },
+     {
+      "a": 15,
+      "b": 3
+     },
+     {
+      "a": 18,
+      "b": 6
+     }
+    ],
+    "lines": "$lCountersSub"
+   },
+   "hints": "$hSubSmall",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add20x",
+   "topic": "addsub",
+   "name": "חיבור עם מעבר עשר",
+   "grade": 2.0,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     2,
+     9
+    ],
+    "b": [
+     2,
+     9
+    ],
+    "stories": "$addStories",
+    "rule": "cross",
+    "maxResult": 18
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "tenFrame",
+    "examples": [
+     {
+      "a": 8,
+      "b": 5
+     },
+     {
+      "a": 7,
+      "b": 6
+     },
+     {
+      "a": 9,
+      "b": 4
+     }
+    ],
+    "lines": "$lTenAdd"
+   },
+   "hints": "$hAddCross",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub20x",
+   "topic": "addsub",
+   "name": "חיסור עם מעבר עשר",
+   "grade": 2.2,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     11,
+     18
+    ],
+    "b": [
+     2,
+     9
+    ],
+    "stories": "$subStories",
+    "rule": "cross"
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "numberLine",
+    "examples": [
+     {
+      "a": 13,
+      "b": 5
+     },
+     {
+      "a": 12,
+      "b": 4
+     },
+     {
+      "a": 15,
+      "b": 7
+     }
+    ],
+    "lines": "$lLineSub"
+   },
+   "hints": "$hSubCross",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "tens",
+   "topic": "addsub",
+   "name": "חיבור עשרות שלמות",
+   "grade": 2.4,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     10,
+     90
+    ],
+    "b": [
+     10,
+     90
+    ],
+    "stories": "$addStories",
+    "rule": "tens",
+    "maxResult": 100
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "baseTen",
+    "examples": [
+     {
+      "a": 30,
+      "b": 40
+     },
+     {
+      "a": 20,
+      "b": 50
+     },
+     {
+      "a": 60,
+      "b": 30
+     }
+    ],
+    "lines": "$lBlocksAdd"
+   },
+   "hints": "$hTens",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "tensSub",
+   "topic": "addsub",
+   "name": "חיסור עשרות שלמות",
+   "grade": 2.45,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     20,
+     90
+    ],
+    "b": [
+     10,
+     80
+    ],
+    "stories": "$subStories",
+    "rule": "tens",
+    "minResult": 10
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "choice",
+   "learn": {
+    "widget": "baseTen",
+    "examples": [
+     {
+      "a": 70,
+      "b": 30
+     },
+     {
+      "a": 50,
+      "b": 20
+     },
+     {
+      "a": 90,
+      "b": 40
+     }
+    ],
+    "lines": "$lBlocksSub"
+   },
+   "hints": "$hTens",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add100",
+   "topic": "addsub",
+   "name": "חיבור עד 100 בלי המרה",
+   "grade": 2.6,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     11,
+     88
+    ],
+    "b": [
+     11,
+     88
+    ],
+    "stories": "$addStories",
+    "rule": "noCarry",
+    "maxResult": 99
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "baseTen",
+    "examples": [
+     {
+      "a": 34,
+      "b": 25
+     },
+     {
+      "a": 42,
+      "b": 36
+     },
+     {
+      "a": 51,
+      "b": 27
+     }
+    ],
+    "lines": "$lBlocksAdd"
+   },
+   "hints": "$hAdd2",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub100",
+   "topic": "addsub",
+   "name": "חיסור עד 100 בלי פריטה",
+   "grade": 2.75,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     21,
+     99
+    ],
+    "b": [
+     11,
+     88
+    ],
+    "stories": "$subStories",
+    "rule": "noBorrow",
+    "minResult": 1
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "baseTen",
+    "examples": [
+     {
+      "a": 58,
+      "b": 23
+     },
+     {
+      "a": 76,
+      "b": 34
+     },
+     {
+      "a": 89,
+      "b": 45
+     }
+    ],
+    "lines": "$lBlocksSub"
+   },
+   "hints": "$hSub2",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add100c",
+   "topic": "addsub",
+   "name": "חיבור עד 100 עם המרה",
+   "grade": 2.9,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     12,
+     89
+    ],
+    "b": [
+     12,
+     89
+    ],
+    "stories": "$addStories",
+    "rule": "carry",
+    "maxResult": 100
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "baseTen",
+    "examples": [
+     {
+      "a": 38,
+      "b": 25
+     },
+     {
+      "a": 47,
+      "b": 36
+     },
+     {
+      "a": 29,
+      "b": 44
+     }
+    ],
+    "lines": "$lBlocksAdd"
+   },
+   "hints": "$hAdd2",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub100b",
+   "topic": "addsub",
+   "name": "חיסור עד 100 עם פריטה",
+   "grade": 3.0,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     21,
+     99
+    ],
+    "b": [
+     12,
+     89
+    ],
+    "stories": "$subStories",
+    "rule": "borrow",
+    "minResult": 1
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "baseTen",
+    "examples": [
+     {
+      "a": 52,
+      "b": 27
+     },
+     {
+      "a": 63,
+      "b": 38
+     },
+     {
+      "a": 71,
+      "b": 46
+     }
+    ],
+    "lines": "$lBlocksSub"
+   },
+   "hints": "$hSub2",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "hundreds",
+   "topic": "addsub",
+   "name": "חיבור מאות שלמות",
+   "grade": 3.15,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     100,
+     900
+    ],
+    "b": [
+     100,
+     900
+    ],
+    "stories": "$addStories",
+    "rule": "hundreds",
+    "maxResult": 1000
+   },
+   "kinds": {
+    "result": 4,
+    "missing": 2,
+    "word": 2,
+    "truefalse": 1,
+    "compare": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "column",
+    "examples": [
+     {
+      "a": 300,
+      "b": 400
+     },
+     {
+      "a": 200,
+      "b": 500
+     },
+     {
+      "a": 600,
+      "b": 300
+     }
+    ],
+    "lines": "$lColumn"
+   },
+   "hints": "$hColAdd",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add1000",
+   "topic": "addsub",
+   "name": "חיבור עד 1000",
+   "grade": 3.35,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     101,
+     899
+    ],
+    "b": [
+     101,
+     899
+    ],
+    "stories": "$addStories",
+    "maxResult": 1000
+   },
+   "kinds": {
+    "result": 5,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "column",
+    "examples": [
+     {
+      "a": 345,
+      "b": 278
+     },
+     {
+      "a": 456,
+      "b": 367
+     },
+     {
+      "a": 238,
+      "b": 594
+     }
+    ],
+    "lines": "$lColumn"
+   },
+   "hints": "$hColAdd",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub1000",
+   "topic": "addsub",
+   "name": "חיסור עד 1000",
+   "grade": 3.6,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     201,
+     999
+    ],
+    "b": [
+     101,
+     899
+    ],
+    "stories": "$subStories",
+    "minResult": 1
+   },
+   "kinds": {
+    "result": 5,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "column",
+    "examples": [
+     {
+      "a": 632,
+      "b": 278
+     },
+     {
+      "a": 815,
+      "b": 367
+     },
+     {
+      "a": 704,
+      "b": 259
+     }
+    ],
+    "lines": "$lColumn"
+   },
+   "hints": "$hColSub",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "add10000",
+   "topic": "addsub",
+   "name": "חיבור עד 10,000",
+   "grade": 4.0,
+   "generator": "arith",
+   "params": {
+    "op": "+",
+    "a": [
+     1001,
+     8999
+    ],
+    "b": [
+     1001,
+     8999
+    ],
+    "stories": "$addStories",
+    "maxResult": 10000
+   },
+   "kinds": {
+    "result": 5,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "column",
+    "examples": [
+     {
+      "a": 3456,
+      "b": 2789
+     },
+     {
+      "a": 4508,
+      "b": 3675
+     },
+     {
+      "a": 2398,
+      "b": 5947
+     }
+    ],
+    "lines": "$lColumn"
+   },
+   "hints": "$hColAdd",
+   "mistakes": "$mistakes"
+  },
+  {
+   "id": "sub10000",
+   "topic": "addsub",
+   "name": "חיסור עד 10,000",
+   "grade": 4.3,
+   "generator": "arith",
+   "params": {
+    "op": "-",
+    "a": [
+     2001,
+     9999
+    ],
+    "b": [
+     1001,
+     8999
+    ],
+    "stories": "$subStories",
+    "minResult": 1
+   },
+   "kinds": {
+    "result": 5,
+    "missing": 1,
+    "word": 2,
+    "truefalse": 1
+   },
+   "answer": "pad",
+   "learn": {
+    "widget": "column",
+    "examples": [
+     {
+      "a": 6032,
+      "b": 2785
+     },
+     {
+      "a": 8150,
+      "b": 3678
+     },
+     {
+      "a": 7004,
+      "b": 2596
+     }
+    ],
+    "lines": "$lColumn"
+   },
+   "hints": "$hColSub",
+   "mistakes": "$mistakes"
+  }
+ ]
+}

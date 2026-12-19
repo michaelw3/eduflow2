@@ -4,19 +4,13 @@
  */
 import '@/world/catalog';
 import '@/companion/Companion';
+import '@/learn';
 import { sections } from './sections';
 import { Home } from '@/screens/home/Home';
 import { Parent } from '@/screens/parent/Parent';
 import { ComingSoon } from '@/screens/placeholder/ComingSoon';
 
 sections.register('home', { id: 'home', label: 'בית', icon: 'home', order: 10, component: Home });
-sections.register('map', {
-  id: 'map',
-  label: 'מפה',
-  icon: 'map',
-  order: 20,
-  component: () => <ComingSoon title="מפת הלמידה" line="כאן יופיעו כל הנושאים במתמטיקה, אנגלית, חשיבה ופיזיקה. {me} {c:מכין|מכינה} אותם בשבילך." />
-});
 sections.register('games', {
   id: 'games',
   label: 'משחקים',
