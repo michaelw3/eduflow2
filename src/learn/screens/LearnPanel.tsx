@@ -1,3 +1,4 @@
+import { createPortal } from 'preact/compat';
 import { learnRules } from '../engine/rules';
 import { useEffect, useState } from 'preact/hooks';
 import { activeChild, children, family, getRepo, updateChild, updateFamilySettings } from '@/app/state';
@@ -23,6 +24,7 @@ export function LearnPanel() {
   const [childId, setChildId] = useState(activeChild.value?.id ?? kids[0]?.id ?? '');
   const child = kids.find((k) => k.id === childId) ?? kids[0];
   const [progress, setProgress] = useState<Progress | null>(null);
+  const [picking, setPicking] = useState(false);
 
   useEffect(() => {
     if (!child) return;
@@ -35,6 +37,11 @@ export function LearnPanel() {
   const toggleFocus = async (id: string) => {
     const next = focus.includes(id) ? focus.filter((f) => f !== id) : [...focus, id];
     await updateChild(child.id, { focusTopics: next });
+    if (child.id === activeChild.value?.id) await refreshLearnState();
+  };
+
+  const clearFocus = async () => {
+    await updateChild(child.id, { focusTopics: [] });
     if (child.id === activeChild.value?.id) await refreshLearnState();
   };
 
@@ -55,12 +62,11 @@ export function LearnPanel() {
 
       <div class="field">
         <label>נושאים להתמקד בהם</label>
-        <div class="chips">
-          {topics.map((t) => (
-            <button key={t.id} class="chip" aria-pressed={focus.includes(t.id)} onClick={() => void toggleFocus(t.id)}>
-              {t.name}
-            </button>
-          ))}
+        <div class="row between focus-line">
+          <span class="focus-summary">{focus.length ? focus.map((id) => learnCatalog.topic(id)?.name ?? id).join(', ') : 'אין מיקוד'}</span>
+          <button class="btn small secondary" onClick={() => setPicking(true)}>
+            שינוי
+          </button>
         </div>
         <p class="hint">
           {focus.length
@@ -91,6 +97,41 @@ export function LearnPanel() {
         <span>תצוגת מנוע (מראה בשיעור למה נבחרה כל שאלה)</span>
         <Toggle label="תצוגת מנוע" checked={engineView.value} onChange={(v) => void setEngineView(v)} />
       </div>
+      {picking && createPortal(<FocusSheet focus={focus} onToggle={(id) => void toggleFocus(id)} onClear={() => void clearFocus()} onClose={() => setPicking(false)} />, document.body)}
     </section>
+  );
+}
+
+/** Focus topics: a checklist grouped by subject, in a sheet (stays compact however many subjects there are). */
+function FocusSheet({ focus, onToggle, onClear, onClose }: { focus: string[]; onToggle: (id: string) => void; onClear: () => void; onClose: () => void }) {
+  return (
+    <div class="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="נושאים להתמקד בהם">
+        <div class="row between">
+          <h2 class="title">נושאים להתמקד בהם</h2>
+          <button class="link-btn" onClick={onClose}>
+            סיום
+          </button>
+        </div>
+        {learnCatalog.subjects().map((sub) => {
+          const list = learnCatalog.topics(sub.id).filter((t) => learnCatalog.skills(t.id).length);
+          if (!list.length) return null;
+          return (
+            <div key={sub.id} class="focus-group">
+              <h3>{sub.name}</h3>
+              {list.map((t) => (
+                <label key={t.id} class="focus-item">
+                  <input type="checkbox" checked={focus.includes(t.id)} onChange={() => onToggle(t.id)} />
+                  <span>{t.name}</span>
+                </label>
+              ))}
+            </div>
+          );
+        })}
+        <button class="btn block secondary" disabled={!focus.length} onClick={onClear}>
+          בלי מיקוד (האפליקציה בוחרת)
+        </button>
+      </div>
+    </div>
   );
 }

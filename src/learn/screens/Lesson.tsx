@@ -299,6 +299,7 @@ export function Lesson({ path }: { path: string[] }) {
           <>
             <div class="together-q">
               {q.prompt && !q.expr && <div class="lesson-prompt"><MathText text={keepNumbers(fill(q.prompt, ctx))} /></div>}
+            {!q.expr && q.answerMode === 'pad' && <AnswerBox value={shownAnswer ?? (typed || undefined)} />}
               {q.expr && <Expression expr={q.expr} value={shownAnswer ?? (q.answerMode === 'pad' ? typed || undefined : undefined)} />}
               {q.expr && q.prompt && <div class="lesson-sub">{fill(q.prompt, ctx)}</div>}
             </div>
@@ -322,6 +323,7 @@ export function Lesson({ path }: { path: string[] }) {
             )}
             {q.figure && <QuestionFigure figure={q.figure} answer={shownAnswer} />}
             {q.prompt && !q.expr && <div class="lesson-prompt"><MathText text={keepNumbers(fill(q.prompt, ctx))} /></div>}
+            {!q.expr && q.answerMode === 'pad' && <AnswerBox value={shownAnswer ?? (typed || undefined)} />}
             {q.expr && <Expression expr={q.expr} value={shownAnswer ?? (q.answerMode === 'pad' ? typed || undefined : undefined)} />}
             {q.expr && q.prompt && <div class="lesson-sub">{fill(q.prompt, ctx)}</div>}
             <Answers q={q} picked={picked} resolved={step.resolved} result={step.result} typed={typed} setTyped={setTyped} onAnswer={onAnswer} />
@@ -386,6 +388,16 @@ function WarmupBanner({ w, subject, intro }: { w: NonNullable<Step['warmup']>; s
       <div class="wb-bar">
         <div style={{ width: `${(w.done / w.total) * 100}%` }} />
       </div>
+    </div>
+  );
+}
+
+/** Where a typed answer shows up when the question has no expression (word problems and the like). */
+function AnswerBox({ value }: { value?: string }) {
+  return (
+    <div class="answer-line" dir="rtl">
+      <span>התשובה:</span>
+      <span class={`expr-box${value ? ' filled' : ''}`} dir="ltr">{value ?? ''}</span>
     </div>
   );
 }
