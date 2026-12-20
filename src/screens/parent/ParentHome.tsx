@@ -71,6 +71,14 @@ export function ParentHome() {
         </section>
       )}
 
+      <section class="card stack" aria-disabled="true">
+        <div class="row between">
+          <h2 class="title" style={{ fontSize: '19px' }}>חיבור מכשירים</h2>
+          <span class="pill">בקרוב</span>
+        </div>
+        <p class="small muted">בקרוב: לחבר את הטלפון שלך לטלפונים של הילדים, לראות את ההתקדמות של כולם במקום אחד ולהעניק פרסים מרחוק. החיבור מוצפן ופשוט, בסריקת קוד אחד.</p>
+      </section>
+
       {parentPanels
         .all()
         .sort((a, b) => a.order - b.order)
