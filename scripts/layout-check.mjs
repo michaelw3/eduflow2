@@ -161,7 +161,12 @@ async function runScreen(browser, [screen, viewport], list, fails) {
   await p.fill('input', '1234');
   await p.keyboard.press('Enter');
   await p.waitForTimeout(300);
-  for (const route of ['#/parent', '#/parent/tasks', '#/parent/stats', '#/parent/stats/math/detail']) await page(route, false);
+  await page('#/parent', false);
+  // One child's page: open the first child, then each section (learning, tasks, settings).
+  await p.locator('.list-item').first().click();
+  await p.waitForTimeout(250);
+  const childRoute = await p.evaluate(() => location.hash);
+  for (const sec of ['learn', 'tasks', 'settings']) await page(`${childRoute.replace(/\/(learn|tasks|settings)$/, '')}/${sec}`, false);
   for (const t of list) {
     await p.goto(`${BASE}#/lesson/${t}`);
     await p.waitForTimeout(300);

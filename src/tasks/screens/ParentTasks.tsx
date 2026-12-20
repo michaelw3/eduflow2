@@ -1,13 +1,11 @@
 import { useState } from 'preact/hooks';
-import { go } from '@/app/router';
-import { children } from '@/app/state';
-import { ChildSwitcher, viewedChild } from '@/screens/parent/ChildSwitcher';
+import type { Child } from '@/core/data/types';
 import { Chips, Sheet } from '@/ui/controls';
 import { Icon } from '@/ui/icons';
 import { autoRules } from '../autoRules';
 import { taskTemplates } from '../catalog';
 import { rewardLine, shekel } from '../logic';
-import { addTask, approve, deleteTask, money, payOut, runs, sendBack, tasks, updateTask, waiting, type TaskInput } from '../service';
+import { addTask, approve, deleteTask, money, payOut, sendBack, tasks, updateTask, waiting, type TaskInput } from '../service';
 import type { Repeat, Task } from '../types';
 
 const DAYS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
@@ -16,24 +14,14 @@ const REPEAT_TEXT: Record<Repeat, string> = { once: 'פעם אחת', daily: 'כ�
 type Open = null | { kind: 'new' } | { kind: 'form'; initial: TaskInput; editing?: Task } | { kind: 'pay' };
 
 /** Parent: the child's tasks, what waits for approval, and the money owed. Everything is for the child in the switcher. */
-export function ParentTasks() {
-  const child = viewedChild();
+export function ChildTasks({ child }: { child: Child }) {
   const [open, setOpen] = useState<Open>(null);
-  if (!child) return null;
   const byId = new Map(tasks.value.map((t) => [t.id, t]));
   const close = () => setOpen(null);
   const m = money.value;
 
   return (
     <div class="stack" style={{ gap: '12px', maxWidth: '760px', width: '100%', alignSelf: 'center' }}>
-      <div class="row" style={{ gap: '8px' }}>
-        <button class="btn secondary small" onClick={() => go('/parent')}>
-          <Icon name="back" size={18} /> חזרה
-        </button>
-        <h1 class="big-title">משימות · {child.name}</h1>
-      </div>
-      <ChildSwitcher />
-
       <section class="card stack">
         <h2 class="title" style={{ fontSize: '18px' }}>מחכות לאישור {waiting.value.length > 0 && <span class="pill warn">{waiting.value.length}</span>}</h2>
         {waiting.value.length === 0 && <p class="hint">אין כרגע משימות שמחכות. כשהילד לוחץ "עשיתי!" הן יופיעו כאן.</p>}
@@ -90,7 +78,6 @@ export function ParentTasks() {
           <Icon name="plus" size={20} /> משימה חדשה
         </button>
       </section>
-      <span class="hidden" data-kids={children.value.length} data-runs={runs.value.length} />
 
       {open?.kind === 'new' && <NewTask onClose={close} onPick={(initial) => setOpen({ kind: 'form', initial })} />}
       {open?.kind === 'form' && (
