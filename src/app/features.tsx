@@ -5,6 +5,7 @@
 import '@/world/catalog';
 import '@/companion/Companion';
 import '@/learn';
+import '@/tasks';
 import { sections } from './sections';
 import { Home } from '@/screens/home/Home';
 import { Parent } from '@/screens/parent/Parent';

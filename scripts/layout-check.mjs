@@ -87,6 +87,23 @@ function problems() {
   return r;
 }
 
+/** Anything sticking out sideways (the sideways chip rows scroll on purpose), and kid pages that scroll. */
+function pageProblems(kid) {
+  const r = [];
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.closest('.slide-row, svg, nav') ) continue;
+    const rc = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    if (rc.width && s.display !== 'none' && s.visibility !== 'hidden' && (rc.right > innerWidth + 1 || rc.left < -1)) {
+      r.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ').filter(Boolean).join('.')} sticks out sideways`);
+      break;
+    }
+  }
+  const main = document.querySelector('main.app-main.fit');
+  if (kid && main && main.scrollHeight - main.clientHeight > 1) r.push(`kid page scrolls (${main.scrollHeight - main.clientHeight}px too tall)`);
+  return r;
+}
+
 async function tagOf(p) {
   return p.evaluate(() =>
     document.querySelector('.warmup-intro') ? 'intro'
@@ -130,6 +147,26 @@ async function runScreen(browser, [screen, viewport], list, fails) {
   };
   await onboard(p);
   await report('home');
+  const page = async (route, kid) => {
+    await p.goto(BASE + route);
+    await p.waitForTimeout(250);
+    const bad = await p.evaluate(pageProblems, kid);
+    if (bad.length && !fails.some((f) => f.startsWith(`${screen} ${route}`))) {
+      fails.push(`${screen} ${route}: ${bad[0]}`);
+      await p.screenshot({ path: join(SHOTS, `${screen}-${route.replace(/\W+/g, '-')}.png`) });
+    }
+  };
+  for (const route of ['#/home', '#/map', '#/tasks']) await page(route, true);
+  await p.goto(BASE + '#/parent');
+  await p.fill('input', '1234');
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(300);
+  await page('#/parent', false);
+  // One child's page: open the first child, then each section (learning, tasks, settings).
+  await p.locator('.list-item').first().click();
+  await p.waitForTimeout(250);
+  const childRoute = await p.evaluate(() => location.hash);
+  for (const sec of ['learn', 'tasks', 'settings']) await page(`${childRoute.replace(/\/(learn|tasks|settings)$/, '')}/${sec}`, false);
   for (const t of list) {
     await p.goto(`${BASE}#/lesson/${t}`);
     await p.waitForTimeout(300);

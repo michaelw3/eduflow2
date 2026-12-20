@@ -1,6 +1,6 @@
-import { computed, signal } from '@preact/signals';
+import { computed, effect, signal } from '@preact/signals';
 import { LocalRepo, type Repo } from '@/core/data/repo';
-import type { Addressing, Child, Family } from '@/core/data/types';
+import type { Addressing, Child, ChildAudio, Family } from '@/core/data/types';
 import { hashPassword, verifyPassword } from '@/core/auth/password';
 import { newId } from '@/core/ids';
 import { now } from '@/core/clock';
@@ -37,7 +37,7 @@ interface DevicePrefs {
 export async function boot(): Promise<void> {
   const [fam, kids, prefs] = await Promise.all([repo.getFamily(), repo.listChildren(), repo.getValue<DevicePrefs>('prefs')]);
   family.value = fam ?? null;
-  children.value = kids;
+  children.value = kids.map((k) => (k.audio || !prefs ? k : { ...k, audio: { sound: prefs.sound, voice: prefs.voice, rate: prefs.voiceRate || 1 } }));
   if (prefs) {
     soundOn.value = prefs.sound;
     voiceOn.value = prefs.voice;
@@ -51,10 +51,30 @@ export async function savePrefs(): Promise<void> {
   await repo.setValue('prefs', { sound: soundOn.value, voice: voiceOn.value, voiceRate: voiceRate.value, activeChildId: activeChildId.value } satisfies DevicePrefs);
 }
 
-export async function toggleSound(): Promise<void> {
-  soundOn.value = !soundOn.value;
-  await savePrefs();
+/** Sound and voice belong to each child. The signals always hold the settings of the child using the phone. */
+export const audioOf = (c: Child | null | undefined): ChildAudio => c?.audio ?? { sound: true, voice: true, rate: 1 };
+
+export async function setChildAudio(id: string, patch: Partial<ChildAudio>): Promise<void> {
+  const current = children.value.find((c) => c.id === id);
+  if (!current) return;
+  const child = { ...current, audio: { ...audioOf(current), ...patch } };
+  await repo.saveChild(child, { type: 'child.audioChanged', data: patch });
+  children.value = children.value.map((c) => (c.id === id ? child : c));
 }
+
+export async function toggleSound(): Promise<void> {
+  const c = activeChild.value;
+  if (c) await setChildAudio(c.id, { sound: !soundOn.value });
+  else soundOn.value = !soundOn.value;
+}
+
+// Whoever takes the phone brings their own sound and voice settings.
+effect(() => {
+  const a = audioOf(activeChild.value);
+  soundOn.value = a.sound;
+  voiceOn.value = a.voice;
+  voiceRate.value = a.rate;
+});
 
 async function meta() {
   const t = now();
@@ -108,6 +128,7 @@ export interface ChildInput {
   grade: number;
   /** Topics a parent asked to focus on (learning feature). */
   focusTopics?: string[];
+  sessionMinutes?: 3 | 6 | 10;
 }
 
 export async function addChild(input: ChildInput): Promise<Child> {

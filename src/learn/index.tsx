@@ -4,8 +4,8 @@ import './catalog';
 import './generators';
 import './widgets';
 import './learn.css';
-import { fullScreens, parentPanels, sections } from '@/app/sections';
-import { LearnPanel } from './screens/LearnPanel';
+import { childPanels, fullScreens, sections } from '@/app/sections';
+import { ChildLearn } from './screens/ChildLearn';
 import { missionSources } from '@/app/missions';
 import { activeChild, ready } from '@/app/state';
 import { Lesson } from './screens/Lesson';
@@ -19,7 +19,7 @@ if (import.meta.env.DEV)
     fullScreens.register('widgets-q', m.QuestionGallery);
   });
 sections.register('map', { id: 'map', label: 'מפה', icon: 'map', order: 20, component: TopicMap });
-parentPanels.register('learn', { order: 20, component: LearnPanel });
+childPanels.register('learn', { label: 'למידה', order: 10, component: ChildLearn });
 missionSources.register('learn', {
   order: 10,
   pick: () => {

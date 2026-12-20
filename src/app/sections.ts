@@ -1,5 +1,6 @@
 import type { ComponentType } from 'preact';
 import { Registry } from '@/core/registry';
+import type { Child } from '@/core/data/types';
 
 /**
  * The app's main sections (navigation tabs). Each feature registers its own section,
@@ -31,3 +32,14 @@ export interface ParentPanel {
   component: ComponentType;
 }
 export const parentPanels = new Registry<ParentPanel>('parent panels');
+
+/**
+ * Sections inside one child's page in the parent area (learning, tasks, settings, later the store...).
+ * Everything a parent sees or changes for a child lives in one of these, so it can never be mixed up with another child.
+ */
+export interface ChildPanel {
+  label: string;
+  order: number;
+  component: ComponentType<{ child: Child }>;
+}
+export const childPanels = new Registry<ChildPanel>('child panels');

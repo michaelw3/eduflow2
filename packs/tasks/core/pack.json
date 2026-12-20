@@ -1,0 +1,17 @@
+{
+  "id": "tasks.core",
+  "kind": "tasks",
+  "version": 1,
+  "order": 0,
+  "title": "Ready-made tasks",
+  "templates": [
+    { "id": "mission", "title": "לעשות משימת למידה", "icon": "book", "repeat": "daily", "verify": "mission", "reward": { "coins": 5, "tickets": 1, "agorot": 0 }, "order": 1 },
+    { "id": "room", "title": "לסדר את החדר", "icon": "bed", "repeat": "daily", "verify": "parent", "reward": { "coins": 5, "tickets": 0, "agorot": 0 }, "order": 2 },
+    { "id": "homework", "title": "לעשות שיעורי בית", "icon": "pencil", "repeat": "weekdays", "verify": "parent", "reward": { "coins": 8, "tickets": 1, "agorot": 0 }, "order": 3 },
+    { "id": "teeth", "title": "לצחצח שיניים", "icon": "tooth", "repeat": "daily", "verify": "parent", "reward": { "coins": 2, "tickets": 0, "agorot": 0 }, "order": 4 },
+    { "id": "dishes", "title": "לעזור בכלים", "icon": "dish", "repeat": "daily", "verify": "parent", "reward": { "coins": 4, "tickets": 0, "agorot": 100 }, "order": 5 },
+    { "id": "reading", "title": "לקרוא 15 דקות", "icon": "book", "repeat": "daily", "verify": "parent", "reward": { "coins": 5, "tickets": 1, "agorot": 0 }, "order": 6 },
+    { "id": "pet", "title": "לטפל בחיית המחמד", "icon": "paw", "repeat": "daily", "verify": "parent", "reward": { "coins": 3, "tickets": 0, "agorot": 0 }, "order": 7 },
+    { "id": "bag", "title": "להכין את התיק לבית הספר", "icon": "bag", "repeat": "weekdays", "verify": "parent", "reward": { "coins": 3, "tickets": 0, "agorot": 0 }, "order": 8 }
+  ]
+}
