@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import '@/world/catalog';
 import '@/wardrobe';
+import '@/shop/catalog';
 import '@/learn/catalog';
 import '@/learn/generators';
 import '@/tasks/catalog';
