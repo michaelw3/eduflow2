@@ -148,6 +148,15 @@ export async function updateChild(id: string, changes: Partial<ChildInput>): Pro
   children.value = children.value.map((c) => (c.id === id ? child : c));
 }
 
+/** Saves other per-child fields (what the mentor wears, the room). Same record, one event for the log. */
+export async function patchChild(id: string, patch: Partial<Child>, eventType: string, data?: unknown): Promise<void> {
+  const current = children.value.find((c) => c.id === id);
+  if (!current) return;
+  const child = { ...current, ...patch };
+  await repo.saveChild(child, { type: eventType, data });
+  children.value = children.value.map((c) => (c.id === id ? child : c));
+}
+
 export async function removeChild(id: string): Promise<void> {
   const current = children.value.find((c) => c.id === id);
   if (!current) return;

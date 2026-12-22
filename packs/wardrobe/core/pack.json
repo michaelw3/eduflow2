@@ -1,0 +1,268 @@
+{
+ "id": "wardrobe.core",
+ "kind": "wardrobe",
+ "version": 1,
+ "order": 10,
+ "items": [
+  {
+   "id": "hat_top_black",
+   "slot": "hat",
+   "name": "כובע צילינדר",
+   "price": 20,
+   "style": "topHat",
+   "colors": {
+    "main": "#2B2540",
+    "accent": "#E5484D",
+    "trim": "#FFD45C"
+   },
+   "order": 10
+  },
+  {
+   "id": "hat_top_blue",
+   "slot": "hat",
+   "name": "צילינדר כחול",
+   "price": 24,
+   "style": "topHat",
+   "colors": {
+    "main": "#2F6FE4",
+    "accent": "#FFD45C",
+    "trim": "#FFFFFF"
+   },
+   "order": 11
+  },
+  {
+   "id": "hat_cap_red",
+   "slot": "hat",
+   "name": "כובע מצחייה אדום",
+   "price": 25,
+   "style": "cap",
+   "colors": {
+    "main": "#E5484D",
+    "accent": "#B7343A",
+    "trim": "#FFFFFF"
+   },
+   "order": 20
+  },
+  {
+   "id": "hat_cap_blue",
+   "slot": "hat",
+   "name": "כובע מצחייה כחול",
+   "price": 25,
+   "style": "cap",
+   "colors": {
+    "main": "#3E8EF7",
+    "accent": "#2A63B8",
+    "trim": "#FFFFFF"
+   },
+   "order": 21
+  },
+  {
+   "id": "hat_party",
+   "slot": "hat",
+   "name": "כובע מסיבה",
+   "price": 30,
+   "style": "partyHat",
+   "colors": {
+    "main": "#8C6CF0",
+    "accent": "#FFD45C",
+    "trim": "#FF6B6B"
+   },
+   "order": 30
+  },
+  {
+   "id": "hat_beanie_green",
+   "slot": "hat",
+   "name": "כובע צמר ירוק",
+   "price": 35,
+   "style": "beanie",
+   "colors": {
+    "main": "#38B27A",
+    "accent": "#2A8A5E",
+    "trim": "#FFFFFF"
+   },
+   "order": 40
+  },
+  {
+   "id": "hat_beanie_pink",
+   "slot": "hat",
+   "name": "כובע צמר ורוד",
+   "price": 35,
+   "style": "beanie",
+   "colors": {
+    "main": "#FF8FB1",
+    "accent": "#E5648F",
+    "trim": "#FFFFFF"
+   },
+   "order": 41
+  },
+  {
+   "id": "hat_crown",
+   "slot": "hat",
+   "name": "כתר זהב",
+   "price": 60,
+   "style": "crown",
+   "colors": {
+    "main": "#FFC93C",
+    "accent": "#E5484D",
+    "trim": "#FFFFFF"
+   },
+   "order": 50
+  },
+  {
+   "id": "gl_round_black",
+   "slot": "glasses",
+   "name": "משקפיים עגולים",
+   "price": 20,
+   "style": "roundGlasses",
+   "colors": {
+    "main": "#2B2540",
+    "accent": "#2B2540",
+    "trim": "#2B2540"
+   },
+   "order": 10
+  },
+  {
+   "id": "gl_round_red",
+   "slot": "glasses",
+   "name": "משקפיים אדומים",
+   "price": 22,
+   "style": "roundGlasses",
+   "colors": {
+    "main": "#E5484D",
+    "accent": "#E5484D",
+    "trim": "#E5484D"
+   },
+   "order": 11
+  },
+  {
+   "id": "gl_sun_black",
+   "slot": "glasses",
+   "name": "משקפי שמש",
+   "price": 30,
+   "style": "sunglasses",
+   "colors": {
+    "main": "#2B2540",
+    "accent": "#2B2540",
+    "trim": "#2B2540"
+   },
+   "order": 20
+  },
+  {
+   "id": "gl_sun_gold",
+   "slot": "glasses",
+   "name": "משקפי שמש זהב",
+   "price": 45,
+   "style": "sunglasses",
+   "colors": {
+    "main": "#E0A100",
+    "accent": "#3A2A10",
+    "trim": "#E0A100"
+   },
+   "order": 21
+  },
+  {
+   "id": "gl_nerd",
+   "slot": "glasses",
+   "name": "משקפי חכם",
+   "price": 25,
+   "style": "nerdGlasses",
+   "colors": {
+    "main": "#2B2540",
+    "accent": "#2B2540",
+    "trim": "#2B2540"
+   },
+   "order": 30
+  },
+  {
+   "id": "gl_goggles",
+   "slot": "glasses",
+   "name": "משקפי מגן",
+   "price": 35,
+   "style": "goggles",
+   "colors": {
+    "main": "#3E4A66",
+    "accent": "#FF8A5B",
+    "trim": "#3E4A66"
+   },
+   "order": 40
+  },
+  {
+   "id": "nk_bow_red",
+   "slot": "neck",
+   "name": "פפיון אדום",
+   "price": 15,
+   "style": "bow",
+   "colors": {
+    "main": "#E5484D",
+    "accent": "#FFD45C",
+    "trim": "#E5484D"
+   },
+   "order": 10
+  },
+  {
+   "id": "nk_bow_blue",
+   "slot": "neck",
+   "name": "פפיון כחול",
+   "price": 15,
+   "style": "bow",
+   "colors": {
+    "main": "#3E8EF7",
+    "accent": "#FFFFFF",
+    "trim": "#3E8EF7"
+   },
+   "order": 11
+  },
+  {
+   "id": "nk_scarf_red",
+   "slot": "neck",
+   "name": "צעיף אדום",
+   "price": 25,
+   "style": "scarf",
+   "colors": {
+    "main": "#E5484D",
+    "accent": "#FFFFFF",
+    "trim": "#E5484D"
+   },
+   "order": 20
+  },
+  {
+   "id": "nk_scarf_green",
+   "slot": "neck",
+   "name": "צעיף ירוק",
+   "price": 25,
+   "style": "scarf",
+   "colors": {
+    "main": "#38B27A",
+    "accent": "#FFD45C",
+    "trim": "#38B27A"
+   },
+   "order": 21
+  },
+  {
+   "id": "nk_necklace_gold",
+   "slot": "neck",
+   "name": "שרשרת זהב",
+   "price": 40,
+   "style": "necklace",
+   "colors": {
+    "main": "#FFC93C",
+    "accent": "#FFC93C",
+    "trim": "#E0A100"
+   },
+   "order": 30
+  },
+  {
+   "id": "nk_necklace_pearl",
+   "slot": "neck",
+   "name": "שרשרת פנינה",
+   "price": 40,
+   "style": "necklace",
+   "colors": {
+    "main": "#F4F0FF",
+    "accent": "#F4F0FF",
+    "trim": "#C9B8F5"
+   },
+   "order": 31
+  }
+ ]
+}

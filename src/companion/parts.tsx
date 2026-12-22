@@ -3,10 +3,15 @@ import type { CreatureRig } from '@/world/types';
 import type { Anchors } from './anchors';
 import { Registry } from '@/core/registry';
 import { shade } from './color';
+import type { WearSlot } from '@/wardrobe/types';
 
 export interface Part {
   /** "back" parts are drawn behind the body, "front" parts on top of it. */
   layer: 'back' | 'front';
+  /** Wearing something in one of these slots takes this part off (horns under a top hat). */
+  hideWhenWearing?: WearSlot[];
+  /** The part is itself something worn here (a wizard hat), so nothing else goes in that slot. */
+  blocks?: WearSlot[];
   draw(colors: CreatureRig['colors'], a: Anchors): JSX.Element;
 }
 
@@ -24,6 +29,7 @@ parts.register('wings', {
 });
 parts.register('horns', {
   layer: 'front',
+  hideWhenWearing: ['hat'],
   draw: (c, a) => <path d={`M72 ${a.headTop - 2} l-6 -22 l18 14z M128 ${a.headTop - 2} l6 -22 l-18 14z`} fill={c.detail} />
 });
 parts.register('dragonTail', {
@@ -54,6 +60,7 @@ parts.register('puppyTail', {
 });
 parts.register('wizardHat', {
   layer: 'front',
+  blocks: ['hat'],
   draw: (c, a) => (
     <g>
       <path d={`M60 ${a.headTop + 8} L100 ${a.headTop - 46} L140 ${a.headTop + 8}z`} fill={c.accent} />
@@ -74,6 +81,7 @@ parts.register('sparkles', {
 });
 parts.register('antenna', {
   layer: 'front',
+  hideWhenWearing: ['hat'],
   draw: (c, a) => (
     <g class="cp-wag">
       <line x1="100" y1={a.headTop} x2="100" y2={a.headTop - 26} stroke={c.accent} stroke-width="5" stroke-linecap="round" />
@@ -104,6 +112,7 @@ parts.register('drip', {
 });
 parts.register('owlTufts', {
   layer: 'front',
+  hideWhenWearing: ['hat'],
   draw: (c, a) => <path d={`M58 ${a.headTop + 14} l-4 -26 l22 16z M142 ${a.headTop + 14} l4 -26 l-22 16z`} fill={c.accent} />
 });
 parts.register('beak', {

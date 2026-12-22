@@ -49,6 +49,10 @@ export interface Child extends SyncMeta {
   audio?: ChildAudio;
   /** Daily mission length for this child; falls back to the family default. */
   sessionMinutes?: 3 | 6 | 10;
+  /** What the mentor wears, as item ids by slot (the store's wardrobe). */
+  worn?: Partial<Record<'hat' | 'glasses' | 'neck', string>>;
+  /** The mentor's room: theme, furniture by spot, the toy in hand. */
+  room?: { theme: string | null; spots: Record<string, string | null>; held: string | null };
 }
 
 export interface ChildAudio {

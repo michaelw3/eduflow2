@@ -1,0 +1,296 @@
+{
+ "id": "shop.core",
+ "kind": "shop",
+ "version": 1,
+ "order": 10,
+ "room": {
+  "horizon": 62,
+  "floorBottom": 94
+ },
+ "foods": [
+  {
+   "id": "apple",
+   "name": "תפוח",
+   "icon": "🍎",
+   "price": 3,
+   "full": 25,
+   "order": 0
+  },
+  {
+   "id": "pizza",
+   "name": "פיצה",
+   "icon": "🍕",
+   "price": 8,
+   "full": 45,
+   "order": 10
+  },
+  {
+   "id": "carrot",
+   "name": "גזר",
+   "icon": "🥕",
+   "price": 2,
+   "full": 18,
+   "order": 20
+  },
+  {
+   "id": "cookie",
+   "name": "עוגייה",
+   "icon": "🍪",
+   "price": 4,
+   "full": 22,
+   "order": 30
+  },
+  {
+   "id": "strawberry",
+   "name": "תות",
+   "icon": "🍓",
+   "price": 3,
+   "full": 20,
+   "order": 40
+  }
+ ],
+ "toys": [
+  {
+   "id": "ball",
+   "name": "כדור",
+   "icon": "⚽",
+   "price": 15,
+   "mood": 8,
+   "order": 0
+  },
+  {
+   "id": "kite",
+   "name": "עפיפון",
+   "icon": "🪁",
+   "price": 30,
+   "mood": 12,
+   "order": 10
+  },
+  {
+   "id": "teddy",
+   "name": "דובי",
+   "icon": "🧸",
+   "price": 25,
+   "mood": 10,
+   "order": 20
+  },
+  {
+   "id": "dice",
+   "name": "קוביות",
+   "icon": "🎲",
+   "price": 18,
+   "mood": 8,
+   "order": 30
+  }
+ ],
+ "decor": [
+  {
+   "id": "plant",
+   "name": "עציץ",
+   "icon": "🪴",
+   "price": 22,
+   "place": "floor",
+   "size": 1.1,
+   "interactions": [
+    {
+     "id": "water",
+     "label": "להשקות",
+     "stand": {
+      "x": 0,
+      "z": 100
+     },
+     "facing": "left"
+    }
+   ],
+   "order": 0
+  },
+  {
+   "id": "sofa",
+   "name": "ספה",
+   "icon": "🛋️",
+   "price": 70,
+   "place": "floor",
+   "size": 1.4,
+   "interactions": [
+    {
+     "id": "sit",
+     "label": "לשבת",
+     "stand": {
+      "x": 0,
+      "z": 90
+     },
+     "facing": "front"
+    }
+   ],
+   "order": 10
+  },
+  {
+   "id": "basket",
+   "name": "סל",
+   "icon": "🧺",
+   "price": 25,
+   "place": "floor",
+   "size": 1.0,
+   "interactions": [],
+   "order": 20
+  },
+  {
+   "id": "chair",
+   "name": "כיסא",
+   "icon": "🪑",
+   "price": 30,
+   "place": "floor",
+   "size": 1.1,
+   "interactions": [
+    {
+     "id": "sit",
+     "label": "לשבת",
+     "stand": {
+      "x": 0,
+      "z": 90
+     },
+     "facing": "front"
+    }
+   ],
+   "order": 30
+  },
+  {
+   "id": "painting",
+   "name": "תמונה",
+   "icon": "🖼️",
+   "price": 28,
+   "place": "wall",
+   "size": 1.1,
+   "interactions": [
+    {
+     "id": "dust",
+     "label": "לנקות אבק",
+     "stand": {
+      "x": 0,
+      "z": 10
+     },
+     "facing": "back"
+    }
+   ],
+   "order": 40
+  },
+  {
+   "id": "clock",
+   "name": "שעון",
+   "icon": "🕰️",
+   "price": 30,
+   "place": "wall",
+   "size": 1.0,
+   "interactions": [
+    {
+     "id": "dust",
+     "label": "לנקות אבק",
+     "stand": {
+      "x": 0,
+      "z": 10
+     },
+     "facing": "back"
+    }
+   ],
+   "order": 50
+  },
+  {
+   "id": "map",
+   "name": "מפת עולם",
+   "icon": "🗺️",
+   "price": 40,
+   "place": "wall",
+   "size": 1.2,
+   "interactions": [
+    {
+     "id": "look",
+     "label": "להסתכל",
+     "stand": {
+      "x": 0,
+      "z": 10
+     },
+     "facing": "back"
+    }
+   ],
+   "order": 60
+  }
+ ],
+ "themes": [
+  {
+   "id": "sunny",
+   "name": "חדר שמש",
+   "icon": "🌅",
+   "price": 50,
+   "wall": "#cfe8ff",
+   "floor": "#e9d3b0",
+   "order": 0
+  },
+  {
+   "id": "pink",
+   "name": "חדר ורוד",
+   "icon": "🌸",
+   "price": 50,
+   "wall": "#ffe3ef",
+   "floor": "#d9b88c",
+   "order": 10
+  },
+  {
+   "id": "green",
+   "name": "חדר ירוק",
+   "icon": "🌿",
+   "price": 50,
+   "wall": "#d9f3d4",
+   "floor": "#c9e0a0",
+   "order": 20
+  }
+ ],
+ "spots": [
+  {
+   "id": "w1",
+   "kind": "wall",
+   "x": 14,
+   "y": 22
+  },
+  {
+   "id": "w2",
+   "kind": "wall",
+   "x": 86,
+   "y": 22
+  },
+  {
+   "id": "f1",
+   "kind": "floor",
+   "x": 13,
+   "z": 100
+  },
+  {
+   "id": "f2",
+   "kind": "floor",
+   "x": 87,
+   "z": 100
+  }
+ ],
+ "starterFridge": {
+  "apple": 2
+ },
+ "needs": {
+  "full": {
+   "start": 70,
+   "perHour": -4,
+   "min": 15,
+   "max": 100
+  },
+  "mood": {
+   "start": 80,
+   "perHour": -1.5,
+   "min": 35,
+   "max": 100
+  },
+  "energy": {
+   "start": 100,
+   "perHour": 6,
+   "min": 0,
+   "max": 100
+  }
+ }
+}
