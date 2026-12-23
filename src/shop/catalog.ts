@@ -92,7 +92,9 @@ packKinds.register('shop', {
     }
   },
   finish() {
-    if (!spots.size) throw new PackError('shop packs', 'no room spots are defined');
+    // A load with no shop pack at all is fine (some tests load only a few packs); a shop pack without spots is not.
+    const any = foods.size + toys.size + decor.size + themes.size > 0;
+    if (any && !spots.size) throw new PackError('shop packs', 'no room spots are defined');
   }
 });
 
