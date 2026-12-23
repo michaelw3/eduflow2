@@ -33,7 +33,7 @@ export function Home() {
   const [mood, setMood] = useState<Mood>(late ? 'sleepy' : 'happy');
   const [pokes, setPokes] = useState(0);
   const [events, setEvents] = useState<AppEvent[]>([]);
-  const room = useFitSize<HTMLDivElement>({ heightShare: 1, widthShare: 0.62, min: 96, max: 340, reserve: 118 });
+  const room = useFitSize<HTMLDivElement>({ heightShare: 0.6, widthShare: 0.44, min: 96, max: 340 });
 
   useEffect(() => {
     void getRepo().events({ childId: child.id }).then(setEvents);

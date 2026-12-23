@@ -1,38 +1,61 @@
 import { shop, spotScreen } from '../catalog';
 import type { RoomState } from '../types';
+import { Art } from './furniture';
 
-/** The room as the child decorated it: wall and floor colours, window, fridge, closet and the placed furniture. Static; the home screen and the store both draw it. */
+/** One unit of room size is 0.4 of the mentor's height, so furniture grows and shrinks with the mentor. */
+export const ROOM_UNIT = 0.4;
+
 export function roomStyle(rm: RoomState, size: number) {
   const theme = shop.theme(rm.theme ?? '') ?? shop.themes()[0];
   const geo = shop.geometry();
-  return { '--wall': theme.wall, '--floor': theme.floor, '--hz': `${geo.horizon}%`, '--u': `${size * 0.3}px` } as Record<string, string>;
+  return { '--wall': theme.wall, '--floor': theme.floor, '--hz': `${geo.horizon}%`, '--u': `${size * ROOM_UNIT}px` } as Record<string, string>;
 }
 
-export function RoomLayers({ rm }: { rm: RoomState }) {
+/** Where a piece of furniture sits and how big it is, as inline style. */
+export function itemBox(d: { w: number; h: number }, kind: 'wall' | 'floor', p: { x: number; y: number }) {
+  return { left: `${p.x}%`, top: `${p.y}%`, width: `calc(var(--u) * ${d.w})`, height: `calc(var(--u) * ${d.h})`, transform: kind === 'wall' ? 'translate(-50%, -50%)' : 'translate(-50%, -100%)' };
+}
+
+interface Props {
+  rm: RoomState;
+  /** Tapping the fridge or the closet (the store opens them; the home room just shows them). */
+  onFridge?: () => void;
+  onCloset?: () => void;
+  /** The store draws the furniture itself, because it can be dragged. */
+  items?: boolean;
+}
+
+/** The room as the child decorated it. The home screen and the store draw the same one. */
+export function RoomLayers({ rm, onFridge, onCloset, items = true }: Props) {
   const geo = shop.geometry();
+  const Fridge = onFridge ? 'button' : 'div';
+  const Closet = onCloset ? 'button' : 'div';
   return (
     <>
       <div class="sr-wall" />
       <div class="sr-floor" />
+      <div class="sr-base" />
+      <div class="sr-curtain l" aria-hidden="true" />
+      <div class="sr-curtain r" aria-hidden="true" />
       <div class="sr-window" aria-hidden="true">
         <i /><i /><i /><i />
       </div>
-      <div class="sr-furn fridge" aria-hidden="true">
-        <svg viewBox="0 0 60 92"><rect x="4" y="2" width="52" height="88" rx="8" fill="#EEF2F7" stroke="#B7C3D4" stroke-width="3" /><line x1="4" y1="36" x2="56" y2="36" stroke="#B7C3D4" stroke-width="3" /><rect x="44" y="12" width="5" height="16" rx="2.5" fill="#8FA1B8" /><rect x="44" y="46" width="5" height="24" rx="2.5" fill="#8FA1B8" /></svg>
-      </div>
-      <div class="sr-furn closet" aria-hidden="true">
-        <svg viewBox="0 0 60 92"><rect x="4" y="2" width="52" height="88" rx="6" fill="#C9965E" stroke="#8E5F2C" stroke-width="3" /><line x1="30" y1="4" x2="30" y2="88" stroke="#8E5F2C" stroke-width="3" /><circle cx="24" cy="48" r="3" fill="#F3D9A8" /><circle cx="36" cy="48" r="3" fill="#F3D9A8" /></svg>
-      </div>
-      {shop.spots().map((s) => {
-        const d = rm.spots[s.id] ? shop.decorItem(rm.spots[s.id]!) : undefined;
-        if (!d) return null;
-        const p = spotScreen(s, geo);
-        return (
-          <span key={s.id} class={`sr-item ${s.kind}`} style={{ left: `${p.x}%`, top: `${p.y}%`, fontSize: `calc(var(--u) * ${d.size})` }} aria-label={d.name}>
-            {d.icon}
-          </span>
-        );
-      })}
+      <Fridge class="sr-furn fridge" aria-label="מקרר" onClick={onFridge}>
+        <Art id="fridge" />
+      </Fridge>
+      <Closet class="sr-furn closet" aria-label="ארון המשחקים" onClick={onCloset}>
+        <Art id="closet" />
+      </Closet>
+      {items &&
+        shop.spots().map((s) => {
+          const d = rm.spots[s.id] ? shop.decorItem(rm.spots[s.id]!) : undefined;
+          if (!d) return null;
+          return (
+            <span key={s.id} class={`sr-item ${s.kind}`} style={itemBox(d, s.kind, spotScreen(s, geo))} aria-label={d.name}>
+              <Art id={d.id} fallback={d.icon} />
+            </span>
+          );
+        })}
     </>
   );
 }

@@ -37,6 +37,9 @@ export interface Decor {
   place: SpotKind;
   /** Size relative to a normal item (a sofa is bigger than a clock). */
   size: number;
+  /** Drawn size in room units (one unit is about 0.4 of the mentor's height): width and height. */
+  w: number;
+  h: number;
   interactions: Interaction[];
   order: number;
 }

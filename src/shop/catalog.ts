@@ -57,7 +57,7 @@ packKinds.register('shop', {
         if (!['front', 'back', 'left', 'right'].includes(facing)) throw new PackError(iw, 'facing must be front, back, left or right');
         return { id: str(io, 'id', iw), label: str(io, 'label', iw), stand: { x: num(stand, 'x', iw, { min: 0, max: 100 }), z: num(stand, 'z', iw, { min: 0, max: 100 }) }, facing: facing as Interaction['facing'] };
       });
-      decor.set(id, { id, name: str(o, 'name', w), icon: str(o, 'icon', w), price: num(o, 'price', w, { min: 0, max: 2000 }), place, size: num(o, 'size', w, { min: 0.5, max: 2.5 }), interactions: inter, order: order(o, w) });
+      decor.set(id, { id, name: str(o, 'name', w), icon: str(o, 'icon', w), price: num(o, 'price', w, { min: 0, max: 2000 }), place, size: num(o, 'size', w, { min: 0.5, max: 2.5 }), w: num(o, 'w', w, { min: 0.3, max: 3 }), h: num(o, 'h', w, { min: 0.3, max: 3 }), interactions: inter, order: order(o, w) });
     });
     list(raw, 'themes', header.source).forEach((t, i) => {
       const w = `${header.source} themes[${i}]`;

@@ -18,6 +18,8 @@ import { freeSpot, spotsOf, storedOf } from '../logic';
 import type { ShopKind, SpotKind } from '../types';
 import { affords, buy, coins, feed, fridge, moveFurniture, needs, owned, playWith, putFurniture, room, setTheme, storeFurniture, wear, worn } from '../service';
 import { WearThumb } from './Thumb';
+import { Art } from './furniture';
+import { ROOM_UNIT, RoomLayers, itemBox } from './RoomLayers';
 
 type Tab = 'wear' | 'food' | 'toy' | 'decor' | 'friends';
 type View = 'shop' | 'mine';
@@ -96,23 +98,6 @@ const Bar = ({ label, icon, value }: { label: string; icon: string; value: numbe
   </div>
 );
 
-const Fridge = () => (
-  <svg viewBox="0 0 60 92" aria-hidden="true">
-    <rect x="4" y="2" width="52" height="88" rx="8" fill="#EEF2F7" stroke="#B7C3D4" stroke-width="3" />
-    <line x1="4" y1="36" x2="56" y2="36" stroke="#B7C3D4" stroke-width="3" />
-    <rect x="44" y="12" width="5" height="16" rx="2.5" fill="#8FA1B8" />
-    <rect x="44" y="46" width="5" height="24" rx="2.5" fill="#8FA1B8" />
-  </svg>
-);
-const Closet = () => (
-  <svg viewBox="0 0 60 92" aria-hidden="true">
-    <rect x="4" y="2" width="52" height="88" rx="6" fill="#C9965E" stroke="#8E5F2C" stroke-width="3" />
-    <line x1="30" y1="4" x2="30" y2="88" stroke="#8E5F2C" stroke-width="3" />
-    <circle cx="24" cy="48" r="3" fill="#F3D9A8" />
-    <circle cx="36" cy="48" r="3" fill="#F3D9A8" />
-  </svg>
-);
-
 export function Store() {
   const child = activeChild.value!;
   const creature = world.creature(child.companionId) ?? world.starters()[0];
@@ -132,13 +117,13 @@ export function Store() {
   const [override, setOverride] = useState<Mood | null>(null);
   const [pokes, setPokes] = useState(0);
   const sayTimer = useRef<number>();
-  const petBox = useFitSize<HTMLDivElement>({ heightShare: 0.8, widthShare: 0.42, min: 72, max: 300 });
+  const petBox = useFitSize<HTMLDivElement>({ heightShare: 0.58, widthShare: 0.42, min: 72, max: 300 });
 
   const n = needs.value;
   const rm = room.value;
   const theme = shop.theme(rm.theme ?? '') ?? shop.themes()[0];
   const geo = shop.geometry();
-  const u = petBox.size * 0.3;
+  const u = petBox.size * ROOM_UNIT;
 
   const speak = (t: string, mood?: Mood) => {
     setSay(t);
@@ -223,11 +208,11 @@ export function Store() {
       return shop.toys().map((t) => ({ id: t.id, kind: 'toy' as const, name: t.name, art: <span class="sr-emoji">{t.icon}</span>, sub: owned.value.toy.has(t.id) ? 'בארון ✔' : `🪙 ${t.price}`, state: owned.value.toy.has(t.id) ? ('owned' as const) : ('buy' as const), price: t.price }));
     }
     if (tab === 'decor') {
-      if (view === 'mine') return storedAll().map((d) => ({ id: d.id, kind: 'decor' as const, name: d.name, art: <span class="sr-emoji">{d.icon}</span>, sub: 'להניח', state: 'use' as const }));
+      if (view === 'mine') return storedAll().map((d) => ({ id: d.id, kind: 'decor' as const, name: d.name, art: <Art id={d.id} fallback={d.icon} />, sub: 'להניח', state: 'use' as const }));
       const placed = new Set(Object.values(rm.spots).filter(Boolean));
       const out: Card[] = shop.decor().map((d) => {
         const has = owned.value.decor.has(d.id);
-        return { id: d.id, kind: 'decor', name: d.name, art: <span class="sr-emoji">{d.icon}</span>, sub: has ? (placed.has(d.id) ? 'בחדר ✔' : 'במחסן ✔') : `🪙 ${d.price}`, state: has ? 'owned' : 'buy', price: d.price };
+        return { id: d.id, kind: 'decor', name: d.name, art: <Art id={d.id} fallback={d.icon} />, sub: has ? (placed.has(d.id) ? 'בחדר ✔' : 'במחסן ✔') : `🪙 ${d.price}`, state: has ? 'owned' : 'buy', price: d.price };
       });
       for (const t of shop.themes()) {
         const has = owned.value.theme.has(t.id) || t.price === 0;
@@ -313,52 +298,39 @@ export function Store() {
   return (
     <div class="sr">
       <TopBar streak={0} />
-      <div class="sr-needs">
-        <Bar label="שובע" icon="🍎" value={n.full} />
-        <Bar label="מצב רוח" icon="😊" value={n.mood} />
-        <Bar label="אנרגיה" icon="⚡" value={n.energy} />
-      </div>
       <div class="sr-tools">
         <button class="ib" aria-pressed={editing} onClick={() => { play('tap'); setEditing(!editing); }}>
           <span class="ic">{editing ? '✔' : '✏️'}</span>
-          {editing ? 'סיום' : 'עריכת חדר'}
+          {editing ? 'סיום' : 'עריכה'}
         </button>
         <button class="ib" data-drop="storage" onClick={() => { goTab('decor'); setView('mine'); }}>
           <span class="ic">📦</span>
           מחסן
         </button>
+        <div class="sr-needs">
+          <Bar label="שובע" icon="🍎" value={n.full} />
+          <Bar label="מצב רוח" icon="😊" value={n.mood} />
+          <Bar label="אנרגיה" icon="⚡" value={n.energy} />
+        </div>
       </div>
 
       <div class="sr-room" ref={petBox.ref} style={{ '--wall': theme.wall, '--floor': theme.floor, '--hz': `${geo.horizon}%`, '--u': `${u}px` }}>
-        <div class="sr-wall" />
-        <div class="sr-floor" />
-        <div class="sr-window" aria-hidden="true">
-          <i /><i /><i /><i />
-        </div>
-        <button class="sr-furn fridge" aria-label="מקרר" onClick={() => { goTab('food'); setView('mine'); }}>
-          <Fridge />
-        </button>
-        <span class="sr-flabel fridge">מקרר</span>
-        <button class="sr-furn closet" aria-label="ארון המשחקים" onClick={() => { goTab('toy'); setView('mine'); }}>
-          <Closet />
-        </button>
-        <span class="sr-flabel closet">ארון</span>
+        <RoomLayers rm={rm} items={false} onFridge={() => { goTab('food'); setView('mine'); }} onCloset={() => { goTab('toy'); setView('mine'); }} />
 
         {shop.spots().map((s) => {
           const id = rm.spots[s.id];
           const d = id ? shop.decorItem(id) : undefined;
           const p = spotScreen(s, geo);
           const cls = `sr-item ${s.kind}`;
-          const pos = { left: `${p.x}%`, top: `${p.y}%` };
           if (d) {
             return (
-              <button key={s.id} class={`${cls}${editing ? ' edit' : ''}`} style={{ ...pos, fontSize: `calc(var(--u) * ${d.size})` }} data-drop={`spot:${s.id}`} aria-label={d.name} onPointerDown={editing ? (e) => start(e, `spot:${s.id}`, d.icon, () => openSpot(s.id)) : undefined}>
-                {d.icon}
+              <button key={s.id} class={`${cls}${editing ? ' edit' : ''}`} style={itemBox(d, s.kind, p)} data-drop={`spot:${s.id}`} aria-label={d.name} onPointerDown={editing ? (e) => start(e, `spot:${s.id}`, d.icon, () => openSpot(s.id)) : undefined}>
+                <Art id={d.id} fallback={d.icon} />
               </button>
             );
           }
           return editing ? (
-            <button key={s.id} class={`${cls} empty`} style={pos} data-drop={`spot:${s.id}`} aria-label="מקום פנוי" onClick={() => openSpot(s.id)}>
+            <button key={s.id} class={`${cls} empty`} style={{ left: `${p.x}%`, top: `${p.y}%`, transform: s.kind === 'wall' ? 'translate(-50%, -50%)' : 'translate(-50%, -100%)' }} data-drop={`spot:${s.id}`} aria-label="מקום פנוי" onClick={() => openSpot(s.id)}>
               ＋
             </button>
           ) : null;
@@ -381,28 +353,27 @@ export function Store() {
         ))}
       </div>
 
-      {tab === 'wear' && (
-        <div class="sr-seg">
-          {WEAR_SLOTS.map((s) => (
+      <div class="sr-seg">
+        {tab === 'wear' &&
+          WEAR_SLOTS.map((s) => (
             <button key={s.id} class="ib" aria-pressed={slot === s.id} onClick={() => { play('tap'); setSlot(s.id); setPage(0); }}>
               <span class="ic">{s.icon}</span>
               {s.label}
             </button>
           ))}
-        </div>
-      )}
-      {mine && (
-        <div class="sr-seg">
-          <button class="ib" aria-pressed={view === 'shop'} onClick={() => goView('shop')}>
-            <span class="ic">🛍️</span>
-            חנות
-          </button>
-          <button class="ib" aria-pressed={view === 'mine'} onClick={() => goView('mine')}>
-            <span class="ic">{mine.icon}</span>
-            {mine.label}
-          </button>
-        </div>
-      )}
+        {mine && (
+          <>
+            <button class="ib" aria-pressed={view === 'shop'} onClick={() => goView('shop')}>
+              <span class="ic">🛍️</span>
+              חנות
+            </button>
+            <button class="ib" aria-pressed={view === 'mine'} onClick={() => goView('mine')}>
+              <span class="ic">{mine.icon}</span>
+              {mine.label}
+            </button>
+          </>
+        )}
+      </div>
 
       {tab === 'friends' ? (
         <div class="sr-friends">
@@ -450,7 +421,7 @@ export function Store() {
       {buying && buyInfo && (
         <Sheet title={`לקנות: ${buyInfo.name}?`} onClose={() => setBuying(null)}>
           <div class="sr-buy">
-            <span class="sr-emoji">{'icon' in buyInfo ? buyInfo.icon : ''}</span>
+            {buying.kind === 'decor' ? <Art id={buying.id} fallback={'icon' in buyInfo ? buyInfo.icon : ''} /> : <span class="sr-emoji">{'icon' in buyInfo ? buyInfo.icon : ''}</span>}
             <b>🪙 {buyPrice}</b>
             {!affords(buyPrice) && <span class="muted">חסרים {buyPrice - coins.value} מטבעות</span>}
           </div>
@@ -473,7 +444,7 @@ export function Store() {
               const d = shop.decorItem(rm.spots[s.id] ?? '');
               return d ? (
                 <button key={s.id} class="btn secondary" onClick={() => { void putFurniture(s.id, swap); setSwap(null); speak(`${d.name} עבר למחסן, והוא עדיין שלך.`); }}>
-                  <span class="ic">{d.icon}</span>
+                  <span class="ic"><Art id={d.id} fallback={d.icon} /></span>
                   {d.name}
                 </button>
               ) : null;
@@ -497,7 +468,7 @@ export function Store() {
               )}
               {stored.map((d) => (
                 <button key={d.id} class="btn secondary" onClick={() => { void putFurniture(spotSheet, d.id); setSpotSheet(null); }}>
-                  <span class="ic">{d.icon}</span>
+                  <span class="ic"><Art id={d.id} fallback={d.icon} /></span>
                   {cur ? `להחליף ב${d.name}` : `להניח: ${d.name}`}
                 </button>
               ))}

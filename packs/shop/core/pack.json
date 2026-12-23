@@ -91,6 +91,8 @@
    "price": 22,
    "place": "floor",
    "size": 1.1,
+   "w": 0.8,
+   "h": 1.25,
    "interactions": [
     {
      "id": "water",
@@ -111,6 +113,8 @@
    "price": 70,
    "place": "floor",
    "size": 1.4,
+   "w": 1.55,
+   "h": 0.95,
    "interactions": [
     {
      "id": "sit",
@@ -131,6 +135,8 @@
    "price": 25,
    "place": "floor",
    "size": 1.0,
+   "w": 1,
+   "h": 0.7,
    "interactions": [],
    "order": 20
   },
@@ -141,6 +147,8 @@
    "price": 30,
    "place": "floor",
    "size": 1.1,
+   "w": 0.8,
+   "h": 1.25,
    "interactions": [
     {
      "id": "sit",
@@ -161,6 +169,8 @@
    "price": 28,
    "place": "wall",
    "size": 1.1,
+   "w": 1.1,
+   "h": 0.85,
    "interactions": [
     {
      "id": "dust",
@@ -181,6 +191,8 @@
    "price": 30,
    "place": "wall",
    "size": 1.0,
+   "w": 0.9,
+   "h": 0.9,
    "interactions": [
     {
      "id": "dust",
@@ -201,6 +213,8 @@
    "price": 40,
    "place": "wall",
    "size": 1.2,
+   "w": 1.2,
+   "h": 0.85,
    "interactions": [
     {
      "id": "look",
