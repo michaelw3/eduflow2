@@ -447,7 +447,8 @@ function QuestionFigure({ figure, answer }: { figure: { type: string }; answer?:
 }
 
 /** Keeps a number on the same line as the word before it, so Hebrew sentences don't wrap oddly around digits. */
-const keepNumbers = (text: string) => text.replace(/ (\d)/g, '\u00a0$1').replace(/(\d) /g, '$1\u00a0');
+/** Keeps a number with its word ("3 apples"), but lets a list of numbers ("5, 12, 11, …") break across lines. */
+const keepNumbers = (text: string) => text.replace(/([^,\s]) (\d)/g, '$1\u00a0$2').replace(/(\d) ([^,\d\s])/g, '$1\u00a0$2');
 
 function mentorLine(step: Step, ctx: TextContext, learnStep: WidgetStep, exampleVars: Record<string, number | string> | undefined, cheer: string): string {
   const q = step.question;
