@@ -98,8 +98,9 @@ h1, h2, h3, p { margin: 0; }
 .room-shelf { position: absolute; bottom: 26%; left: 22px; width: 70px; height: 96px; border-radius: 10px; background: #9C6B43; }
 .room-plant { position: absolute; bottom: calc(26% + 96px); left: 30px; width: 54px; height: 16px; border-radius: 6px; background: #7FD1AE; }
 .bubble { position: absolute; top: 22px; left: 20px; right: 120px; background: #fff; border-radius: 18px; padding: 10px 14px; font-size: 16px; font-weight: 500; line-height: 1.35; box-shadow: 0 2px 0 #E8D3B6; }
-.room-pet { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 0; border-radius: 50%; }
-.room-foot { position: absolute; bottom: 10px; right: 14px; font-size: 12px; color: #6B5233; font-weight: 600; }
+.room .bubble { position: absolute; top: 3%; right: auto; left: 50%; transform: translateX(-50%); width: max-content; max-width: 88%; text-align: center; background: #fff; border-radius: 16px; padding: 6px 14px; font-size: 15px; font-weight: 600; line-height: 1.3; box-shadow: 0 2px 0 #E8D3B6; }
+.room-pet { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 0; border-radius: 50%; z-index: 1; }
+.room-foot { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); z-index: 3; white-space: nowrap; font-size: 12px; color: #6B5233; font-weight: 700; }
 
 /* ---------- Companion motion ---------- */
 .cp-alive .cp-bob { animation: cp-bob 2.6s ease-in-out infinite; transform-origin: 100px 190px; }
@@ -151,7 +152,7 @@ h1, h2, h3, p { margin: 0; }
   .home-grid { flex-direction: row; flex: 1; min-height: 0; gap: 24px; }
   .home-grid .room { flex: 1.25; min-height: 0; }
   .home-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-  .room .bubble { top: 36px; left: 36px; right: 220px; font-size: 19px; }
+  .room .bubble { font-size: 18px; }
 }
 
 .steps3 { display: flex; gap: 6px; align-items: center; }
@@ -178,7 +179,7 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- No-scroll kid screens ---------- */
 .app-main.fit { overflow: hidden; }
 .app-main.fit > * { flex: none; }
-.app-main.fit > .home-grid, .app-main.fit > .soon { flex: 1; min-height: 0; }
+.app-main.fit > .home-grid, .app-main.fit > .soon, .app-main.fit > .sr { flex: 1; min-height: 0; }
 .home-grid { flex: 1; min-height: 0; }
 .home-grid .room { flex: 1; min-height: 190px; }
 .home-side { display: flex; flex-direction: column; gap: 12px; flex: none; }
@@ -236,3 +237,75 @@ h1, h2, h3, p { margin: 0; }
 .stat-topic > summary::-webkit-details-marker { display: none; }
 .stat-card { width: 100%; text-align: start; display: flex; flex-direction: column; gap: 4px; }
 .stat-skill { padding: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* One button pattern for the whole app: the icon first (the right side in RTL), the text next to it, same height. */
+.ib { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--soft); color: var(--primary); font-weight: 700; font-size: 16px; white-space: nowrap; }
+.ib[aria-pressed='true'] { background: var(--primary); color: #fff; }
+.ic { flex: none; line-height: 1; font-size: 1.15em; }
+
+/* Store and room: everything fits one screen. The room takes what is left. */
+.sr { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.sr > * { flex: none; }
+.sr-needs { flex: 1; min-width: 0; display: flex; gap: 8px; }
+.sr-need { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.sr-need-l { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.sr-bar { height: 9px; border-radius: 6px; background: var(--soft); overflow: hidden; display: block; }
+.sr-bar i { display: block; height: 100%; border-radius: 6px; background: #4CC38A; transition: width .4s; }
+.sr-bar i.low { background: #F0A04B; }
+.sr-tools { display: flex; gap: 6px; align-items: center; height: 40px; }
+.sr-tools .ib, .sr-seg .ib { min-height: 38px; padding: 0 10px; font-size: 14px; }
+.sr .sr-room { flex: 1; min-height: 150px; position: relative; border-radius: 20px; overflow: hidden; touch-action: manipulation; }
+.sr-wall { position: absolute; inset: 0 0 calc(100% - var(--hz)) 0; background-color: var(--wall); background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .33) 0 14px, rgba(255, 255, 255, 0) 14px 28px); }
+.sr-floor { position: absolute; inset: var(--hz) 0 0 0; background-color: var(--floor); background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 2px, rgba(0, 0, 0, 0) 2px 46px), linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .1)); }
+.sr-base { position: absolute; left: 0; right: 0; top: calc(var(--hz) - 6px); height: 8px; background: rgba(255, 255, 255, .7); box-shadow: 0 2px 0 rgba(0, 0, 0, .1); }
+.sr-window { position: absolute; left: 50%; top: 5%; width: calc(var(--u) * 1.35); height: calc(var(--u) * .95); transform: translateX(-50%); background: linear-gradient(#BFE3FF, #E6F4FF); border: 4px solid #fff; border-radius: 8px; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 3px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .07), 0 8px 14px rgba(0, 0, 0, .06); }
+.sr-window i { background: rgba(255, 255, 255, .35); }
+.sr-curtain { position: absolute; top: 4%; width: calc(var(--u) * .4); height: calc(var(--u) * 1.2); background: #F4A7BF; border-radius: 0 0 40% 40%; }
+.sr-curtain.l { left: calc(50% - var(--u) * 1.1); }
+.sr-curtain.r { left: calc(50% + var(--u) * .7); }
+.sr-furn { position: absolute; top: var(--hz); transform: translateY(-100%); width: calc(var(--u) * .9); height: calc(var(--u) * 1.4); padding: 0; z-index: 2; background: transparent; }
+.sr-furn.fridge { left: 3%; }
+.sr-furn.closet { right: 3%; }
+.fa { display: block; width: 100%; height: 100%; }
+.fa svg { width: 100%; height: 100%; display: block; }
+.sr-item { position: absolute; z-index: 2; line-height: 1; padding: 0; background: transparent; display: block; }
+.sr-item.edit { outline: 2px dashed var(--primary); outline-offset: 3px; border-radius: 8px; touch-action: none; }
+.sr-item.empty { width: max(30px, var(--u)); height: max(30px, var(--u)); font-size: 18px; border-radius: 50%; border: 2px dashed var(--primary); color: var(--primary); font-weight: 800; display: grid; place-items: center; background: rgba(255, 255, 255, .5); }
+.sr-pet { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); z-index: 1; padding: 0; background: transparent; }
+.sr-held { position: absolute; left: calc(50% + var(--u) * 0.9); bottom: 8%; z-index: 3; line-height: 1; pointer-events: none; }
+.sr-bubble { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); z-index: 4; max-width: 88%; background: #fff; border-radius: 16px; padding: 6px 12px; font-size: 14px; font-weight: 600; box-shadow: 0 2px 0 rgba(0, 0, 0, .1); text-align: center; animation: sr-fade 3.5s forwards; }
+@keyframes sr-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.sr-hint { position: absolute; bottom: 2%; inset-inline: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--primary); z-index: 4; }
+.sr-tabs { display: flex; gap: 6px; }
+.sr-tab { flex: 1; min-width: 0; height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 14px; background: var(--soft); color: var(--primary); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sr-tab[aria-selected='true'] { background: var(--primary); color: #fff; }
+.sr-tab .ic { font-size: 20px; }
+.sr-seg { display: flex; gap: 6px; min-height: 38px; }
+.sr-seg .ib { flex: 1; min-width: 0; }
+.sr-shelf { display: flex; align-items: stretch; gap: 4px; }
+.sr-cards { flex: 1; min-width: 0; display: flex; gap: 8px; }
+.sr-card { flex: 1; min-width: 0; height: 100px; border-radius: 16px; background: var(--card); box-shadow: 0 3px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; touch-action: manipulation; }
+.sr-card.on { box-shadow: 0 3px 0 var(--primary), inset 0 0 0 2px var(--primary); }
+.sr-card.use[data-food], .sr-card.use { touch-action: none; }
+.sr-card:disabled { opacity: .45; }
+.sr-art { height: 36px; display: grid; place-items: center; }
+.sr-art .fa { height: 36px; width: 60px; }
+.ic .fa { width: 1.5em; height: 1.5em; }
+.sr-buy .fa { width: 110px; height: 70px; }
+.sr-emoji { font-size: 34px; line-height: 1; }
+.sr-name, .sr-sub { max-width: 100%; overflow: hidden; }
+.sr-sub { white-space: nowrap; text-overflow: ellipsis; }
+.sr-name { font-size: 12.5px; font-weight: 700; line-height: 1.15; min-height: 2.3em; display: flex; align-items: center; text-align: center; }
+.sr-sub { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sr-empty, .sr-friends { flex: 1; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; color: var(--muted); font-weight: 600; padding: 0 10px; }
+.sr-friends { background: var(--card); border-radius: 16px; flex: none; height: 116px; min-height: 0; }
+.sr-ghost { position: fixed; z-index: 60; transform: translate(-50%, -50%); font-size: 44px; pointer-events: none; }
+.sr-buy { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 22px; }
+.sr-list { display: flex; flex-direction: column; gap: 8px; }
+.sr-list .btn { justify-content: flex-start; }
+.slide-arrow:disabled { opacity: .35; }
+
+/* The home room draws the child's own room; speech bubbles fade after a few seconds. */
+.room .sr-wall, .room .sr-floor { border-radius: 0; }
+.bubble.fading { z-index: 4; animation: sr-fade 5s forwards; pointer-events: none; }
+.room .room-pet { z-index: 1; }

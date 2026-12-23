@@ -1,3 +1,5 @@
+import '@/wardrobe';
+import '@/shop/catalog';
 import { describe, expect, it } from 'vitest';
 import './learn-helpers';
 import { learnCatalog } from '@/learn/catalog';

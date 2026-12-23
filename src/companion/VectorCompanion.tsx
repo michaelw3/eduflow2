@@ -6,6 +6,7 @@ import { parts } from './parts';
 import { shade } from './color';
 import type { CompanionProps, Mood } from './types';
 import { companionRenderers } from './types';
+import { wearLayers, wornSlots } from '@/wardrobe/render';
 
 const INK = '#1F2340';
 
@@ -140,7 +141,7 @@ function Face({ mood, a, shape, blink, c }: { mood: Mood; a: Anchors; shape: Cre
 }
 
 /** Draws a creature from its pack description, with moods, blinking and tap reactions. */
-export function VectorCompanion({ creature, mood, size, pokes = 0, still, label }: CompanionProps) {
+export function VectorCompanion({ creature, mood, size, pokes = 0, still, label, worn }: CompanionProps) {
   const { rig } = creature;
   const a = ANCHORS[rig.shape];
   const [blink, setBlink] = useState(false);
@@ -164,7 +165,10 @@ export function VectorCompanion({ creature, mood, size, pokes = 0, still, label 
     if (pokes > 0) setBounce((b) => b + 1);
   }, [pokes]);
 
-  const layers = rig.parts.map((id) => ({ id, part: parts.get(id) })).filter((p) => p.part);
+  const wearing = wornSlots(worn, rig.parts);
+  const layers = rig.parts
+    .map((id) => ({ id, part: parts.get(id) }))
+    .filter((p) => p.part && !(p.part.hideWhenWearing ?? []).some((slot) => wearing.has(slot)));
   const back = layers.filter((p) => p.part!.layer === 'back');
   const front = layers.filter((p) => p.part!.layer === 'front');
 
@@ -188,6 +192,7 @@ export function VectorCompanion({ creature, mood, size, pokes = 0, still, label 
           {front.map((p) => (
             <g key={p.id}>{p.part!.draw(rig.colors, a)}</g>
           ))}
+          {wearLayers(worn, rig.parts, a)}
         </g>
       </g>
     </svg>
