@@ -1,6 +1,7 @@
 import { computed, effect, signal } from '@preact/signals';
 import { activeChild, activeChildId, getRepo, patchChild, ready } from '@/app/state';
 import { now } from '@/core/clock';
+import { PREVIEW } from '@/app/version';
 import { SPEND, wallet, walletFrom } from '@/core/wallet';
 import type { AppEvent } from '@/core/data/types';
 import { wardrobe } from '@/wardrobe/catalog';
@@ -48,17 +49,20 @@ const priceOf = (kind: ShopKind, id: string): number | null => {
   return shop.theme(id)?.price ?? null;
 };
 
+/** On the test app (not the live one) coins are unlimited so everything can be tried. */
+export const affords = (price: number) => !!PREVIEW || wallet.value.coins >= price;
+
 export const owns = (kind: Exclude<ShopKind, 'food'>, id: string) => owned.value[kind].has(id);
 
 /** Buys one item with coins. Returns false when it costs more than the child has (nothing is written). */
 export async function buy(kind: ShopKind, id: string): Promise<boolean> {
   const childId = activeChildId.value;
   const price = priceOf(kind, id);
-  if (!childId || price === null || wallet.value.coins < price) return false;
+  if (!childId || price === null || !affords(price)) return false;
   if (kind !== 'food' && owns(kind, id)) return true;
   const repo = getRepo();
   await repo.log({ type: BOUGHT, childId, data: { kind, id, price } });
-  if (price > 0) await repo.log({ type: SPEND, childId, data: { coins: price, source: 'shop', kind, id } });
+  if (price > 0 && !PREVIEW) await repo.log({ type: SPEND, childId, data: { coins: price, source: 'shop', kind, id } });
   await loadShop();
   return true;
 }

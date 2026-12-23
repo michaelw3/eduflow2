@@ -7,6 +7,8 @@ import '@/companion/Companion';
 import '@/learn';
 import '@/tasks';
 import '@/wardrobe';
+import '@/shop';
+import { Store } from '@/shop/screens/Store';
 import { sections } from './sections';
 import { Home } from '@/screens/home/Home';
 import { Parent } from '@/screens/parent/Parent';
@@ -20,11 +22,5 @@ sections.register('games', {
   order: 30,
   component: () => <ComingSoon title="משחקים" line="Number Burst 2 ועוד משחקים בדרך. משחקים בעזרת כרטיסים שמרוויחים ממשימות." />
 });
-sections.register('store', {
-  id: 'store',
-  label: 'חנות',
-  icon: 'store',
-  order: 40,
-  component: () => <ComingSoon title="החנות" line="בגדים, אוכל, צעצועים ורהיטים בשביל {me}. בקרוב אפשר יהיה למדוד לפני שקונים." />
-});
+sections.register('store', { id: 'store', label: 'חנות', icon: 'store', order: 40, component: Store });
 sections.register('parent', { id: 'parent', label: 'הורים', icon: 'lock', order: 90, component: Parent, scrolls: true });

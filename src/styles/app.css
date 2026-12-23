@@ -236,3 +236,67 @@ h1, h2, h3, p { margin: 0; }
 .stat-topic > summary::-webkit-details-marker { display: none; }
 .stat-card { width: 100%; text-align: start; display: flex; flex-direction: column; gap: 4px; }
 .stat-skill { padding: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* One button pattern for the whole app: the icon first (the right side in RTL), the text next to it, same height. */
+.ib { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 14px; background: var(--soft); color: var(--primary); font-weight: 700; font-size: 16px; white-space: nowrap; }
+.ib[aria-pressed='true'] { background: var(--primary); color: #fff; }
+.ic { flex: none; line-height: 1; font-size: 1.15em; }
+
+/* Store and room: everything fits one screen. The room takes what is left. */
+.sr { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.sr > * { flex: none; }
+.sr-needs { display: flex; gap: 10px; }
+.sr-need { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.sr-need-l { display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.sr-bar { height: 9px; border-radius: 6px; background: var(--soft); overflow: hidden; display: block; }
+.sr-bar i { display: block; height: 100%; border-radius: 6px; background: #4CC38A; transition: width .4s; }
+.sr-bar i.low { background: #F0A04B; }
+.sr-tools { display: flex; gap: 8px; }
+.sr-tools .ib, .sr-seg .ib { min-height: 40px; }
+.sr .sr-room { flex: 1; min-height: 110px; position: relative; border-radius: 20px; overflow: hidden; touch-action: manipulation; }
+.sr-wall { position: absolute; inset: 0 0 calc(100% - var(--hz)) 0; background: var(--wall); }
+.sr-floor { position: absolute; inset: var(--hz) 0 0 0; background: var(--floor); box-shadow: inset 0 4px 0 rgba(0, 0, 0, .06); }
+.sr-window { position: absolute; left: 50%; top: 20%; width: calc(var(--u) * 0.9); height: calc(var(--u) * 0.7); transform: translateX(-50%); background: #BFE3FF; border: 4px solid #fff; border-radius: 10px; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 3px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .08); }
+.sr-window i { background: rgba(255, 255, 255, .35); }
+.sr-furn { position: absolute; top: var(--hz); transform: translateY(-100%); width: calc(var(--u) * 0.78); height: calc(var(--u) * 1.2); padding: 0; z-index: 2; }
+.sr-furn svg { width: 100%; height: 100%; display: block; }
+.sr-furn.fridge { left: 3%; }
+.sr-furn.closet { right: 3%; }
+.sr-flabel { font-size: clamp(9px, calc(var(--u) * 0.4), 12px) !important; position: absolute; top: calc(var(--hz) + 1.5%); font-size: 12px; font-weight: 800; color: rgba(0, 0, 0, .45); z-index: 2; width: calc(var(--u) * 0.78); text-align: center; }
+.sr-flabel.fridge { left: 3%; }
+.sr-flabel.closet { right: 3%; }
+.sr-item { position: absolute; z-index: 2; line-height: 1; padding: 0; background: transparent; }
+.sr-item.wall { transform: translate(-50%, -50%); }
+.sr-item.floor { transform: translate(-50%, -100%); }
+.sr-item.edit { outline: 2px dashed var(--primary); outline-offset: 3px; border-radius: 8px; touch-action: none; }
+.sr-item.empty { width: max(30px, calc(var(--u) * 1.1)); height: max(30px, calc(var(--u) * 1.1)); font-size: 18px; border-radius: 50%; border: 2px dashed var(--primary); color: var(--primary); font-weight: 800; display: grid; place-items: center; background: rgba(255, 255, 255, .5); transform: translate(-50%, -50%); }
+.sr-item.empty.floor { transform: translate(-50%, -100%); }
+.sr-pet { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); z-index: 1; padding: 0; background: transparent; }
+.sr-held { position: absolute; left: calc(50% + var(--u) * 0.9); bottom: 8%; z-index: 3; line-height: 1; pointer-events: none; }
+.sr-bubble { position: absolute; top: 3%; left: 50%; transform: translateX(-50%); z-index: 4; max-width: 88%; background: #fff; border-radius: 16px; padding: 6px 12px; font-size: 14px; font-weight: 600; box-shadow: 0 2px 0 rgba(0, 0, 0, .1); text-align: center; animation: sr-fade 3.5s forwards; }
+@keyframes sr-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+.sr-hint { position: absolute; bottom: 2%; inset-inline: 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--primary); z-index: 4; }
+.sr-tabs { display: flex; gap: 6px; }
+.sr-tab { flex: 1; min-width: 0; height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 14px; background: var(--soft); color: var(--primary); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sr-tab[aria-selected='true'] { background: var(--primary); color: #fff; }
+.sr-tab .ic { font-size: 20px; }
+.sr-seg { display: flex; gap: 6px; }
+.sr-seg .ib { flex: 1; min-width: 0; }
+.sr-shelf { display: flex; align-items: stretch; gap: 4px; }
+.sr-cards { flex: 1; min-width: 0; display: flex; gap: 8px; }
+.sr-card { flex: 1; min-width: 0; height: 92px; border-radius: 16px; background: var(--card); box-shadow: 0 3px 0 var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; touch-action: manipulation; }
+.sr-card.on { box-shadow: 0 3px 0 var(--primary), inset 0 0 0 2px var(--primary); }
+.sr-card.use[data-food], .sr-card.use { touch-action: none; }
+.sr-card:disabled { opacity: .45; }
+.sr-art { height: 44px; display: grid; place-items: center; }
+.sr-emoji { font-size: 34px; line-height: 1; }
+.sr-name, .sr-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-name { font-size: 14px; font-weight: 700; }
+.sr-sub { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sr-empty, .sr-friends { flex: 1; min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; color: var(--muted); font-weight: 600; padding: 0 10px; }
+.sr-friends { background: var(--card); border-radius: 16px; }
+.sr-ghost { position: fixed; z-index: 60; transform: translate(-50%, -50%); font-size: 44px; pointer-events: none; }
+.sr-buy { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 22px; }
+.sr-list { display: flex; flex-direction: column; gap: 8px; }
+.sr-list .btn { justify-content: flex-start; }
+.slide-arrow:disabled { opacity: .35; }

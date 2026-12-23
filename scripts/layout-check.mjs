@@ -156,7 +156,7 @@ async function runScreen(browser, [screen, viewport], list, fails) {
       await p.screenshot({ path: join(SHOTS, `${screen}-${route.replace(/\W+/g, '-')}.png`) });
     }
   };
-  for (const route of ['#/home', '#/map', '#/tasks']) await page(route, true);
+  for (const route of ['#/home', '#/map', '#/tasks', '#/store']) await page(route, true);
   await p.goto(BASE + '#/parent');
   await p.fill('input', '1234');
   await p.keyboard.press('Enter');
