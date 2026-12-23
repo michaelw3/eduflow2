@@ -16,6 +16,9 @@ import { useFitSize } from '@/ui/useFitSize';
 import { family } from '@/app/state';
 import { go } from '@/app/router';
 import { missionFor } from '@/app/missions';
+import { RoomLayers, roomStyle } from '@/shop/screens/RoomLayers';
+import { room as kidRoom, worn as kidWorn } from '@/shop/service';
+import { shop } from '@/shop/catalog';
 
 let greetedThisSession = false;
 
@@ -63,15 +66,13 @@ export function Home() {
     <>
       <TopBar streak={currentStreak(days, today)} greeting={fill(late ? 'ערב טוב, {name}!' : hour < 12 ? 'בוקר טוב, {name}!' : 'היי {name}!', ctx)} />
       <div class="home-grid">
-        <div class="room" ref={room.ref}>
-          <div class="room-floor" />
-          <div class="room-window" />
-          <div class="room-shelf" />
-          <div class="room-plant" />
-          <div class="bubble" aria-live="polite">{line}</div>
+        <div class="room" ref={room.ref} style={roomStyle(kidRoom.value, room.size)}>
+          <RoomLayers rm={kidRoom.value} />
+          <div class="bubble fading" key={line} aria-live="polite">{line}</div>
           <button class="room-pet" aria-label={`ללטף את ${creature.name}`} onClick={tapPet}>
-            <Companion creature={creature} mood={mood} size={room.size} pokes={pokes} />
+            <Companion creature={creature} mood={mood} size={room.size} pokes={pokes} worn={kidWorn.value} />
           </button>
+          {kidRoom.value.held && <span class="sr-held" style={{ fontSize: 'calc(var(--u) * 0.8)' }}>{shop.toy(kidRoom.value.held)?.icon}</span>}
           <div class="room-foot">
             {creature.name} · {creature.species}
           </div>

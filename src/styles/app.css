@@ -300,3 +300,8 @@ h1, h2, h3, p { margin: 0; }
 .sr-list { display: flex; flex-direction: column; gap: 8px; }
 .sr-list .btn { justify-content: flex-start; }
 .slide-arrow:disabled { opacity: .35; }
+
+/* The home room draws the child's own room; speech bubbles fade after a few seconds. */
+.room .sr-wall, .room .sr-floor { border-radius: 0; }
+.bubble.fading { z-index: 4; animation: sr-fade 5s forwards; pointer-events: none; }
+.room .room-pet { z-index: 1; }

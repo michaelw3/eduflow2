@@ -9,6 +9,7 @@ import { Icon } from '@/ui/icons';
 import { Sheet } from '@/ui/controls';
 import { useFitSize } from '@/ui/useFitSize';
 import { play } from '@/core/audio/sound';
+import { fill, pickLine } from '@/i18n/text';
 import { wardrobe } from '@/wardrobe/catalog';
 import { blockedSlots } from '@/wardrobe/render';
 import { WEAR_SLOTS, type WearSlot } from '@/wardrobe/types';
@@ -182,7 +183,8 @@ export function Store() {
     if (picked) return void eat(picked);
     play('pop');
     setPokes((p) => p + 1);
-    speak(n.full < 35 ? 'בא לי משהו טעים!' : 'אני אוהב אותך 💜', 'happy');
+    const ctx = { name: child.name, addressing: child.addressing, me: creature.name, creature: creature.pronoun };
+    speak(n.full < 35 && pokes % 2 === 0 ? 'בא לי משהו טעים!' : fill(pickLine(creature.lines.tap, say ?? ''), ctx), 'happy');
     void logEvent('companion.petted', { creatureId: creature.id });
   };
 

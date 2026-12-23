@@ -22,7 +22,7 @@ mkdirSync(SHOTS, { recursive: true });
 const SCREENS = [
   ['small-phone', { width: 360, height: 640 }],
   ['phone', { width: 360, height: 780 }],
-  ['big-phone', { width: 411, height: 800 }],
+  ['browser-phone', { width: 411, height: 670 }],
   ['tablet', { width: 1194, height: 834 }]
 ];
 

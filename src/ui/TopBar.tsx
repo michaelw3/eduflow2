@@ -2,6 +2,7 @@ import { CoinIcon, FlameIcon, Icon, TicketIcon } from './icons';
 import { soundOn } from '@/core/audio/sound';
 import { toggleSound } from '@/app/state';
 import { wallet } from '@/core/wallet';
+import { PREVIEW } from '@/app/version';
 
 /** Coins, tickets, streak and the sound switch. Balances come from the rewards in the event log. */
 export function TopBar({ streak, greeting }: { streak: number; greeting?: string }) {
@@ -12,7 +13,7 @@ export function TopBar({ streak, greeting }: { streak: number; greeting?: string
       <div class="row">
         <div class="pill" aria-label={`${coins} מטבעות`}>
           <CoinIcon />
-          {coins}
+          {PREVIEW ? '∞' : coins}
         </div>
         <div class="pill" aria-label={`${tickets} כרטיסים`}>
           <TicketIcon />
