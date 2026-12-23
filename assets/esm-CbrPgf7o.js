@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-CmmpsPE2.js","./dist-DFfZT9wf.js"])))=>i.map(i=>d[i]);
-import{registerPlugin as e}from"./dist-DFfZT9wf.js";import{t}from"./index-CVMCfQMh.js";var n;{let e=n||={};e[e.Flush=0]=`Flush`,e[e.Add=1]=`Add`}var r=e(`TextToSpeech`,{web:()=>t(()=>import(`./web-CmmpsPE2.js`).then(e=>new e.TextToSpeechWeb),__vite__mapDeps([0,1]),import.meta.url)});`speechSynthesis`in window&&window.speechSynthesis;export{n as QueueStrategy,r as TextToSpeech};
